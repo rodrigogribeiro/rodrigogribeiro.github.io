@@ -316,7 +316,8 @@ jekyll-minifier:
   # breaking every spacing/positioning utility (e.g. .fixed-top -> broken navbar). Disable it.
   compress_css: false
   # JS minification is delegated to jekyll-terser (compress_javascript above is false).
-  exclude: ["robots.txt"]
+  # Verso lecture notes keep Lean code in <code> blocks with significant whitespace: do not minify them.
+  exclude: ["robots.txt", "notes/*"]
 
 # -----------------------------------------------------------------------------
 # Terser

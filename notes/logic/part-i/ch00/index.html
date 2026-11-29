@@ -1,0 +1,351 @@
+---
+layout: page
+title: "1.1. Introduction"
+permalink: /notes/logic/part-i/ch00/
+lang: en
+render_with_liquid: false
+toc:
+  sidebar: left
+---
+<link rel="stylesheet" href="/notes/logic/verso-vars.css">
+<link rel="stylesheet" href="/notes/logic/verso-site.css">
+<link rel="stylesheet" href="/notes/logic/-verso-data/tippy-border.css">
+<link rel="stylesheet" href="/notes/logic/-verso-data/katex/katex.css">
+<script src="/notes/logic/-verso-data/katex/katex.js"></script>
+<script src="/notes/logic/-verso-data/katex/math.js"></script>
+<script src="/notes/logic/-verso-data/popper.min.js"></script>
+<script src="/notes/logic/-verso-data/tippy-bundle.umd.min.js"></script>
+<script src="/notes/logic/verso-hovers.js"></script>
+<div class="verso">
+<p class="verso-contents-link"><a href="/notes/logic/">↑ Contents</a></p>
+<div class="content-wrapper">
+          <nav class="prev-next-buttons">
+            <a class="local-button active" href="/notes/logic/part-i/#part-i" rel="prev" title="1. Part I — Foundations"><span class="arrow">←</span><span class="where">1. Part I — Foundations</span></a><a class="local-button active" href="/notes/logic/part-i/ch01/#ch-01" rel="next" title="1.2. A Review of Functional Programming"><span class="where">1.2. A Review of Functional Programming</span><span class="arrow">→</span></a></nav>
+          <section>
+            
+            <p>
+              This chapter motivates the course <em>Logic Applied to Computer Science</em>. The
+question that will guide the whole course is easy to state and hard to answer:
+<em>how can we be sure that a program does what we claim it does?</em> We begin by
+discussing the most common approach to this question — software testing — and
+its limits. We then see that the same dilemma arises in Mathematics, discuss the
+role (and the limitations) of large language models (LLMs) in building logical
+arguments, and finally introduce the idea of <em>proof assistants</em> and the Lean
+language, which will be our tool throughout the semester.</p>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Introduction--Software-testing">
+                1.1.1. Software testing</h2>
+              <p>
+                The standard approach to software quality assurance is <em>testing</em>. We write a
+program, choose a set of inputs, run the program on those inputs and compare the
+results we get with the results we expect. Tests are extremely useful: they
+easily catch simple mistakes, they are cheap to write, and they can be automated
+and run after every change to the code.</p>
+              <p>
+                Moreover, a large number of tests — whether written by hand or generated
+automatically, as in <em>property-based testing</em> tools — can exercise most of a
+program's behaviour. In practice, a well-designed test suite gives the
+programmer considerable confidence that the code behaves as expected.</p>
+              <p>
+                There is, however, a fundamental limitation, pointed out by Edsger Dijkstra in
+one of his best-known remarks:</p>
+              <blockquote><p>
+                  Program testing can be used to show the presence of bugs, but never to show</p>
+                </blockquote><blockquote><p>
+                  their absence.</p>
+                </blockquote><p>
+                The reason is simple: a typical program has an infinite (or astronomically
+large) set of possible inputs, and any test suite examines only finitely many of
+them. If a test fails, we know for certain that there is a bug; if every test
+passes, we only know that the program works <em>for those inputs</em>.</p>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Introduction--Software-testing--Testing-in-Mathematics">
+                  1.1.1.1. Testing in Mathematics</h3>
+                <p>
+                  Testing is not exclusive to Computer Science. Mathematicians often run
+experiments — numerical computations, checking small cases — to validate their
+intuition before attempting to prove a result. A famous example shows how
+misleading this strategy can be.</p>
+                <p>
+                  Suppose a mathematician discovers, using numerical methods, that
+<code class="math display">\int_{0}^{\infty}\frac{\sin(t)}{t}\,\mathrm{d}t = \frac{\pi}{2}.</code></p>
+                <p>
+                  After some experimentation, she observes that
+<code class="math display">\int_{0}^{\infty}\frac{\sin(t)}{t}\cdot\frac{\sin(\frac{t}{101})}{\frac{t}{101}}\,\mathrm{d}t = \frac{\pi}{2}</code></p>
+                <p>
+                  and the next test confirms that
+<code class="math display">\int_{0}^{\infty}\frac{\sin(t)}{t}\cdot\frac{\sin(\frac{t}{201})}{\frac{t}{201}}\,\mathrm{d}t = \frac{\pi}{2}.</code></p>
+                <p>
+                  Feeling confident, she conjectures that, for every natural number <code class="math inline">n</code>,
+<code class="math display">\int_{0}^{\infty}\frac{\sin(t)}{t}\cdot\frac{\sin(\frac{t}{100n + 1})}{\frac{t}{100n + 1}}\,\mathrm{d}t = \frac{\pi}{2}.</code></p>
+                <p>
+                  That confidence is soon shattered: for <code class="math inline">n = 15</code> the equality no longer
+holds.<span class="marginalia"><span class="note">Integrals of this kind are known as <em>Borwein integrals</em> and are a
+classic example of a pattern that persists for many cases and then breaks
+down.</span></span> No finite number of successful tests for <code class="math inline">n = 1, 2, \ldots, 14</code> would
+suffice to establish the general claim — and, indeed, the claim is false.</p>
+                <p>
+                  In Mathematics, then, tests are used to aid our <em>understanding</em> of problems and
+to formulate plausible conjectures. To be certain that a property of interest
+holds, mathematicians use <em>proofs</em>: arguments that, starting from accepted
+premises, establish the conclusion for <em>all</em> cases at once.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Introduction--Testing-and-LLMs">
+                1.1.2. Testing and LLMs</h2>
+              <p>
+                A natural question nowadays is whether large language models (LLMs) can help us
+build such proofs. After all, LLMs produce text that looks very much like
+mathematical proofs and like correct code.</p>
+              <p>
+                The problem is that LLMs have quite well-known examples of colossal failures in
+logical reasoning. Consider the following claim:</p>
+              <blockquote><p>
+                  The number of factors (divisors) of <code class="math inline">n!</code> is <code class="math inline">2^{n-1}</code>.</p>
+                </blockquote><p>
+                A "proof" of this claim produced by an LLM (Grok) circulated on the internet,
+with every appearance of a rigorous mathematical argument: induction, algebraic
+manipulation and a confident conclusion. The property, however, is false: for
+<code class="math inline">n = 6</code> we have <code class="math inline">6! = 720 = 2^4 \cdot 3^2 \cdot 5</code>, whose number of divisors
+is <code class="math inline">(4+1)(2+1)(1+1) = 30</code>, whereas <code class="math inline">2^{5} = 32</code>.</p>
+              <p>
+                There are many other cases of blatant failures of LLMs in logical reasoning. The
+lesson is not that LLMs are useless — they can be great assistants for
+suggesting ideas, strategies and even fragments of proofs — but rather that a
+text that looks like a proof is not, by itself, a proof. We need some
+<em>mechanical and reliable</em> way of checking arguments.</p>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Introduction--Program-correctness">
+                1.1.3. Program correctness</h2>
+              <p>
+                Just as in Mathematics, if we want to <em>guarantee</em> that a program has a property
+of interest, we must use proofs and not merely tests. We would like to state,
+for example, that "for every input list, the sorting function produces a sorted
+permutation of the input" and then <em>prove</em> that statement.</p>
+              <p>
+                This immediately raises a new question: who guarantees that the proofs are
+correct? Hand-written proofs about real programs tend to be long, tedious and
+full of cases; it is very easy to forget a case or make a small mistake. In
+recent years, a growing body of work — in both Mathematics and Computer Science
+— has relied on so-called <em>proof assistants</em> to certify the validity of proofs.</p>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Introduction--Proof-assistants">
+                1.1.4. Proof assistants</h2>
+              <p>
+                Proof assistants are programming languages that reduce the problem of
+<em>checking proofs</em> to the task of <em>type checking</em> a program. The central idea,
+which we will study in detail throughout the course under the name
+<em>Curry-Howard isomorphism</em>, is the following:</p>
+              <ul>
+                <li>
+                  <p>
+                    properties (propositions) are expressed as <em>types</em>;</p>
+                  </li>
+                <li>
+                  <p>
+                    programs that have those types correspond to <em>proofs</em> of those properties.</p>
+                  </li>
+                </ul>
+              <p>
+                Thus, checking that a proof is correct amounts to checking that a program is
+well typed — something a compiler does automatically and reliably. The kernel
+responsible for this check is small and carefully designed, so that trust in the
+result depends only on trusting that kernel, and not on each individual proof.</p>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Introduction--The-Lean-language">
+                1.1.5. The Lean language</h2>
+              <p>
+                In this course we will use the Lean language, which can be understood
+simultaneously as a functional programming language and as a proof assistant.
+Lean has a very expressive type system, capable of representing arbitrary
+logical properties. Hence we can <em>specify</em> programs simply by giving them a type
+that represents their correctness property. The Lean compiler can then check
+whether the implementation of the program meets its specification.</p>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Introduction--The-Lean-language--An-example___-the-predecessor">
+                  1.1.5.1. An example: the predecessor</h3>
+                <p>
+                  Consider a function that returns the predecessor of a natural number:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.namespace-6757" data-verso-hover="0">namespace</span><span class="inter-text"> </span><span class="unknown token" data-binding="">Ch00</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-6773">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch00.pred" data-verso-hover="1" id="Ch00___pred">pred</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="2">n</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">ℕ</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">ℕ</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-6803" data-verso-hover="3">match</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="2">n</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-6803" data-verso-hover="3">with</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat.zero" data-verso-hover="4">.zero</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="unknown token" data-binding="">0</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat.succ" data-verso-hover="5">.succ</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.26" data-verso-hover="2">n'</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.26" data-verso-hover="2">n'</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><code class="hl lean block" data-lean-context="examples"><span class="has-info information"><span class="hover-container"><span class="hover-info messages"><code class="verso-message information"><span class="text"></span><span class="highlighted"><span class="inter-text"></span><span class="unknown token" data-binding="">4</span><span class="inter-text"></span></span></code></span></span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.eval-6882" data-verso-hover="6">#eval</span></span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch00/#Ch00___pred" title="Definition of example"><span class="const token" data-binding="const-Ch00.pred" data-verso-hover="1">pred</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="2">5</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><pre class="hl lean lean-output information"><span class="verso-message"><span class="text"></span><span class="text"></span><span class="highlighted"><span class="unknown token" data-binding="">4</span></span></span></pre><p>
+                  The type <code class="hl lean inline" data-lean-context="examples"><span class="unknown token" data-binding="">ℕ</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="unknown token" data-binding="">ℕ</span></code> of this function could easily be expressed in functional
+languages such as Haskell or ML. However, this type cannot guarantee that the
+function <code class="hl lean inline" data-lean-context="examples"><a href="/notes/logic/part-i/ch00/#Ch00___pred" title="Definition of example"><span class="const token" data-binding="const-Ch00.pred" data-verso-hover="1">pred</span></a></code> really implements the predecessor of natural numbers: the
+constant function that always returns zero has exactly the same type!</p>
+                <p>
+                  Expressed in logic, the property we expect from the predecessor is:
+<code class="math display">\forall n.\, n \in \mathbb{N} \to (n \neq 0 \to \exists m.\, n = m + 1) \lor n = 0</code></p>
+                <p>
+                  that is, either <code class="math inline">n</code> is zero, or there exists an <code class="math inline">m</code> such that <code class="math inline">n = m + 1</code>. In
+Lean, we can write this property directly as the return type of the function.
+The type <code>{m : ℕ // n = m + 1}</code> represents the naturals <code class="math inline">m</code> together with a
+proof that <code class="math inline">n = m + 1</code>, and the operator <code>⊕'</code> represents a sum (a "disjunction"
+that carries data):</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-7750">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch00.predCorrect" data-verso-hover="7" id="Ch00___predCorrect">predCorrect</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="2">n</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">ℕ</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.9" data-verso-hover="2">m</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">ℕ</span><span class="inter-text"> </span><span class="unknown token" data-binding="">//</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="2">n</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.9" data-verso-hover="2">m</span><span class="inter-text"> </span><span class="unknown token" data-binding="">+</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="2">1</span><span class="unknown token" data-binding="">}</span><span class="inter-text"> </span><span class="unknown token" data-binding="">⊕'</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="2">n</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="2">0</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-7819" data-verso-hover="3">match</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="2">n</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-7819" data-verso-hover="3">with</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="2">0</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="const token" data-binding="const-PSum.inr" data-verso-hover="8">PSum.inr</span><span class="inter-text"> </span><span class="const token" data-binding="const-rfl" data-verso-hover="9">rfl</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.252" data-verso-hover="2">n'</span><span class="inter-text"> </span><span class="unknown token" data-binding="">+</span><span class="inter-text"> </span><span class="unknown token" data-binding="">1</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="const token" data-binding="const-PSum.inl" data-verso-hover="10">PSum.inl</span><span class="inter-text"> </span><span class="unknown token" data-binding="const-Subtype.mk" data-verso-hover="11">⟨</span><span class="var token" data-binding="var-_uniq.252" data-verso-hover="2">n'</span><span class="unknown token" data-binding="const-Subtype.mk" data-verso-hover="11">,</span><span class="inter-text"> </span><span class="const token" data-binding="const-rfl" data-verso-hover="9">rfl</span><span class="unknown token" data-binding="const-Subtype.mk" data-verso-hover="11">⟩</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><p>
+                  With this type, the Lean compiler guarantees that the implementation of
+<code class="hl lean inline" data-lean-context="examples"><a href="/notes/logic/part-i/ch00/#Ch00___predCorrect" title="Definition of example"><span class="const token" data-binding="const-Ch00.predCorrect" data-verso-hover="7">predCorrect</span></a></code> satisfies the property stated above. If we try, for example,
+to return a wrong value in the second case, the program simply does not compile,
+because we will not be able to supply the required proof:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-8224">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch00.predWrong" data-verso-hover="12" id="Ch00___predWrong">predWrong</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="2">n</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">ℕ</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.9" data-verso-hover="2">m</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">ℕ</span><span class="inter-text"> </span><span class="unknown token" data-binding="">//</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="2">n</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.9" data-verso-hover="2">m</span><span class="inter-text"> </span><span class="unknown token" data-binding="">+</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="2">1</span><span class="unknown token" data-binding="">}</span><span class="inter-text"> </span><span class="unknown token" data-binding="">⊕'</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="2">n</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="2">0</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-8291" data-verso-hover="3">match</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="2">n</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-8291" data-verso-hover="3">with</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="2">0</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="const token" data-binding="const-PSum.inr" data-verso-hover="8">PSum.inr</span><span class="inter-text"> </span><span class="const token" data-binding="const-rfl" data-verso-hover="9">rfl</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.252" data-verso-hover="2">n'</span><span class="inter-text"> </span><span class="unknown token" data-binding="">+</span><span class="inter-text"> </span><span class="unknown token" data-binding="">1</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="const token" data-binding="const-PSum.inl" data-verso-hover="10">PSum.inl</span><span class="inter-text"> </span><span class="unknown token" data-binding="const-Subtype.mk" data-verso-hover="11">⟨</span><span class="var token" data-binding="var-_uniq.252" data-verso-hover="2">n'</span><span class="inter-text"> </span><span class="unknown token" data-binding="">+</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="2">1</span><span class="unknown token" data-binding="const-Subtype.mk" data-verso-hover="11">,</span><span class="inter-text"> </span><span class="has-info error"><span class="hover-container"><span class="hover-info messages"><code class="verso-message error"><span class="text"></span><span class="text">Application type mismatch: The </span><span class="text">argument</span><span class="text">
+  </span><span class="highlighted"><span class="inter-text"></span><span class="const token" data-binding="const-rfl" data-verso-hover="9">rfl</span><span class="inter-text"></span></span><span class="text"></span><span class="text">
+</span><span class="text"></span><span class="text">has type</span><span class="text">
+  </span><span class="highlighted"><span class="inter-text"></span><span class="unknown token" data-binding="">?m.36</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="13">=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">?m.36</span></span><span class="text"></span><span class="text">
+</span><span class="text">but is expected to have type</span><span class="text">
+  </span><span class="highlighted"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.252" data-verso-hover="2">n'</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="14">+</span><span class="inter-text"> </span><span class="unknown token" data-binding="">1</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="13">=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.252" data-verso-hover="2">n'</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="14">+</span><span class="inter-text"> </span><span class="unknown token" data-binding="">1</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="14">+</span><span class="inter-text"> </span><span class="unknown token" data-binding="">1</span></span><span class="text"></span><span class="text">
+</span><span class="text"></span><span class="text">in the application</span><span class="text">
+  </span><span class="highlighted"><span class="inter-text"></span><span class="const token" data-binding="const-Subtype.mk" data-verso-hover="11">⟨</span><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.252" data-verso-hover="2">n'</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="14">+</span><span class="inter-text"> </span><span class="unknown token" data-binding="">1</span><span class="const token" data-binding="const-Subtype.mk" data-verso-hover="11">,</span><span class="inter-text"> </span><span class="unknown token" data-binding="">⋯</span><span class="const token" data-binding="const-Subtype.mk" data-verso-hover="11">⟩</span></span><span class="text"></span></code></span></span><span class="const token" data-binding="const-rfl" data-verso-hover="9">rfl</span></span><span class="unknown token" data-binding="const-Subtype.mk" data-verso-hover="11">⟩</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><pre class="hl lean lean-output error"><span class="verso-message"><span class="text"></span><span class="text"></span><span class="text">Application type mismatch: The </span><span class="text">argument</span><span class="text">
+  </span><span class="highlighted"><span class="const token" data-binding="const-rfl" data-verso-hover="9">rfl</span></span><span class="text"></span><span class="text">
+</span><span class="text"></span><span class="text">has type</span><span class="text">
+  </span><span class="highlighted"><span class="unknown token" data-binding="">?m.36</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="13">=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">?m.36</span></span><span class="text"></span><span class="text">
+</span><span class="text">but is expected to have type</span><span class="text">
+  </span><span class="highlighted"><span class="var token" data-binding="var-_uniq.252" data-verso-hover="2">n'</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="14">+</span><span class="inter-text"> </span><span class="unknown token" data-binding="">1</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="13">=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.252" data-verso-hover="2">n'</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="14">+</span><span class="inter-text"> </span><span class="unknown token" data-binding="">1</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="14">+</span><span class="inter-text"> </span><span class="unknown token" data-binding="">1</span></span><span class="text"></span><span class="text">
+</span><span class="text"></span><span class="text">in the application</span><span class="text">
+  </span><span class="highlighted"><span class="const token" data-binding="const-Subtype.mk" data-verso-hover="11">⟨</span><span class="var token" data-binding="var-_uniq.252" data-verso-hover="2">n'</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="14">+</span><span class="inter-text"> </span><span class="unknown token" data-binding="">1</span><span class="const token" data-binding="const-Subtype.mk" data-verso-hover="11">,</span><span class="inter-text"> </span><span class="unknown token" data-binding="">⋯</span><span class="const token" data-binding="const-Subtype.mk" data-verso-hover="11">⟩</span></span><span class="text"></span></span></pre><p>
+                  Notice the change of perspective: the program's specification is no longer a
+comment or a set of tests, but has become part of the program's <em>type</em>. The
+type checker has become a proof checker.</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.end-8764" data-verso-hover="15">end</span><span class="inter-text"> </span><span class="unknown token" data-binding="">Ch00</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code></section>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Introduction--Applications">
+                1.1.6. Applications</h2>
+              <p>
+                Proof assistants have been used successfully to verify a variety of systems and
+non-trivial proofs. Among the best-known examples are:</p>
+              <ul>
+                <li>
+                  <p>
+                    <strong>Compilers</strong>: CompCert is a compiler for the C language whose correctness
+  (preservation of the source program's semantics in the generated code) was
+  formally proved in the Coq/Rocq proof assistant.</p>
+                  </li>
+                <li>
+                  <p>
+                    <strong>Operating systems</strong>: the seL4 microkernel and the CertiKOS system have formal
+  proofs of functional correctness and of isolation properties.</p>
+                  </li>
+                <li>
+                  <p>
+                    <strong>Mathematical proofs</strong>: the Four Color Theorem and the Feit-Thompson Theorem
+  (from group theory) have been completely formalized.</p>
+                  </li>
+                <li>
+                  <p>
+                    <strong>Financial protocols</strong>: smart contracts and cryptocurrency protocols have been
+  formally verified, given the high cost of errors in these systems.</p>
+                  </li>
+                </ul>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Introduction--Course-outline">
+                1.1.7. Course outline</h2>
+              <p>
+                The course content can be divided into three major blocks:</p>
+              <ol start="1">
+                <li>
+                  <p>
+                    <strong>Foundations</strong>: a review of logic and functional programming; notions of
+   formal semantics; the untyped and simply typed <code class="math inline">\lambda</code>-calculus; the
+   Calculus of Constructions.</p>
+                  </li>
+                <li>
+                  <p>
+                    <strong>Lean</strong>: an introduction to the Lean language; induction and recursion;
+   programming with dependent types.</p>
+                  </li>
+                <li>
+                  <p>
+                    <strong>Applications</strong>: notions of formal semantics in Lean; Hoare logic and
+   separation logic in Lean.</p>
+                  </li>
+                </ol>
+              <p>
+                The following chapters begin with the first block: we review functional
+programming in Haskell and then study propositional logic from the
+intuitionistic point of view, which is the logical foundation of proof
+assistants.</p>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Introduction--Course-outline--Bibliography">
+                  1.1.7.1. Bibliography</h3>
+                <p>
+                  The main references for the course are:</p>
+                <ul>
+                  <li>
+                    <p>
+                      CHRISTIANSEN, David T. <em>Functional Programming in Lean</em>, 2023. Available
+  online at the <a href="https://lean-lang.org/functional_programming_in_lean/">official Lean website</a>.</p>
+                    </li>
+                  <li>
+                    <p>
+                      NEDERPELT, Rob; GEUVERS, Herman. <em>Type Theory and Formal Proof</em>. Cambridge
+  University Press, 2014.</p>
+                    </li>
+                  <li>
+                    <p>
+                      Relevant papers on the topics covered, cited throughout the notes.</p>
+                    </li>
+                  </ul>
+                </section>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Introduction--Exercises">
+                1.1.8. Exercises</h2>
+              <ol start="1">
+                <li>
+                  <p>
+                    Give an example of a function on lists of integers and of a test suite that
+   passes successfully but fails to detect a bug present in the function. What
+   would be needed to guarantee the absence of that bug?</p>
+                  </li>
+                <li>
+                  <p>
+                    Compute the number of divisors of <code class="math inline">n!</code> for <code class="math inline">n = 1, \ldots, 6</code> and check
+   for which values the claim "the number of divisors of <code class="math inline">n!</code> is <code class="math inline">2^{n-1}</code>"
+   holds. Why are the first few cases not enough to conclude the general claim?</p>
+                  </li>
+                <li>
+                  <p>
+                    Explain, in your own words, the difference between the guarantees given by
+   the types of <code class="hl lean inline" data-lean-context="examples"><a href="/notes/logic/part-i/ch00/#Ch00___pred" title="Definition of example"><span class="const token" data-binding="const-Ch00.pred" data-verso-hover="1">Ch00.pred</span></a></code> and of <code class="hl lean inline" data-lean-context="examples"><a href="/notes/logic/part-i/ch00/#Ch00___predCorrect" title="Definition of example"><span class="const token" data-binding="const-Ch00.predCorrect" data-verso-hover="7">Ch00.predCorrect</span></a></code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Write, in the style of <code class="hl lean inline" data-lean-context="examples"><a href="/notes/logic/part-i/ch00/#Ch00___predCorrect" title="Definition of example"><span class="const token" data-binding="const-Ch00.predCorrect" data-verso-hover="7">Ch00.predCorrect</span></a></code>, the type of a function that
+   takes two natural numbers and returns the larger one, together with proofs
+   that the result is greater than or equal to each of the arguments. (You do
+   not need to implement the function yet; we will learn how to do so in the
+   coming chapters.)</p>
+                  </li>
+                <li>
+                  <p>
+                    Research one of the projects mentioned in the applications section
+   (CompCert, seL4, Four Color Theorem or Feit-Thompson) and describe, in one
+   paragraph, which property was verified and which proof assistant was used.
+</p>
+                  </li>
+                </ol>
+              </section>
+            </section>
+          <nav class="prev-next-buttons">
+            <a class="local-button active" href="/notes/logic/part-i/#part-i" rel="prev" title="1. Part I — Foundations"><span class="arrow">←</span><span class="where">1. Part I — Foundations</span></a><a class="local-button active" href="/notes/logic/part-i/ch01/#ch-01" rel="next" title="1.2. A Review of Functional Programming"><span class="where">1.2. A Review of Functional Programming</span><span class="arrow">→</span></a></nav>
+          </div>
+</div>
