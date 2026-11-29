@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!-- Head -->
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <!-- Metadata, OpenGraph and Schema.org -->
+
+
+
+
+<!-- Standard metadata -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>
+  
+  
+    
+      1.5. The Untyped Lambda Calculus | Rodrigo Geraldo Ribeiro
+    
+  
+</title>
+<meta name="author" content="Rodrigo Geraldo Ribeiro">
+<meta name="description" content="Personal page of Rodrigo Ribeiro, Professor at the Department of Computing, Universidade Federal de Ouro Preto (UFOP), Brazil. Programming languages, type theory and formal verification.
+">
+
+  <meta name="keywords" content="programming languages, type theory, formal verification, proof assistants, Agda, Coq, Rocq, Lean, Haskell, parsing, PEG">
+
+
+
+
+
+
+
+
+
+
+<!-- Security: Content Security Policy -->
+<!-- Permissive CSP suitable for academic websites. Allows external images, videos, and common embed services. -->
+<!-- To customize for your needs, see: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;">
+<style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style>
+
+<!-- Tailwind-first core styles -->
+<link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62">
+
+
+
+
+
+
+  <!-- Tocbot -->
+  <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.css" integrity="sha256-zTN0r+0OKaIv2xqeNNIYxNk0pWJ6+IqPGc1iDgVzWF0=" crossorigin="anonymous">
+
+
+<!-- Icons -->
+
+  
+<!-- Font Awesome -->
+<link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous">
+
+<!-- Academicons -->
+<link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous">
+
+<!-- Scholar Icons -->
+<link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous">
+
+
+
+<link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
+
+<!-- Code Syntax Highlighting -->
+<link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
+
+<!-- Styles -->
+
+
+
+
+
+  <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%CE%BB&lt;/text&gt;&lt;/svg&gt;">
+
+
+
+
+<link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1">
+
+<link rel="canonical" href="https://rodrigogribeiro.github.io/notes/logic/part-i/ch04/">
+
+
+  <!-- Dark Mode -->
+  <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script>
+  <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark">
+  <script>
+    initTheme();
+  </script>
+
+
+
+
+
+
+
+  <!-- Image Features -->
+  
+
+
+
+
+
+  
+
+
+
+
+
+
+
+  <!-- Right-to-left support -->
+  
+
+
+
+
+
+
+
+
+  </head>
+
+  <!-- Body -->
+  <body class="fixed-top-nav ">
+    <!-- Header -->
+    <header><!-- Nav Bar -->
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation">
+    <div class="container">
+      
+        <a class="navbar-brand title font-weight-lighter" href="/">
+          
+            
+              <span class="font-weight-bold">Rodrigo</span>
+            
+            Geraldo
+            Ribeiro
+          
+        </a>
+      
+      <!-- Navbar Toggle -->
+      <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav">
+        <ul class="navbar-nav navbar-menu-list flex-nowrap">
+          
+
+          <!-- About -->
+          <li class="nav-item ">
+            <a class="nav-link" href="/">about
+              
+            </a>
+          </li>
+
+          <!-- Other pages -->
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/publications/">publications
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/students/">students
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/teaching/">teaching
+                    
+                  </a>
+                </li>
+              
+            
+          
+          <!-- Language switch -->
+          <li class="nav-item">
+            <a class="nav-link" href="/pt/" title="Versão em português" hreflang="pt-BR">
+              <i class="fa-solid fa-language"></i> PT
+            </a>
+          </li>
+          
+            <!-- Search -->
+            <li class="nav-item">
+              <button id="search-toggle" type="button" title="Search" aria-label="Open search">
+                <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span>
+              </button>
+            </li>
+          
+          
+            <!-- Toogle theme mode -->
+            <li class="toggle-container">
+              <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme">
+                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
+                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
+                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+              </button>
+            </li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+    <!-- Scrolling Progress Bar -->
+    <progress id="progress" value="0">
+      <div class="progress-container">
+        <span class="progress-bar"></span>
+      </div>
+    </progress>
+  
+</header>
+
+
+    <!-- Content -->
+    <div class="container mt-5" role="main">
+      
+        
+        
+        
+          <div class="row">
+            <!-- sidebar, which will move to the top on a small screen -->
+            <div class="col-sm-3">
+              <nav id="toc-sidebar" class="sticky-top toc toc-sidebar" aria-label="Table of contents" data-toc-collapse="expanded" data-toc-collapse-depth=""></nav>
+            </div>
+            <!-- main content area -->
+            <div class="col-sm-9">
+
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">1.5. The Untyped Lambda Calculus</h1>
+    <p class="post-description"></p>
+  </header>
+
+  <article>
+    <link rel="stylesheet" href="/notes/logic/verso-vars.css">
+<link rel="stylesheet" href="/notes/logic/verso-site.css">
+<link rel="stylesheet" href="/notes/logic/-verso-data/tippy-border.css">
+<link rel="stylesheet" href="/notes/logic/-verso-data/katex/katex.css">
+<script src="/notes/logic/-verso-data/katex/katex.js"></script>
+<script src="/notes/logic/-verso-data/katex/math.js"></script>
+<script src="/notes/logic/-verso-data/popper.min.js"></script>
+<script src="/notes/logic/-verso-data/tippy-bundle.umd.min.js"></script>
+<script src="/notes/logic/verso-hovers.js"></script>
+<div class="verso">
+<p class="verso-contents-link"><a href="/notes/logic/">↑ Contents</a></p>
+<div class="content-wrapper">
+          <nav class="prev-next-buttons">
+            <a class="local-button active" href="/notes/logic/part-i/ch03/#ch-03" rel="prev" title="1.4. Sequent Calculus and Automated Proof Search"><span class="arrow">←</span><span class="where">1.4. Sequent Calculus and Automated Proof Search</span></a><a class="local-button active" href="/notes/logic/part-i/ch05/#ch-05" rel="next" title="1.6. The Simply Typed Lambda Calculus and the Curry-Howard Isomorphism"><span class="where">1.6. The Simply Typed Lambda Calculus and the Curry-Howard Isomorphism</span><span class="arrow">→</span></a></nav>
+          <section>
+            
+            <p>
+              The <strong>lambda calculus</strong> was proposed by Alonzo Church in the 1930s as a formal
+model of computation. Its most striking feature is its economy: the whole
+language is built from just three concepts — <strong>variables</strong>, <strong>abstraction</strong>
+(defining functions) and <strong>application</strong> (calling functions). Despite this
+extreme simplicity, the lambda calculus is <strong>Turing-complete</strong>: every computable
+function can be represented in it.</p>
+            <p>
+              The lambda calculus is the theoretical foundation of functional languages such
+as Haskell, ML and Scheme and, more importantly for this course, it is the
+starting point for the study of type systems, programming language semantics
+and the type theory underlying proof assistants such as Lean. In this chapter
+we study the <strong>untyped</strong> version of the calculus. Our goals are:</p>
+            <ul>
+              <li>
+                <p>
+                  to present the syntax of the untyped lambda calculus together with the
+  notions of free variables, bound variables and alpha-equivalence;</p>
+                </li>
+              <li>
+                <p>
+                  to present the <em>call-by-value</em> operational semantics;</p>
+                </li>
+              <li>
+                <p>
+                  to show how booleans, natural numbers and functions over them can be
+  represented using nothing but functions (the <strong>Church encodings</strong>);</p>
+                </li>
+              <li>
+                <p>
+                  to present De Bruijn notation and the substitution operation in that
+  representation;</p>
+                </li>
+              <li>
+                <p>
+                  to discuss the main points of a Haskell implementation, available in
+  <code>haskell/src/Untyped</code>.</p>
+                </li>
+              </ul>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--Syntax">
+                1.5.1. Syntax</h2>
+              <p>
+                The grammar of the untyped lambda calculus is extremely simple. A term is a
+variable, an abstraction or an application:</p>
+              <p>
+                <code class="math display">t \;::=\; x \;\mid\; \lambda x.\, t \;\mid\; t\;t</code></p>
+              <p>
+                Each of these forms has an intuitive reading:</p>
+              <ul>
+                <li>
+                  <p>
+                    <code class="math inline">x</code> is a <strong>variable</strong>, that is, an arbitrary identifier;</p>
+                  </li>
+                <li>
+                  <p>
+                    <code class="math inline">\lambda x.\, t</code> is an <strong>abstraction</strong>: an (anonymous) function with parameter
+  <code class="math inline">x</code> and body <code class="math inline">t</code>;</p>
+                  </li>
+                <li>
+                  <p>
+                    <code class="math inline">t_1\;t_2</code> is an <strong>application</strong>: the function <code class="math inline">t_1</code> applied to the argument
+  <code class="math inline">t_2</code>.</p>
+                  </li>
+                </ul>
+              <p>
+                There are no numbers, booleans, conditionals or loops: all of these will be
+<strong>encoded</strong> using functions alone, as we shall see.</p>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--Syntax--Notational-conventions">
+                  1.5.1.1. Notational conventions</h3>
+                <p>
+                  To avoid an excess of parentheses, we adopt three standard conventions. First,
+application <strong>associates to the left</strong>:
+<code class="math display">t_1\;t_2\;t_3 \;=\; (t_1\;t_2)\;t_3</code>
+Second, the body of an abstraction extends as far to the right as possible:
+<code class="math display">\lambda x.\;t_1\;t_2 \;=\; \lambda x.\;(t_1\;t_2)</code>
+Finally, consecutive abstractions are abbreviated by a single lambda with
+several parameters:
+<code class="math display">\lambda x\,y\,z.\;t \;=\; \lambda x.\,\lambda y.\,\lambda z.\,t</code></p>
+                <p>
+                  Note that multi-argument functions are not primitive: a "two-argument" function
+is a function that takes the first argument and returns a function expecting
+the second. This technique is known as <strong>currying</strong>, in honour of Haskell Curry,
+and it is precisely how Haskell and Lean treat functions of several arguments.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--Syntax--Free-and-bound-variables">
+                  1.5.1.2. Free and bound variables</h3>
+                <p>
+                  An occurrence of a variable <code class="math inline">x</code> in a term <code class="math inline">t</code> is said to be <strong>bound</strong> if it lies
+within the scope of an abstraction <code class="math inline">\lambda x</code>; otherwise the occurrence is
+<strong>free</strong>. For instance, in the term <code class="math inline">\lambda x.\;x\;y</code>, the variable <code class="math inline">x</code> is
+bound (by the outermost lambda) while <code class="math inline">y</code> is free. The same variable may occur
+both free and bound in a single term: in <code class="math inline">x\;(\lambda x.\;x)</code> the first
+occurrence of <code class="math inline">x</code> is free and the second one is bound.</p>
+                <p>
+                  The set <code class="math inline">\text{FV}(t)</code> of free variables of a term is defined by recursion on
+its structure:
+<code class="math display">
+\begin{array}{lcl}
+\text{FV}(x) &amp; = &amp; \{x\} \\
+\text{FV}(\lambda x.\,t) &amp; = &amp; \text{FV}(t) \setminus \{x\} \\
+\text{FV}(t_1\;t_2) &amp; = &amp; \text{FV}(t_1) \cup \text{FV}(t_2)
+\end{array}
+</code>
+A term with no free variables, that is, with <code class="math inline">\text{FV}(t) = \emptyset</code>, is
+called <strong>closed</strong>, or a <strong>combinator</strong>. For example,
+<code class="math inline">\text{FV}(\lambda x.\,x\;y) = \text{FV}(x\;y) \setminus \{x\} = \{y\}</code>,
+whereas <code class="math inline">\lambda x.\,\lambda y.\,x</code> is closed.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--Syntax--Alpha-equivalence">
+                  1.5.1.3. Alpha-equivalence</h3>
+                <p>
+                  The name chosen for a function's parameter is irrelevant: the identity function
+is the same whether we write it as <code class="math inline">\lambda x.\,x</code> or as <code class="math inline">\lambda y.\,y</code>. We
+say that two terms are <strong>alpha-equivalent</strong>, written <code class="math inline">t =_\alpha t'</code>, when they
+differ only in the names of their bound variables:
+<code class="math display">\lambda x.\;x \;=_\alpha\; \lambda y.\;y \;=_\alpha\; \lambda z.\;z</code></p>
+                <p>
+                  In the lambda calculus, alpha-equivalent terms are regarded as <strong>identical</strong>.
+Renaming, however, must be done with care: <code class="math inline">\lambda x.\,x\;y</code> is
+alpha-equivalent to <code class="math inline">\lambda z.\,z\;y</code>, but <strong>not</strong> to <code class="math inline">\lambda y.\,y\;y</code> —
+when renaming <code class="math inline">x</code> to <code class="math inline">y</code>, the free variable <code class="math inline">y</code> would be <strong>captured</strong> by the
+lambda, changing the meaning of the term. This concern with capture will
+resurface in the definition of substitution and is the motivation for De Bruijn
+notation.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--Semantics___-call-by-value">
+                1.5.2. Semantics: call-by-value</h2>
+              <p>
+                The semantics of the lambda calculus is given by a <strong>reduction</strong> system that
+defines how terms are simplified. The fundamental rule is <strong>beta-reduction</strong>:
+<code class="math display">(\lambda x.\;t_1)\;t_2 \;\longrightarrow\; [x \mapsto t_2]\;t_1</code>
+It reads: applying <code class="math inline">\lambda x.\;t_1</code> to the argument <code class="math inline">t_2</code> reduces to the body
+<code class="math inline">t_1</code> with the free occurrences of <code class="math inline">x</code> replaced by <code class="math inline">t_2</code>. A term of the form
+<code class="math inline">(\lambda x.\,t_1)\;t_2</code> is called a <strong>redex</strong> (from <em>reducible expression</em>).
+For example:
+<code class="math display">(\lambda x.\;x\;x)\;(\lambda y.\;y) \;\longrightarrow\; (\lambda y.\;y)\;(\lambda y.\;y) \;\longrightarrow\; \lambda y.\;y</code></p>
+              <p>
+                The substitution <code class="math inline">[x \mapsto s]\,t</code> must avoid variable capture. It is defined
+by
+<code class="math display">
+\begin{array}{lcll}
+[x \mapsto s]\,x &amp; = &amp; s &amp; \\
+[x \mapsto s]\,y &amp; = &amp; y &amp; \text{if } y \neq x\\
+[x \mapsto s]\,(t_1\;t_2) &amp; = &amp; ([x \mapsto s]\,t_1)\;([x \mapsto s]\,t_2) &amp; \\
+[x \mapsto s]\,(\lambda x.\,t) &amp; = &amp; \lambda x.\,t &amp; \\
+[x \mapsto s]\,(\lambda y.\,t) &amp; = &amp; \lambda y.\,[x \mapsto s]\,t &amp; \text{if } y \neq x \text{ and } y \notin \text{FV}(s)
+\end{array}
+</code>
+and, when <code class="math inline">y \in \text{FV}(s)</code>, we first rename the bound <code class="math inline">y</code> to a fresh name
+(using alpha-equivalence) and only then proceed.</p>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--Semantics___-call-by-value--Evaluation-strategies">
+                  1.5.2.1. Evaluation strategies</h3>
+                <p>
+                  A term may contain several redexes, and beta-reduction by itself does not say
+which one to reduce. An <strong>evaluation strategy</strong> fixes that choice. In the
+<strong>call-by-value</strong> (CBV) strategy, used by most programming languages:</p>
+                <ul>
+                  <li>
+                    <p>
+                      the argument is <strong>fully evaluated</strong> before being passed to the function;</p>
+                    </li>
+                  <li>
+                    <p>
+                      there is no reduction under abstractions — the body of a function is only
+  evaluated once the function is applied.</p>
+                    </li>
+                  </ul>
+                <p>
+                  The <strong>values</strong> of CBV are therefore just the abstractions:
+<code class="math display">v \;::=\; \lambda x.\;t</code></p>
+                <p>
+                  The one-step reduction relation <code class="math inline">t \longrightarrow t'</code> is defined by the
+following three rules:
+<code class="math display">\frac{t_1 \;\longrightarrow\; t_1'}{t_1\;t_2 \;\longrightarrow\; t_1'\;t_2}\;\text{(E-App1)} \qquad \frac{t_2 \;\longrightarrow\; t_2'}{v_1\;t_2 \;\longrightarrow\; v_1\;t_2'}\;\text{(E-App2)}</code>
+<code class="math display">(\lambda x.\;t_{12})\;v_2 \;\longrightarrow\; [x \mapsto v_2]\;t_{12}\;\text{(E-Beta)}</code></p>
+                <p>
+                  Rule E-App1 says that we reduce the function first; E-App2 says that, once the
+function is a value, we reduce the argument; and E-Beta fires beta-reduction
+only when <strong>both</strong> function and argument are already values. Note that the
+metavariables <code class="math inline">v_1</code> in E-App2 and <code class="math inline">v_2</code> in E-Beta restrict when the rules
+apply: this is what makes evaluation deterministic — at each step, at most one
+rule applies.</p>
+                <p>
+                  As an example, consider the term
+<code class="math inline">(\lambda x.\;x)\;((\lambda y.\;y)\;(\lambda z.\;z))</code>. The function is already
+a value, but the argument is not; hence we apply E-App2, whose premise is
+obtained by E-Beta:
+<code class="math display">\frac{(\lambda y.\;y)\;(\lambda z.\;z) \;\longrightarrow\; \lambda z.\;z}{(\lambda x.\;x)\;((\lambda y.\;y)\;(\lambda z.\;z)) \;\longrightarrow\; (\lambda x.\;x)\;(\lambda z.\;z)}\;\text{(E-App2)}</code>
+Now both function and argument are values, and one E-Beta step completes the
+evaluation:
+<code class="math display">(\lambda x.\;x)\;(\lambda z.\;z) \;\longrightarrow\; \lambda z.\;z \;\text{(E-Beta)}</code></p>
+                <p>
+                  We write <code class="math inline">t \longrightarrow^* t'</code> for the reflexive and transitive closure of
+<code class="math inline">\longrightarrow</code>, that is, when <code class="math inline">t</code> reduces to <code class="math inline">t'</code> in zero or more steps.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--Semantics___-call-by-value--Normal-forms-and-non-termination">
+                  1.5.2.2. Normal forms and non-termination</h3>
+                <p>
+                  A term is in <strong>normal form</strong> when no reduction rule applies to it. Not every term
+has a normal form. The classic example is the combinator
+<code class="math inline">\Omega = (\lambda x.\;x\;x)\;(\lambda x.\;x\;x)</code>, which reduces to itself:
+<code class="math display">(\lambda x.\;x\;x)\;(\lambda x.\;x\;x) \;\longrightarrow\; (\lambda x.\;x\;x)\;(\lambda x.\;x\;x) \;\longrightarrow\;\cdots</code>
+The combinator <code class="math inline">\Omega</code> is the simplest non-terminating term. Its existence is
+the price of expressiveness: a Turing-complete calculus necessarily admits
+computations that do not terminate. In the next chapter we will see that a type
+system can rule out terms such as <code class="math inline">\Omega</code>, at the cost of some
+expressiveness.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--Church-encodings">
+                1.5.3. Church encodings</h2>
+              <p>
+                If the lambda calculus has only functions, how can we represent data? Church's
+answer is to <strong>encode</strong> each data type by its behaviour: a piece of data is
+represented by the way it can be <strong>used</strong>.</p>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--Church-encodings--Booleans">
+                  1.5.3.1. Booleans</h3>
+                <p>
+                  A boolean serves to choose between two alternatives. Thus we represent a
+boolean as a function of two arguments that returns one of them:
+<code class="math display">
+\begin{array}{lcl}
+\mathbf{true}  &amp; = &amp; \lambda t.\,\lambda f.\;t \\
+\mathbf{false} &amp; = &amp; \lambda t.\,\lambda f.\;f
+\end{array}
+</code>
+The conditional simply hands the branches over to the boolean:
+<code class="math display">\mathbf{if} \;=\; \lambda b.\,\lambda t.\,\lambda f.\;b\;t\;f</code>
+Let us check that <code class="math inline">\mathbf{if}\;\mathbf{true}\;M\;N \longrightarrow^* M</code>:
+<code class="math display">
+\begin{array}{cl}
+ &amp; (\lambda b.\,\lambda t.\,\lambda f.\;b\;t\;f)\;\mathbf{true}\;M\;N \\
+\longrightarrow^* &amp; \mathbf{true}\;M\;N \\
+= &amp; (\lambda t.\,\lambda f.\;t)\;M\;N \\
+\longrightarrow^* &amp; M
+\end{array}
+</code>
+(Here we assume that <code class="math inline">M</code> and <code class="math inline">N</code> are values, as required by the CBV
+strategy.) The logical operations are defined in a similar way:
+<code class="math display">
+\begin{array}{lcl}
+\mathbf{and} &amp; = &amp; \lambda b_1.\,\lambda b_2.\;b_1\;b_2\;\mathbf{false}\\
+\mathbf{or}  &amp; = &amp; \lambda b_1.\,\lambda b_2.\;b_1\;\mathbf{true}\;b_2 \\
+\mathbf{not} &amp; = &amp; \lambda b.\;b\;\mathbf{false}\;\mathbf{true}
+\end{array}
+</code>
+The intuition for <code class="math inline">\mathbf{and}</code> is: "if <code class="math inline">b_1</code> is true, the result is
+<code class="math inline">b_2</code>; otherwise it is false". Let us check that
+<code class="math inline">\mathbf{not}\;\mathbf{true} \longrightarrow^* \mathbf{false}</code>:
+<code class="math display">
+\begin{array}{cl}
+ &amp; (\lambda b.\;b\;\mathbf{false}\;\mathbf{true})\;\mathbf{true} \\
+\longrightarrow &amp; \mathbf{true}\;\mathbf{false}\;\mathbf{true} \\
+= &amp; (\lambda t.\,\lambda f.\;t)\;\mathbf{false}\;\mathbf{true} \\
+\longrightarrow^* &amp; \mathbf{false}
+\end{array}
+</code></p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--Church-encodings--Natural-numbers">
+                  1.5.3.2. Natural numbers</h3>
+                <p>
+                  <strong>Church numerals</strong> encode the natural number <code class="math inline">n</code> as the act of iterating a
+function <code class="math inline">n</code> times:
+<code class="math display">
+\begin{array}{lcl}
+\mathbf{0} &amp; = &amp; \lambda f.\,\lambda x.\;x \\
+\mathbf{1} &amp; = &amp; \lambda f.\,\lambda x.\;f\;x \\
+\mathbf{2} &amp; = &amp; \lambda f.\,\lambda x.\;f\,(f\;x) \\
+\mathbf{n} &amp; = &amp; \lambda f.\,\lambda x.\;\underbrace{f\,(f\,(\cdots(f}_{n}\;x)\cdots))
+\end{array}
+</code>
+In other words, the numeral <code class="math inline">\mathbf{n}</code> takes a function <code class="math inline">f</code> and a starting
+point <code class="math inline">x</code> and applies <code class="math inline">f</code> to <code class="math inline">x</code> exactly <code class="math inline">n</code> times. The successor applies
+<code class="math inline">f</code> one more time:
+<code class="math display">\mathbf{succ} = \lambda n.\,\lambda f.\,\lambda x.\;f\,(n\;f\;x)</code>
+For example, <code class="math inline">\mathbf{succ}\;\mathbf{1}</code> reduces to <code class="math inline">\mathbf{2}</code> (also
+reducing under lambdas in the second step):
+<code class="math display">
+\begin{array}{cl}
+ &amp; (\lambda n.\,\lambda f.\,\lambda x.\;f\,(n\;f\;x))\;\mathbf{1} \\
+\longrightarrow &amp; \lambda f.\,\lambda x.\;f\,(\mathbf{1}\;f\;x) \\
+\longrightarrow^* &amp; \lambda f.\,\lambda x.\;f\,(f\;x) \;=\; \mathbf{2}
+\end{array}
+</code>
+Addition applies <code class="math inline">f</code> <code class="math inline">m</code> times to the result of applying <code class="math inline">f</code> <code class="math inline">n</code> times to
+<code class="math inline">x</code>; multiplication iterates <code class="math inline">m</code> times the function <code class="math inline">n\;f</code> (which, in turn,
+applies <code class="math inline">f</code> <code class="math inline">n</code> times):
+<code class="math display">
+\begin{array}{lcl}
+\mathbf{plus} &amp; = &amp; \lambda m.\,\lambda n.\,\lambda f.\,\lambda x.\;m\;f\;(n\;f\;x) \\
+\mathbf{mult} &amp; = &amp; \lambda m.\,\lambda n.\,\lambda f.\;m\,(n\;f)
+\end{array}
+</code>
+Finally, the zero test iterates, starting from <code class="math inline">\mathbf{true}</code>, a function
+that always returns <code class="math inline">\mathbf{false}</code>. If the function is applied at least
+once, the result will be <code class="math inline">\mathbf{false}</code>:
+<code class="math display">\mathbf{iszero} = \lambda n.\;n\;(\lambda x.\;\mathbf{false})\;\mathbf{true}</code>
+Indeed, for the numeral zero:
+<code class="math display">
+\begin{array}{cl}
+ &amp; (\lambda n.\;n\;(\lambda x.\;\mathbf{false})\;\mathbf{true})\;\mathbf{0} \\
+\longrightarrow &amp; \mathbf{0}\;(\lambda x.\;\mathbf{false})\;\mathbf{true} \\
+= &amp; (\lambda f.\,\lambda x.\;x)\;(\lambda x.\;\mathbf{false})\;\mathbf{true} \\
+\longrightarrow^* &amp; \mathbf{true}
+\end{array}
+</code></p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--Church-encodings--Church-numerals-in-Lean">
+                  1.5.3.3. Church numerals in Lean</h3>
+                <p>
+                  Since Lean is itself a (typed) lambda calculus, we can transcribe the encodings
+above directly. For the terms to be well typed we need to give the numerals a
+type: a Church numeral is a function that, for any type <code class="math inline">\alpha</code>, takes
+<code class="math inline">f : \alpha \to \alpha</code> and <code class="math inline">x : \alpha</code> and returns an <code class="math inline">\alpha</code>.</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.namespace-12807" data-verso-hover="0">namespace</span><span class="inter-text"> </span><span class="unknown token" data-binding="">Ch04</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-12823">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.CBool" data-verso-hover="45" id="Ch04___CBool">CBool</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.5" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5" data-verso-hover="24">α</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-12871">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.ctrue" data-verso-hover="46" id="Ch04___ctrue">ctrue</span><span class="inter-text">  </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___CBool" title="Definition of example"><span class="const token" data-binding="const-Ch04.CBool" data-verso-hover="45">CBool</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-12893">fun</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.24" data-verso-hover="47">t</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.24" data-verso-hover="48">t</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-12908">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.cfalse" data-verso-hover="49" id="Ch04___cfalse">cfalse</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___CBool" title="Definition of example"><span class="const token" data-binding="const-Ch04.CBool" data-verso-hover="45">CBool</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-12930">fun</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.99" data-verso-hover="48">f</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.99" data-verso-hover="48">f</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-12945">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.cnot" data-verso-hover="50" id="Ch04___cnot">cnot</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.162" data-verso-hover="51">b</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___CBool" title="Definition of example"><span class="const token" data-binding="const-Ch04.CBool" data-verso-hover="45">CBool</span></a><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___CBool" title="Definition of example"><span class="const token" data-binding="const-Ch04.CBool" data-verso-hover="45">CBool</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-12977">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.169" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.172" data-verso-hover="52">t</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.175" data-verso-hover="52">f</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.162" data-verso-hover="51">b</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.169" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.175" data-verso-hover="52">f</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.172" data-verso-hover="52">t</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-13000">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.cand" data-verso-hover="53" id="Ch04___cand">cand</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.264" data-verso-hover="51">b₁</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.266" data-verso-hover="51">b₂</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___CBool" title="Definition of example"><span class="const token" data-binding="const-Ch04.CBool" data-verso-hover="45">CBool</span></a><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___CBool" title="Definition of example"><span class="const token" data-binding="const-Ch04.CBool" data-verso-hover="45">CBool</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-13042">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.275" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.278" data-verso-hover="52">t</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.281" data-verso-hover="52">f</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.264" data-verso-hover="51">b₁</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.275" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.266" data-verso-hover="51">b₂</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.275" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.278" data-verso-hover="52">t</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.281" data-verso-hover="52">f</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.281" data-verso-hover="52">f</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-13081">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.CBool.toBool" data-verso-hover="54" id="Ch04___CBool___toBool">CBool.toBool</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.393" data-verso-hover="51">b</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___CBool" title="Definition of example"><span class="const token" data-binding="const-Ch04.CBool" data-verso-hover="45">CBool</span></a><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Bool" data-verso-hover="55">Bool</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.393" data-verso-hover="51">b</span><span class="inter-text"> </span><span class="const token" data-binding="const-Bool" data-verso-hover="55">Bool</span><span class="inter-text"> </span><span class="const token" data-binding="const-Bool.true" data-verso-hover="56">true</span><span class="inter-text"> </span><span class="const token" data-binding="const-Bool.false" data-verso-hover="57">false</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-13139">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.Church" data-verso-hover="58" id="Ch04___Church">Church</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.443" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.443" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.443" data-verso-hover="24">α</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.443" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.443" data-verso-hover="24">α</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-13197">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.czero" data-verso-hover="59" id="Ch04___czero">czero</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Church" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church" data-verso-hover="58">Church</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-13219">fun</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.470" data-verso-hover="48">x</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.470" data-verso-hover="48">x</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-13234">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.csucc" data-verso-hover="60" id="Ch04___csucc">csucc</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.540" data-verso-hover="61">n</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Church" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church" data-verso-hover="58">Church</span></a><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Church" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church" data-verso-hover="58">Church</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-13269">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.547" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.550" data-verso-hover="62">f</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.554" data-verso-hover="52">x</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.550" data-verso-hover="62">f</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.540" data-verso-hover="61">n</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.547" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.550" data-verso-hover="62">f</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.554" data-verso-hover="52">x</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-13296">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.cplus" data-verso-hover="63" id="Ch04___cplus">cplus</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.656" data-verso-hover="61">m</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.658" data-verso-hover="61">n</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Church" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church" data-verso-hover="58">Church</span></a><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Church" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church" data-verso-hover="58">Church</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-13335">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.667" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.670" data-verso-hover="62">f</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.674" data-verso-hover="52">x</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.656" data-verso-hover="61">m</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.667" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.670" data-verso-hover="62">f</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.658" data-verso-hover="61">n</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.667" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.670" data-verso-hover="62">f</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.674" data-verso-hover="52">x</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-13367">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.cmult" data-verso-hover="64" id="Ch04___cmult">cmult</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.799" data-verso-hover="61">m</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.801" data-verso-hover="61">n</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Church" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church" data-verso-hover="58">Church</span></a><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Church" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church" data-verso-hover="58">Church</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-13404">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.810" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.813" data-verso-hover="62">f</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.799" data-verso-hover="61">m</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.810" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.801" data-verso-hover="61">n</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.810" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.813" data-verso-hover="62">f</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-13430">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.ciszero" data-verso-hover="65" id="Ch04___ciszero">ciszero</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.938" data-verso-hover="61">n</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Church" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church" data-verso-hover="58">Church</span></a><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___CBool" title="Definition of example"><span class="const token" data-binding="const-Ch04.CBool" data-verso-hover="45">CBool</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-13468">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.945" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.948" data-verso-hover="52">t</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.951" data-verso-hover="52">f</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.938" data-verso-hover="61">n</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.945" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-13488">fun</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.951" data-verso-hover="52">f</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.948" data-verso-hover="52">t</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-13503">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.Church.toNat" data-verso-hover="66" id="Ch04___Church___toNat">Church.toNat</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.1065" data-verso-hover="61">n</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Church" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church" data-verso-hover="58">Church</span></a><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1065" data-verso-hover="61">n</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="unknown token" data-binding="">·</span><span class="inter-text"> </span><span class="unknown token" data-binding="">+</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">1</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">0</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-13560">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.cone" data-verso-hover="69" id="Ch04___cone">cone</span><span class="inter-text">   </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Church" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church" data-verso-hover="58">Church</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___csucc" title="Definition of example"><span class="const token" data-binding="const-Ch04.csucc" data-verso-hover="60">csucc</span></a><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___czero" title="Definition of example"><span class="const token" data-binding="const-Ch04.czero" data-verso-hover="59">czero</span></a><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-13595">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.ctwo" data-verso-hover="70" id="Ch04___ctwo">ctwo</span><span class="inter-text">   </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Church" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church" data-verso-hover="58">Church</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___csucc" title="Definition of example"><span class="const token" data-binding="const-Ch04.csucc" data-verso-hover="60">csucc</span></a><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___cone" title="Definition of example"><span class="const token" data-binding="const-Ch04.cone" data-verso-hover="69">cone</span></a><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-13629">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.cthree" data-verso-hover="71" id="Ch04___cthree">cthree</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Church" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church" data-verso-hover="58">Church</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___csucc" title="Definition of example"><span class="const token" data-binding="const-Ch04.csucc" data-verso-hover="60">csucc</span></a><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___ctwo" title="Definition of example"><span class="const token" data-binding="const-Ch04.ctwo" data-verso-hover="70">ctwo</span></a><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><p>
+                  The function <code class="hl lean inline" data-lean-context="examples"><a href="/notes/logic/part-i/ch04/#Ch04___Church___toNat" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church.toNat" data-verso-hover="72">Church.toNat</span></a></code> converts a Church numeral into a Lean natural
+number: we simply choose <code class="math inline">f</code> to be the successor and <code class="math inline">x</code> to be zero. We can
+then test the operations:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="has-info information"><span class="hover-container"><span class="hover-info messages"><code class="verso-message information"><span class="text"></span><span class="highlighted"><span class="inter-text"></span><span class="unknown token" data-binding="">5</span><span class="inter-text"></span></span></code></span></span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.eval-13879" data-verso-hover="6">#eval</span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___cplus" title="Definition of example"><span class="const token" data-binding="const-Ch04.cplus" data-verso-hover="63">cplus</span></a><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___ctwo" title="Definition of example"><span class="const token" data-binding="const-Ch04.ctwo" data-verso-hover="70">ctwo</span></a><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___cthree" title="Definition of example"><span class="const token" data-binding="const-Ch04.cthree" data-verso-hover="71">cthree</span></a><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch04/#Ch04___Church___toNat" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church.toNat" data-verso-hover="66">toNat</span></a><span class="inter-text">
+</span><span class="has-info information"><span class="hover-container"><span class="hover-info messages"><code class="verso-message information"><span class="text"></span><span class="highlighted"><span class="inter-text"></span><span class="unknown token" data-binding="">6</span><span class="inter-text"></span></span></code></span></span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.eval-13911" data-verso-hover="6">#eval</span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___cmult" title="Definition of example"><span class="const token" data-binding="const-Ch04.cmult" data-verso-hover="64">cmult</span></a><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___ctwo" title="Definition of example"><span class="const token" data-binding="const-Ch04.ctwo" data-verso-hover="70">ctwo</span></a><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___cthree" title="Definition of example"><span class="const token" data-binding="const-Ch04.cthree" data-verso-hover="71">cthree</span></a><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch04/#Ch04___Church___toNat" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church.toNat" data-verso-hover="66">toNat</span></a><span class="inter-text">
+</span><span class="has-info information"><span class="hover-container"><span class="hover-info messages"><code class="verso-message information"><span class="text"></span><span class="highlighted"><span class="inter-text"></span><span class="const token" data-binding="const-Bool.true" data-verso-hover="56">true</span><span class="inter-text"></span></span></code></span></span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.eval-13943" data-verso-hover="6">#eval</span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___ciszero" title="Definition of example"><span class="const token" data-binding="const-Ch04.ciszero" data-verso-hover="65">ciszero</span></a><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___czero" title="Definition of example"><span class="const token" data-binding="const-Ch04.czero" data-verso-hover="59">czero</span></a><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch04/#Ch04___CBool___toBool" title="Definition of example"><span class="const token" data-binding="const-Ch04.CBool.toBool" data-verso-hover="54">toBool</span></a><span class="inter-text">
+</span><span class="has-info information"><span class="hover-container"><span class="hover-info messages"><code class="verso-message information"><span class="text"></span><span class="highlighted"><span class="inter-text"></span><span class="const token" data-binding="const-Bool.false" data-verso-hover="57">false</span><span class="inter-text"></span></span></code></span></span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.eval-13972" data-verso-hover="6">#eval</span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___cand" title="Definition of example"><span class="const token" data-binding="const-Ch04.cand" data-verso-hover="53">cand</span></a><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___ctrue" title="Definition of example"><span class="const token" data-binding="const-Ch04.ctrue" data-verso-hover="46">ctrue</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___cnot" title="Definition of example"><span class="const token" data-binding="const-Ch04.cnot" data-verso-hover="50">cnot</span></a><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___ctrue" title="Definition of example"><span class="const token" data-binding="const-Ch04.ctrue" data-verso-hover="46">ctrue</span></a><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch04/#Ch04___CBool___toBool" title="Definition of example"><span class="const token" data-binding="const-Ch04.CBool.toBool" data-verso-hover="54">toBool</span></a><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><pre class="hl lean lean-output information"><span class="verso-message"><span class="text"></span><span class="text"></span><span class="highlighted"><span class="unknown token" data-binding="">5</span></span></span></pre>
+<pre class="hl lean lean-output information"><span class="verso-message"><span class="text"></span><span class="text"></span><span class="highlighted"><span class="unknown token" data-binding="">6</span></span></span></pre>
+<pre class="hl lean lean-output information"><span class="verso-message"><span class="text"></span><span class="text"></span><span class="highlighted"><span class="const token" data-binding="const-Bool.true" data-verso-hover="56">true</span></span></span></pre>
+<pre class="hl lean lean-output information"><span class="verso-message"><span class="text"></span><span class="text"></span><span class="highlighted"><span class="const token" data-binding="const-Bool.false" data-verso-hover="57">false</span></span></span></pre>
+<p>
+                  Beyond testing, we can <strong>prove</strong> properties. Since the definitions are functions,
+the equalities below hold by pure computation (reduction), and the <code>rfl</code> tactic
+checks them:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-14317">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___cplus" title="Definition of example"><span class="const token" data-binding="const-Ch04.cplus" data-verso-hover="63">cplus</span></a><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___ctwo" title="Definition of example"><span class="const token" data-binding="const-Ch04.ctwo" data-verso-hover="70">ctwo</span></a><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___ctwo" title="Definition of example"><span class="const token" data-binding="const-Ch04.ctwo" data-verso-hover="70">ctwo</span></a><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch04/#Ch04___Church___toNat" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church.toNat" data-verso-hover="66">toNat</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">=</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">4</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="const token" data-binding="const-rfl" data-verso-hover="9">rfl</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-14362">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.44" data-verso-hover="61">n</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Church" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church" data-verso-hover="58">Church</span></a><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___csucc" title="Definition of example"><span class="const token" data-binding="const-Ch04.csucc" data-verso-hover="60">csucc</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.44" data-verso-hover="61">n</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch04/#Ch04___Church___toNat" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church.toNat" data-verso-hover="66">toNat</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.44" data-verso-hover="61">n</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch04/#Ch04___Church___toNat" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church.toNat" data-verso-hover="66">toNat</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">+</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">1</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="const token" data-binding="const-rfl" data-verso-hover="9">rfl</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-14422">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.125" data-verso-hover="61">m</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.127" data-verso-hover="61">n</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Church" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church" data-verso-hover="58">Church</span></a><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+    </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___cplus" title="Definition of example"><span class="const token" data-binding="const-Ch04.cplus" data-verso-hover="63">cplus</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.125" data-verso-hover="61">m</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.127" data-verso-hover="61">n</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch04/#Ch04___Church___toNat" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church.toNat" data-verso-hover="66">toNat</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.125" data-verso-hover="61">m</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="unknown token" data-binding="">·</span><span class="inter-text"> </span><span class="unknown token" data-binding="">+</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">1</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.127" data-verso-hover="61">n</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch04/#Ch04___Church___toNat" title="Definition of example"><span class="const token" data-binding="const-Ch04.Church.toNat" data-verso-hover="66">toNat</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="const token" data-binding="const-rfl" data-verso-hover="9">rfl</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code></section>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--De-Bruijn-notation">
+                1.5.4. De Bruijn notation</h2>
+              <p>
+                In the named notation, alpha-equivalent terms are considered equal but have
+different representations. This complicates any implementation: checking
+alpha-equivalence and performing capture-avoiding substitution are delicate
+operations and a frequent source of bugs. <strong>De Bruijn notation</strong>, proposed by
+Nicolaas de Bruijn in 1972 in the context of the Automath system, eliminates
+variable names altogether, replacing them with numeric indices.</p>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--De-Bruijn-notation--De-Bruijn-indices">
+                  1.5.4.1. De Bruijn indices</h3>
+                <p>
+                  The <strong>De Bruijn index</strong> of a variable occurrence is the number of lambdas
+separating it from the lambda that binds it. Thus index <code class="math inline">0</code> refers to the
+nearest lambda, <code class="math inline">1</code> to the next one, and so on:
+<code class="math display">
+\begin{array}{lcl}
+\lambda x.\;x &amp; \leadsto &amp; \lambda.\;0 \\
+\lambda x.\,\lambda y.\;x &amp; \leadsto &amp; \lambda.\,\lambda.\;1 \\
+\lambda x.\,\lambda y.\;y &amp; \leadsto &amp; \lambda.\,\lambda.\;0 \\
+\lambda x.\,\lambda y.\;x\;y &amp; \leadsto &amp; \lambda.\,\lambda.\;1\;0
+\end{array}
+</code>
+The great advantage is that alpha-equivalent terms have <strong>the same</strong>
+representation:
+<code class="math display">\lambda x.\;x \;=_\alpha\; \lambda y.\;y \;=_\alpha\; \lambda z.\;z \;\leadsto\; \lambda.\;0</code>
+Hence alpha-equivalence becomes syntactic equality. The grammar of terms
+becomes:
+<code class="math display">t \;::=\; n \;\mid\; \lambda.\,t \;\mid\; t\;t \qquad (n \in \mathbb{N})</code></p>
+                <p>
+                  Note that the same variable may have different indices at different points of
+the term: in <code class="math inline">\lambda x.\,x\;(\lambda y.\,x)</code>, the first occurrence of <code class="math inline">x</code>
+has index <code class="math inline">0</code> and the second has index <code class="math inline">1</code>, giving
+<code class="math inline">\lambda.\,0\;(\lambda.\,1)</code>. Free variables are represented by indices that
+exceed the number of enclosing lambdas; they point into an external context.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--De-Bruijn-notation--Shift">
+                  1.5.4.2. Shift</h3>
+                <p>
+                  When performing a substitution, a term may be moved inside (or outside) of
+lambdas, and the indices of its free variables must be adjusted accordingly.
+The <strong>shift</strong> operator <code class="math inline">\uparrow^d_c\,t</code> increments by <code class="math inline">d</code> every free index of
+<code class="math inline">t</code> that is greater than or equal to the <strong>cutoff</strong> <code class="math inline">c</code>. The cutoff ensures
+that the variables bound inside <code class="math inline">t</code> itself are left untouched:
+<code class="math display">
+\begin{array}{lcl}
+\uparrow^d_c\,k &amp; = &amp; \begin{cases} k &amp; \text{if } k &lt; c \\ k + d &amp; \text{if } k \geq c \end{cases} \\[1em]
+\uparrow^d_c(\lambda.\,t) &amp; = &amp; \lambda.\,\uparrow^d_{c+1} t \\
+\uparrow^d_c(t_1\;t_2) &amp; = &amp; (\uparrow^d_c t_1)\;(\uparrow^d_c t_2)
+\end{array}
+</code>
+When going under a lambda the cutoff is incremented, since index <code class="math inline">c</code> now
+refers to a variable bound by that lambda. For example,
+<code class="math inline">\uparrow^2_0(\lambda.\,0\;1) = \lambda.\,0\;3</code>: index <code class="math inline">0</code> is bound and
+stays unchanged; index <code class="math inline">1</code> is free and gets shifted.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--De-Bruijn-notation--Substitution">
+                  1.5.4.3. Substitution</h3>
+                <p>
+                  The substitution <code class="math inline">[j \mapsto s]\,t</code> replaces index <code class="math inline">j</code> with the term <code class="math inline">s</code> in
+<code class="math inline">t</code>:
+<code class="math display">
+\begin{array}{lcl}
+[j \mapsto s]\,k &amp; = &amp; \begin{cases} s &amp; \text{if } k = j \\ k &amp; \text{otherwise} \end{cases} \\[1em]
+[j \mapsto s]\,(\lambda.\,t) &amp; = &amp; \lambda.\,[j{+}1 \mapsto \uparrow^1_0 s]\,t \\
+[j \mapsto s]\,(t_1\;t_2) &amp; = &amp; ([j \mapsto s]\,t_1)\;([j \mapsto s]\,t_2)
+\end{array}
+</code>
+The interesting case is the abstraction: under an additional lambda, the
+variable we want to replace now has index <code class="math inline">j + 1</code>, and the free variables of
+<code class="math inline">s</code> must also be shifted by one so that they keep pointing to the same outer
+binders. There is no need whatsoever to rename variables: capture is avoided
+automatically by the shifts.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--De-Bruijn-notation--Beta-reduction">
+                  1.5.4.4. Beta-reduction</h3>
+                <p>
+                  With shift and substitution in hand, beta-reduction in De Bruijn notation is:
+<code class="math display">(\lambda.\,t_1)\;t_2 \;\longrightarrow\; \uparrow^{-1}_0\!\left([0 \mapsto \uparrow^1_0\,t_2]\;t_1\right)</code>
+Two adjustments deserve an explanation. The argument is shifted by
+<code class="math inline">\uparrow^1_0\,t_2</code> because, once placed in the body <code class="math inline">t_1</code>, it lies
+(momentarily) under the lambda being eliminated; its free indices must be
+incremented. After the substitution that lambda disappears, so the free indices
+that pointed "beyond" it must be decremented — hence the outer
+<code class="math inline">\uparrow^{-1}_0</code>.</p>
+                <p>
+                  For example, the reduction of <code class="math inline">(\lambda.\;0)\;(\lambda.\;0)</code> is:
+<code class="math display">\uparrow^{-1}_0\!\left([0 \mapsto \uparrow^1_0(\lambda.\;0)]\;0\right) = \uparrow^{-1}_0\!\left([0 \mapsto \lambda.\;0]\;0\right) = \uparrow^{-1}_0\!(\lambda.\;0) = \lambda.\;0</code></p>
+                <p>
+                  An example in which the shift is essential: consider
+<code class="math inline">\lambda.\,(\lambda.\,\lambda.\,1)\;0</code>, that is,
+<code class="math inline">\lambda z.\,(\lambda x.\,\lambda y.\,x)\;z</code>. Reducing the inner redex, we
+should obtain <code class="math inline">\lambda z.\,\lambda y.\,z</code>, i.e., <code class="math inline">\lambda.\,\lambda.\,1</code>.
+Indeed, when substituting index <code class="math inline">0</code> in the body <code class="math inline">\lambda.\,1</code>, we go under
+one lambda and the substituted term <code class="math inline">\uparrow^1_0 0 = 1</code> is shifted again to
+<code class="math inline">2</code>; afterwards, the shift <code class="math inline">\uparrow^{-1}_0</code> brings it back to <code class="math inline">1</code>.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--De-Bruijn-notation--Converting-between-representations">
+                  1.5.4.5. Converting between representations</h3>
+                <p>
+                  Humans prefer names; implementations prefer indices. To convert a named term
+into a De Bruijn term we use a <strong>context</strong> <code class="math inline">\Gamma</code>: a list of variable names,
+with the most recently bound variable at the front. The index of a variable is
+its position in the context:
+<code class="math display">
+\begin{array}{lcl}
+\text{conv}(\Gamma, x) &amp; = &amp; i \;\text{ where } \Gamma[i] = x \\
+\text{conv}(\Gamma, \lambda x.\,t) &amp; = &amp; \lambda.\;\text{conv}(x:\Gamma,\, t) \\
+\text{conv}(\Gamma, t_1\;t_2) &amp; = &amp; \text{conv}(\Gamma,t_1)\;\text{conv}(\Gamma,t_2)
+\end{array}
+</code>
+If <code class="math inline">x</code> occurs several times in <code class="math inline">\Gamma</code>, we take the first occurrence (the
+innermost one), which correctly implements variable shadowing. The inverse
+conversion recovers names from the context and invents fresh names for the
+lambdas:
+<code class="math display">
+\begin{array}{lcl}
+\text{conv}^{-1}(\Gamma, k) &amp; = &amp; \Gamma[k] \\
+\text{conv}^{-1}(\Gamma, \lambda.\,t) &amp; = &amp; \lambda x.\;\text{conv}^{-1}(x:\Gamma,\,t) \quad \text{where } x \notin \Gamma\\
+\text{conv}^{-1}(\Gamma, t_1\;t_2) &amp; = &amp; \text{conv}^{-1}(\Gamma,t_1)\;\text{conv}^{-1}(\Gamma,t_2)
+\end{array}
+</code></p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--De-Bruijn-notation--De-Bruijn-terms-in-Lean">
+                  1.5.4.6. De Bruijn terms in Lean</h3>
+                <p>
+                  The definitions above can be implemented directly. In Lean we represent terms
+by an inductive type and define shift, substitution and beta-reduction. We use
+an integer displacement <code class="math inline">d</code> to allow negative shifts. The auxiliary function
+<code>Term.pp</code> merely prints terms in the notation used in the text.</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.inductive-20584" data-verso-hover="73">inductive</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74" id="Ch04___Term">Term</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-null-20599">where</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75" id="Ch04___Term___var">var</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76" id="Ch04___Term___lam">lam</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77" id="Ch04___Term___app">app</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-null-20687">deriving</span><span class="inter-text"> </span><span class="const token" data-binding="const-DecidableEq" data-verso-hover="78">DecidableEq</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.open-20709" data-verso-hover="79">open</span><span class="inter-text"> </span><span class="unknown token" data-binding="">Term</span><span class="inter-text">
+
+-- printing in the style λ. 1 (1 0)
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-20757">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.Term.pp" data-verso-hover="80" id="Ch04___Term___pp">Term.pp</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="const token" data-binding="const-String" data-verso-hover="81">String</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3358" data-verso-hover="68">k</span><span class="inter-text">           </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="const token" data-binding="const-ToString.toString" data-verso-hover="82">toString</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3358" data-verso-hover="68">k</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3397" data-verso-hover="83">t</span><span class="inter-text">           </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="literal string token" data-binding="" data-verso-hover="84">"λ. "</span><span class="inter-text"> </span><span class="unknown token" data-binding="">++</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3397" data-verso-hover="83">t</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___pp" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.pp" data-verso-hover="80">pp</span></a><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___app" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77">app</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3445" data-verso-hover="83">t</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3446" data-verso-hover="83">u</span><span class="inter-text">   </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="literal string token" data-binding="" data-verso-hover="85">"(λ. "</span><span class="inter-text"> </span><span class="unknown token" data-binding="">++</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3445" data-verso-hover="83">t</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___pp" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.pp" data-verso-hover="80">pp</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">++</span><span class="inter-text"> </span><span class="literal string token" data-binding="" data-verso-hover="86">") "</span><span class="inter-text"> </span><span class="unknown token" data-binding="">++</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___pp___ppArg" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.pp.ppArg" data-verso-hover="87">ppArg</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3446" data-verso-hover="83">u</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___app" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77">app</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3501" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3502" data-verso-hover="83">u</span><span class="inter-text">         </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3501" data-verso-hover="83">t</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___pp" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.pp" data-verso-hover="80">pp</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">++</span><span class="inter-text"> </span><span class="literal string token" data-binding="" data-verso-hover="88">" "</span><span class="inter-text"> </span><span class="unknown token" data-binding="">++</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___pp___ppArg" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.pp.ppArg" data-verso-hover="87">ppArg</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3502" data-verso-hover="83">u</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.whereDecls-20963">where</span><span class="inter-text">
+  </span><span class="const token" data-binding="const-Ch04.Term.pp.ppArg" data-verso-hover="87" id="Ch04___Term___pp___ppArg">ppArg</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="const token" data-binding="const-String" data-verso-hover="81">String</span><span class="inter-text">
+    </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3175" data-verso-hover="68">k</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="const token" data-binding="const-ToString.toString" data-verso-hover="82">toString</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3175" data-verso-hover="68">k</span><span class="inter-text">
+    </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3213" data-verso-hover="83">t</span><span class="inter-text">     </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="literal string token" data-binding="" data-verso-hover="89">"("</span><span class="inter-text"> </span><span class="unknown token" data-binding="">++</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3213" data-verso-hover="83">t</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___pp" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.pp" data-verso-hover="80">pp</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">++</span><span class="inter-text"> </span><span class="literal string token" data-binding="" data-verso-hover="90">")"</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.instance-21056">instance</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Repr" data-verso-hover="91">Repr</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.whereStructInst-21077">where</span><span class="inter-text">
+  </span><span class="const token" data-binding="const-Repr.reprPrec" data-verso-hover="92">reprPrec</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.128655" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.128655" data-verso-hover="83">t</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___pp" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.pp" data-verso-hover="80">pp</span></a><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-21107">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.shift" data-verso-hover="93" id="Ch04___shift">shift</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.128777" data-verso-hover="94">d</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Int" data-verso-hover="95">Int</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.128811" data-verso-hover="68">c</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.128812" data-verso-hover="68">k</span><span class="inter-text">   </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-termIfThenElse-21169" data-verso-hover="96">if</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.128812" data-verso-hover="68">k</span><span class="inter-text"> </span><span class="unknown token" data-binding="">&lt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.128811" data-verso-hover="68">c</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-termIfThenElse-21169" data-verso-hover="96">then</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.128812" data-verso-hover="68">k</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-termIfThenElse-21169" data-verso-hover="96">else</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.128812" data-verso-hover="68">k</span><span class="inter-text"> </span><span class="unknown token" data-binding="">+</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.128777" data-verso-hover="94">d</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><span class="const token" data-binding="const-Int.toNat" data-verso-hover="97">toNat</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129037" data-verso-hover="68">c</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129038" data-verso-hover="83">t</span><span class="inter-text">   </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___shift" title="Definition of example"><span class="const token" data-binding="const-Ch04.shift" data-verso-hover="93">shift</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.128777" data-verso-hover="94">d</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.129037" data-verso-hover="68">c</span><span class="inter-text"> </span><span class="unknown token" data-binding="">+</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">1</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129038" data-verso-hover="83">t</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129121" data-verso-hover="68">c</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___app" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77">app</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129122" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129123" data-verso-hover="83">u</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___app" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77">app</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___shift" title="Definition of example"><span class="const token" data-binding="const-Ch04.shift" data-verso-hover="93">shift</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.128777" data-verso-hover="94">d</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129121" data-verso-hover="68">c</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129122" data-verso-hover="83">t</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___shift" title="Definition of example"><span class="const token" data-binding="const-Ch04.shift" data-verso-hover="93">shift</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.128777" data-verso-hover="94">d</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129121" data-verso-hover="68">c</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129123" data-verso-hover="83">u</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-21305">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.subst" data-verso-hover="98" id="Ch04___subst">subst</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.129728" data-verso-hover="68">j</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.129730" data-verso-hover="83">s</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129752" data-verso-hover="68">k</span><span class="inter-text">   </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-termIfThenElse-21367" data-verso-hover="96">if</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129752" data-verso-hover="68">k</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129728" data-verso-hover="68">j</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-termIfThenElse-21367" data-verso-hover="96">then</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129730" data-verso-hover="83">s</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-termIfThenElse-21367" data-verso-hover="96">else</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129752" data-verso-hover="68">k</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129771" data-verso-hover="83">t</span><span class="inter-text">   </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___subst" title="Definition of example"><span class="const token" data-binding="const-Ch04.subst" data-verso-hover="98">subst</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.129728" data-verso-hover="68">j</span><span class="inter-text"> </span><span class="unknown token" data-binding="">+</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">1</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___shift" title="Definition of example"><span class="const token" data-binding="const-Ch04.shift" data-verso-hover="93">shift</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="94">1</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">0</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129730" data-verso-hover="83">s</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129771" data-verso-hover="83">t</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___app" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77">app</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129860" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129861" data-verso-hover="83">u</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___app" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77">app</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___subst" title="Definition of example"><span class="const token" data-binding="const-Ch04.subst" data-verso-hover="98">subst</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129728" data-verso-hover="68">j</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129730" data-verso-hover="83">s</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129860" data-verso-hover="83">t</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___subst" title="Definition of example"><span class="const token" data-binding="const-Ch04.subst" data-verso-hover="98">subst</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129728" data-verso-hover="68">j</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129730" data-verso-hover="83">s</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.129861" data-verso-hover="83">u</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-21493">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.beta" data-verso-hover="99" id="Ch04___beta">beta</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.130384" data-verso-hover="83">body</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.130386" data-verso-hover="83">arg</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><a href="/notes/logic/part-i/ch04/#Ch04___shift" title="Definition of example"><span class="const token" data-binding="const-Ch04.shift" data-verso-hover="93">shift</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="unknown token" data-binding="">-</span><span class="typed token" data-binding="" data-verso-hover="94">1</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">0</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___subst" title="Definition of example"><span class="const token" data-binding="const-Ch04.subst" data-verso-hover="98">subst</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">0</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___shift" title="Definition of example"><span class="const token" data-binding="const-Ch04.shift" data-verso-hover="93">shift</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="94">1</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">0</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.130386" data-verso-hover="83">arg</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.130384" data-verso-hover="83">body</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><p>
+                  We can test the example from the previous section: reducing the redex
+<code class="math inline">(\lambda.\,\lambda.\,1)\;0</code> under an outer lambda amounts to computing
+<code>beta (lam (var 1)) (var 0)</code>.</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="has-info information"><span class="hover-container"><span class="hover-info messages"><code class="verso-message information"><span class="text"></span><span class="text">λ. 1</span></code></span></span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.eval-21777" data-verso-hover="6">#eval</span></span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___beta" title="Definition of example"><span class="const token" data-binding="const-Ch04.beta" data-verso-hover="99">beta</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">1</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">0</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+</span><span class="has-info information"><span class="hover-container"><span class="hover-info messages"><code class="verso-message information"><span class="text"></span><span class="text">λ. 0</span></code></span></span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.eval-21810" data-verso-hover="6">#eval</span></span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___beta" title="Definition of example"><span class="const token" data-binding="const-Ch04.beta" data-verso-hover="99">beta</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">0</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">0</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><pre class="hl lean lean-output information"><span class="verso-message"><span class="text"></span><span class="text"></span><span class="text">λ. 1</span></span></pre>
+<pre class="hl lean lean-output information"><span class="verso-message"><span class="text"></span><span class="text"></span><span class="text">λ. 0</span></span></pre>
+<p>
+                  We can also prove simple properties, such as the fact that shifting by zero
+leaves the term unchanged:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.theorem-22016">theorem</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.shift_zero" data-verso-hover="100" id="Ch04___shift_zero">shift_zero</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="68">c</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+    </span><a href="/notes/logic/part-i/ch04/#Ch04___shift" title="Definition of example"><span class="const token" data-binding="const-Ch04.shift" data-verso-hover="93">shift</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="94">0</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="68">c</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-9045211331581167604-22081-22083-11"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.byTactic-22081" data-verso-hover="42">by</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-9045211331581167604-22081-22083-11"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.2" data-verso-hover="83">t</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.4" data-verso-hover="68">c</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="inter-text"></span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><a href="/notes/logic/part-i/ch04/#Ch04___shift" title="Definition of example"><span class="const token" data-binding="const-Ch04.shift" data-verso-hover="93">shift</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">0</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="68">c</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="13">=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="83">t</span></span></span></span></span></span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.induction-22086" data-verso-hover="101">induction</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-null-22098">generalizing</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="68">c</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.inductionAlts-22113" data-verso-hover="102">with</span><span class="inter-text">
+  </span><span class="tactic"><label for="tactic-state-2625460096142468107-22120-22130-13"><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.39" data-verso-hover="68">k</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-2625460096142468107-22120-22130-13"><span class="tactic-state"><span class="goal"><span class="labeled-case" checked><label class="case-label"><input type="checkbox" id="--verso-unique-14" checked><span for="--verso-unique-14" class="goal-name">var</span></label><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.39" data-verso-hover="68">k</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.42" data-verso-hover="68">c</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="inter-text"></span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><a href="/notes/logic/part-i/ch04/#Ch04___shift" title="Definition of example"><span class="const token" data-binding="const-Ch04.shift" data-verso-hover="93">shift</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">0</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.42" data-verso-hover="68">c</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.39" data-verso-hover="68">k</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="13">=</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.39" data-verso-hover="68">k</span></span></span></span></span></span></span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-7-22131-22143-15"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.simp-22131" data-verso-hover="103">simp</span><span class="inter-text"> </span><span class="unknown token" data-binding="">[</span><a href="/notes/logic/part-i/ch04/#Ch04___shift" title="Definition of example"><span class="const token" data-binding="const-Ch04.shift" data-verso-hover="93">shift</span></a><span class="unknown token" data-binding="">]</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-7-22131-22143-15"><span class="tactic-state">All goals completed! 🐙</span></span><span class="inter-text">
+  </span><span class="tactic"><label for="tactic-state-12636911953703664678-22146-22159-16"><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.303" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.304" data-verso-hover="104">ih</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-12636911953703664678-22146-22159-16"><span class="tactic-state"><span class="goal"><span class="labeled-case" checked><label class="case-label"><input type="checkbox" id="--verso-unique-17" checked><span for="--verso-unique-17" class="goal-name">lam</span></label><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.303" data-verso-hover="83">t</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.304" data-verso-hover="104">ih</span></span><span class="colon">:</span><span class="type"><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.442" data-verso-hover="68">c</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="unknown token" data-binding="">),</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___shift" title="Definition of example"><span class="const token" data-binding="const-Ch04.shift" data-verso-hover="93">shift</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">0</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.442" data-verso-hover="68">c</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.303" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="13">=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.303" data-verso-hover="83">t</span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.308" data-verso-hover="68">c</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="inter-text"></span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><a href="/notes/logic/part-i/ch04/#Ch04___shift" title="Definition of example"><span class="const token" data-binding="const-Ch04.shift" data-verso-hover="93">shift</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">0</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.308" data-verso-hover="68">c</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.303" data-verso-hover="83">t</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="13">=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.303" data-verso-hover="83">t</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a></span></span></span></span></span></span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-7-22160-22176-18"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.simp-22160" data-verso-hover="103">simp</span><span class="inter-text"> </span><span class="unknown token" data-binding="">[</span><a href="/notes/logic/part-i/ch04/#Ch04___shift" title="Definition of example"><span class="const token" data-binding="const-Ch04.shift" data-verso-hover="93">shift</span></a><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.304" data-verso-hover="104">ih</span><span class="unknown token" data-binding="">]</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-7-22160-22176-18"><span class="tactic-state">All goals completed! 🐙</span></span><span class="inter-text">
+  </span><span class="tactic"><label for="tactic-state-13792591109987583320-22179-22199-19"><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___app" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77">app</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.370" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.371" data-verso-hover="83">u</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.372" data-verso-hover="104">iht</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.373" data-verso-hover="105">ihu</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-13792591109987583320-22179-22199-19"><span class="tactic-state"><span class="goal"><span class="labeled-case" checked><label class="case-label"><input type="checkbox" id="--verso-unique-20" checked><span for="--verso-unique-20" class="goal-name">app</span></label><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.370" data-verso-hover="83">t</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.371" data-verso-hover="83">u</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.372" data-verso-hover="104">iht</span></span><span class="colon">:</span><span class="type"><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.442" data-verso-hover="68">c</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="unknown token" data-binding="">),</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___shift" title="Definition of example"><span class="const token" data-binding="const-Ch04.shift" data-verso-hover="93">shift</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">0</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.442" data-verso-hover="68">c</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.370" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="13">=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.370" data-verso-hover="83">t</span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.373" data-verso-hover="105">ihu</span></span><span class="colon">:</span><span class="type"><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.442" data-verso-hover="68">c</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="unknown token" data-binding="">),</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___shift" title="Definition of example"><span class="const token" data-binding="const-Ch04.shift" data-verso-hover="93">shift</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">0</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.442" data-verso-hover="68">c</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.371" data-verso-hover="83">u</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="13">=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.371" data-verso-hover="83">u</span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.378" data-verso-hover="68">c</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="inter-text"></span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><a href="/notes/logic/part-i/ch04/#Ch04___shift" title="Definition of example"><span class="const token" data-binding="const-Ch04.shift" data-verso-hover="93">shift</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">0</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.378" data-verso-hover="68">c</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.370" data-verso-hover="83">t</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___app" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77">app</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.371" data-verso-hover="83">u</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="const token" data-binding="const-Eq" data-verso-hover="13">=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.370" data-verso-hover="83">t</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___app" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77">app</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.371" data-verso-hover="83">u</span></span></span></span></span></span></span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-7-22200-22222-21"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.simp-22200" data-verso-hover="103">simp</span><span class="inter-text"> </span><span class="unknown token" data-binding="">[</span><a href="/notes/logic/part-i/ch04/#Ch04___shift" title="Definition of example"><span class="const token" data-binding="const-Ch04.shift" data-verso-hover="93">shift</span></a><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.372" data-verso-hover="104">iht</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.373" data-verso-hover="105">ihu</span><span class="unknown token" data-binding="">]</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-7-22200-22222-21"><span class="tactic-state">All goals completed! 🐙</span></span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code></section>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--Implementation-in-Haskell">
+                1.5.5. Implementation in Haskell</h2>
+              <p>
+                The folder <code>haskell/src/Untyped</code> contains an interactive interpreter (REPL) for
+the untyped lambda calculus, which accepts terms both with names and with De
+Bruijn indices. Below we discuss its main points.</p>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--Implementation-in-Haskell--Data-types">
+                  1.5.5.1. Data types</h3>
+                <p>
+                  There are two representations of terms. The named representation
+(<code>Untyped.Syntax.Named</code>) follows the original grammar:</p>
+                <pre>data Term
+  = Var String       -- variable
+  | Lam String Term  -- λx. t
+  | App Term Term    -- t1 t2
+</pre>
+<p>
+                  The De Bruijn representation (<code>Untyped.Syntax.DeBruijn</code>) replaces names with
+indices and drops the parameter name from the <code>Lam</code> constructor:</p>
+                <pre>data Term
+  = Var Int      -- index
+  | Lam Term     -- λ. t  (no name)
+  | App Term Term
+</pre></section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--Implementation-in-Haskell--Conversions">
+                  1.5.5.2. Conversions</h3>
+                <p>
+                  The conversion from names to indices follows the function <code class="math inline">\text{conv}</code>. The
+context is a list of names and <code>findIndex</code> returns the first position at which
+the name occurs. Since the conversion may fail (unbound variable), the result
+lives in the <code>Either String</code> monad, and the applicative operators <code>&lt;$&gt;</code> and
+<code>&lt;*&gt;</code> propagate errors:</p>
+                <pre>type Context = [String]
+
+fromNamed :: Context -&gt; N.Term -&gt; Either String Term
+fromNamed ctx (N.Var x) =
+  case findIndex (== x) ctx of
+    Just i  -&gt; Right (Var i)
+    Nothing -&gt; Left ("Unbound variable: " ++ x)
+fromNamed ctx (N.Lam x body) =
+  Lam &lt;$&gt; fromNamed (x : ctx) body
+fromNamed ctx (N.App t1 t2) =
+  App &lt;$&gt; fromNamed ctx t1 &lt;*&gt; fromNamed ctx t2
+</pre>
+<p>
+                  The inverse conversion generates a fresh name for each lambda (<code>freshName</code>
+picks the first name in the sequence <code>a</code>, <code>b</code>, ..., <code>z</code>, <code>a1</code>, ... that does
+not occur in the context); free indices exceeding the context are displayed as
+<code>_k</code>:</p>
+                <pre>toNamed :: Context -&gt; Term -&gt; N.Term
+toNamed ctx (Var i)
+  | i &lt; length ctx = N.Var (ctx !! i)
+  | otherwise      = N.Var ("_" ++ show i)
+toNamed ctx (Lam body) =
+  let name = freshName ctx
+  in  N.Lam name (toNamed (name : ctx) body)
+toNamed ctx (App t1 t2) =
+  N.App (toNamed ctx t1) (toNamed ctx t2)
+</pre></section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--Implementation-in-Haskell--Shift___-substitution-and-beta-reduction">
+                  1.5.5.3. Shift, substitution and beta-reduction</h3>
+                <p>
+                  The functions in the module <code>Untyped.Interpreter</code> are literal transcriptions of
+the equations of the previous section:</p>
+                <pre>shift :: Int -&gt; Int -&gt; Term -&gt; Term
+shift d c (Var k)
+  | k &gt;= c    = Var (k + d)
+  | otherwise = Var k
+shift d c (Lam body)  = Lam (shift d (c + 1) body)
+shift d c (App t1 t2) = App (shift d c t1) (shift d c t2)
+
+subst :: Int -&gt; Term -&gt; Term -&gt; Term
+subst j s (Var k)
+  | k == j    = s
+  | otherwise = Var k
+subst j s (Lam body)  = Lam (subst (j+1) (shift 1 0 s) body)
+subst j s (App t1 t2) = App (subst j s t1) (subst j s t2)
+
+betaReduce :: Term -&gt; Term -&gt; Term
+betaReduce t1 t2 = shift (-1) 0 (subst 0 (shift 1 0 t2) t1)
+</pre></section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--Implementation-in-Haskell--Evaluation">
+                  1.5.5.4. Evaluation</h3>
+                <p>
+                  The interpreter does not use the CBV strategy but rather <strong>normal order</strong>
+(<em>leftmost-outermost</em>): it always reduces the outermost, leftmost redex,
+including under lambdas. This strategy has the property of finding the normal
+form of a term whenever one exists, and it allows us to display results such as
+<code class="math inline">\mathbf{succ}\;\mathbf{1} \longrightarrow^* \mathbf{2}</code>, which require
+reduction under abstractions. The function <code>step</code> performs one reduction step,
+returning <code>Nothing</code> if the term is already in normal form:</p>
+                <pre>step :: Term -&gt; Maybe Term
+step (App (Lam body) t2) = Just (betaReduce body t2)
+step (App t1 t2) =
+  case step t1 of
+    Just t1' -&gt; Just (App t1' t2)
+    Nothing  -&gt; App t1 &lt;$&gt; step t2
+step (Lam body) = Lam &lt;$&gt; step body
+step _          = Nothing
+</pre>
+<p>
+                  Compare this with the CBV rules: the first case fires beta-reduction without
+requiring the argument to be a value; the second tries to reduce the function
+and, if it is already normal, the argument; the third reduces under the lambda
+— something forbidden in CBV.</p>
+                <p>
+                  Since evaluation may fail to terminate (think of <code class="math inline">\Omega</code>), the function
+<code>eval</code> takes a step limit. The result indicates whether a normal form was
+reached (and in how many steps) or whether the limit was hit:</p>
+                <pre>data EvalResult
+  = NormalForm Term Int  -- normal form + number of steps
+  | StepLimit  Term      -- limit reached
+
+eval :: Int -&gt; Term -&gt; EvalResult
+eval maxSteps = go 0
+  where
+    go n t
+      | n &gt;= maxSteps = StepLimit t
+      | otherwise =
+          case step t of
+            Nothing -&gt; NormalForm t n
+            Just t' -&gt; go (n+1) t'
+</pre>
+<p>
+                  In the REPL (run with <code>cabal run untyped</code>), each term entered is displayed in
+both representations and reduced to normal form, with a limit of one million
+steps:</p>
+                <pre>named&gt; (\x. x) (\y. y)
+  Input (named):    (λx. x) (λy. y)
+  Input (De Bruijn): (λ. 0) (λ. 0)
+  Normal form (1 step):
+    Named:    λy. y
+    De Bruijn: λ. 0
+</pre>
+<p>
+                  The same normal-order strategy can be written in Lean, using a "fuel"
+parameter to guarantee that the function terminates:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-27021">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.step" data-verso-hover="106" id="Ch04___step">step</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="const token" data-binding="const-Option" data-verso-hover="107">Option</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___app" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77">app</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.25" data-verso-hover="83">b</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.26" data-verso-hover="83">u</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="const token" data-binding="const-Option.some" data-verso-hover="108">some</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___beta" title="Definition of example"><span class="const token" data-binding="const-Ch04.beta" data-verso-hover="99">beta</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.25" data-verso-hover="83">b</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.26" data-verso-hover="83">u</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___app" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77">app</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.43" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.44" data-verso-hover="83">u</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text">
+    </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-27109" data-verso-hover="3">match</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___step" title="Definition of example"><span class="const token" data-binding="const-Ch04.step" data-verso-hover="106">step</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.43" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-27109" data-verso-hover="3">with</span><span class="inter-text">
+    </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Option.some" data-verso-hover="108">some</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.59" data-verso-hover="83">t'</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="const token" data-binding="const-Option.some" data-verso-hover="108">some</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___app" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77">app</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.59" data-verso-hover="83">t'</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.44" data-verso-hover="83">u</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+    </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Option.none" data-verso-hover="109">none</span><span class="inter-text">    </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___app" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77">app</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.43" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="unknown token" data-binding="">·</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">&lt;$&gt;</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___step" title="Definition of example"><span class="const token" data-binding="const-Ch04.step" data-verso-hover="106">step</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.44" data-verso-hover="83">u</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.172" data-verso-hover="83">b</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">&lt;$&gt;</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___step" title="Definition of example"><span class="const token" data-binding="const-Ch04.step" data-verso-hover="106">step</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.172" data-verso-hover="83">b</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="const token" data-binding="const-Option.none" data-verso-hover="109">none</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-27246">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.eval" data-verso-hover="110" id="Ch04___eval">eval</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">0</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.899" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.899" data-verso-hover="83">t</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.991" data-verso-hover="68">n</span><span class="inter-text"> </span><span class="unknown token" data-binding="">+</span><span class="inter-text"> </span><span class="unknown token" data-binding="">1</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.992" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text">
+    </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-27313" data-verso-hover="3">match</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___step" title="Definition of example"><span class="const token" data-binding="const-Ch04.step" data-verso-hover="106">step</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.992" data-verso-hover="83">t</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-27313" data-verso-hover="3">with</span><span class="inter-text">
+    </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Option.some" data-verso-hover="108">some</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1007" data-verso-hover="83">t'</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___eval" title="Definition of example"><span class="const token" data-binding="const-Ch04.eval" data-verso-hover="110">eval</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.991" data-verso-hover="68">n</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.1007" data-verso-hover="83">t'</span><span class="inter-text">
+    </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Option.none" data-verso-hover="109">none</span><span class="inter-text">    </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.992" data-verso-hover="83">t</span><span class="inter-text">
+
+-- succ = λ n f x. f (n f x);  one = λ f x. f x
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-27428">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.dbSucc" data-verso-hover="111" id="Ch04___dbSucc">dbSucc</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___app" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77">app</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">1</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+    </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___app" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77">app</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___app" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77">app</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">2</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">1</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">0</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-27521">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch04.dbOne" data-verso-hover="112" id="Ch04___dbOne">dbOne</span><span class="inter-text">  </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term" data-verso-hover="74">Term</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___lam" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.lam" data-verso-hover="76">lam</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___app" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77">app</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">1</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___var" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.var" data-verso-hover="75">var</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">0</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+
+</span><span class="has-info information"><span class="hover-container"><span class="hover-info messages"><code class="verso-message information"><span class="text"></span><span class="text">λ. λ. 1 (1 0)</span></code></span></span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.eval-27575" data-verso-hover="6">#eval</span></span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___eval" title="Definition of example"><span class="const token" data-binding="const-Ch04.eval" data-verso-hover="110">eval</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">100</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch04/#Ch04___Term___app" title="Definition of example"><span class="const token" data-binding="const-Ch04.Term.app" data-verso-hover="77">app</span></a><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___dbSucc" title="Definition of example"><span class="const token" data-binding="const-Ch04.dbSucc" data-verso-hover="111">dbSucc</span></a><span class="inter-text"> </span><a href="/notes/logic/part-i/ch04/#Ch04___dbOne" title="Definition of example"><span class="const token" data-binding="const-Ch04.dbOne" data-verso-hover="112">dbOne</span></a><span class="unknown token" data-binding="">)</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><pre class="hl lean lean-output information"><span class="verso-message"><span class="text"></span><span class="text"></span><span class="text">λ. λ. 1 (1 0)</span></span></pre>
+<p>
+                  The result is <code class="math inline">\lambda.\,\lambda.\,1\;(1\;0)</code>, that is,
+<code class="math inline">\lambda f.\,\lambda x.\,f\,(f\;x) = \mathbf{2}</code>, as expected.</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.end-27782" data-verso-hover="15">end</span><span class="inter-text"> </span><span class="unknown token" data-binding="">Ch04</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code></section>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--The-Untyped-Lambda-Calculus--Exercises">
+                1.5.6. Exercises</h2>
+              <ol start="1">
+                <li>
+                  <p>
+                    Compute <code class="math inline">\text{FV}(t)</code> for
+   <code class="math inline">t = (\lambda x.\,x\;y)\;(\lambda y.\,y\;z)</code> and indicate, for each
+   variable occurrence, whether it is free or bound.</p>
+                  </li>
+                <li>
+                  <p>
+                    Determine which pairs of terms are alpha-equivalent:
+   <code class="math inline">\lambda x.\,\lambda y.\,x\;y</code> and <code class="math inline">\lambda y.\,\lambda x.\,y\;x</code>;
+   <code class="math inline">\lambda x.\,x\;z</code> and <code class="math inline">\lambda z.\,z\;z</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Show the complete sequence of CBV steps, indicating the rule used at each
+   step, for the term
+   <code class="math inline">(\lambda x.\,\lambda y.\,x)\;((\lambda z.\,z)\;(\lambda w.\,w))</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Verify, by reduction, that
+   <code class="math inline">\mathbf{and}\;\mathbf{true}\;\mathbf{false} \longrightarrow^* \mathbf{false}</code>
+   and that <code class="math inline">\mathbf{or}\;\mathbf{false}\;\mathbf{true} \longrightarrow^* \mathbf{true}</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Define exponentiation of Church numerals,
+   <code class="math inline">\mathbf{exp}\;m\;n = m^n</code>. (Hint: in the untyped lambda calculus
+   <code class="math inline">\lambda m.\,\lambda n.\,n\;m</code> suffices.) Implement it in Lean on the type
+   <code>Church</code> and test it with <code>toNat</code>. Why is the Lean version harder to type?</p>
+                  </li>
+                <li>
+                  <p>
+                    Define Church pairs
+   <code class="math inline">\mathbf{pair} = \lambda a.\,\lambda b.\,\lambda s.\,s\;a\;b</code> and the
+   projections <code class="math inline">\mathbf{fst}</code> and <code class="math inline">\mathbf{snd}</code>. Use them to define the
+   predecessor of Church numerals.</p>
+                  </li>
+                <li>
+                  <p>
+                    Convert to De Bruijn notation:
+   <code class="math inline">\lambda x.\,\lambda y.\,\lambda z.\,x\;z\;(y\;z)</code> and
+   <code class="math inline">\lambda f.\,(\lambda x.\,f\;(x\;x))\;(\lambda x.\,f\;(x\;x))</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Compute <code class="math inline">\uparrow^1_0(\lambda.\,\lambda.\,0\;2\;3)</code> and
+   <code class="math inline">[0 \mapsto 1]\,(\lambda.\,0\;1)</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Prove in Lean that <code>shift d c (shift 0 c t) = shift d c t</code> and, more
+   challenging, that <code>shift (-1) c (shift 1 c t) = t</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Write, in Lean or Haskell, an evaluation function that follows the CBV
+    rules exactly (E-App1, E-App2, E-Beta), without reducing under lambdas, and
+    compare its behaviour with that of normal order on the term
+    <code class="math inline">(\lambda x.\,\lambda y.\,y)\;\Omega</code>.
+</p>
+                  </li>
+                </ol>
+              </section>
+            </section>
+          <nav class="prev-next-buttons">
+            <a class="local-button active" href="/notes/logic/part-i/ch03/#ch-03" rel="prev" title="1.4. Sequent Calculus and Automated Proof Search"><span class="arrow">←</span><span class="where">1.4. Sequent Calculus and Automated Proof Search</span></a><a class="local-button active" href="/notes/logic/part-i/ch05/#ch-05" rel="next" title="1.6. The Simply Typed Lambda Calculus and the Curry-Howard Isomorphism"><span class="where">1.6. The Simply Typed Lambda Calculus and the Curry-Howard Isomorphism</span><span class="arrow">→</span></a></nav>
+          </div>
+</div>
+
+  </article>
+
+  
+
+  
+    
+
+
+  
+</div>
+</div>
+          </div>
+        
+      
+    </div>
+
+    <!-- Footer -->
+    
+
+
+  <footer class="fixed-bottom" role="contentinfo">
+    <div class="container mt-0">
+      
+  © Copyright 2026
+  Rodrigo
+  Geraldo
+  Ribeiro. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>.
+
+  
+  
+    Last updated: November 29, 2026.
+  
+
+    </div>
+  </footer>
+
+
+
+    <!-- JavaScripts -->
+    <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script>
+
+<!-- Core navigation/runtime scripts -->
+<script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script>
+
+
+
+  <!-- Masonry & imagesLoaded -->
+  <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script>
+
+
+
+  <!-- Charts and Diagrams -->
+  
+
+
+
+
+
+
+
+  <!-- Math and Tikzjax -->
+  
+<script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
+<script src="/assets/al_math/js/mathjax-setup.js"></script>
+
+
+
+
+
+<!-- Tooltips & popovers runtime -->
+<script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script>
+
+
+
+
+
+  <!-- Tocbot -->
+  <script defer src="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.min.js" integrity="sha256-lo/r+jQ81wWrxdIiiiEEd538z4+dTJTt+leOuAS7GCw=" crossorigin="anonymous"></script>
+
+
+<!-- Load Common JS -->
+<script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script>
+<script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script>
+<script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script>
+
+<!-- Jupyter Open External Links New Tab -->
+<script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script>
+
+<!-- Badges -->
+
+  <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+
+
+  <script async src="https://badge.dimensions.ai/badge.js"></script>
+
+
+
+
+  <!-- Analytics -->
+  
+
+
+
+
+
+  <!-- Image Features -->
+  
+<!-- Medium Zoom JS -->
+<script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+<script defer src="/assets/al_img_tools/js/zoom.js"></script>
+
+
+
+
+
+  <!-- Scrolling Progress Bar -->
+  <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script>
+
+
+
+
+
+  <!-- Back to Top -->
+  
+  
+  
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script>
+  
+  <script>
+    addBackToTop();
+  </script>
+
+
+
+  <!-- Search -->
+  
+    
+<script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script>
+<ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys>
+<script src="/assets/al_search/js/search-setup.js"></script>
+<script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-publicações",
+          title: "publicações",
+          description: "Publicações em ordem cronológica reversa. A maioria dos artigos é acompanhada das provas mecanizadas e do código-fonte.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/pt/publicacoes/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "Publications in reverse chronological order. Most papers come with their mechanized proofs and source code.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-orientandos",
+          title: "orientandos",
+          description: "Alunos que oriento ou orientei na UFOP — doutorado, mestrado, trabalhos de conclusão de curso e iniciação científica.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/pt/orientandos/";
+          },
+        },{id: "nav-students",
+          title: "students",
+          description: "Students I advise or have advised at UFOP — PhD, MSc, undergraduate theses and undergraduate research.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/students/";
+          },
+        },{id: "nav-ensino",
+          title: "ensino",
+          description: "Disciplinas que leciono no Departamento de Computação (DECOM) da Universidade Federal de Ouro Preto.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/pt/ensino/";
+          },
+        },{id: "nav-teaching",
+          title: "teaching",
+          description: "Courses I teach at the Department of Computing (DECOM), Universidade Federal de Ouro Preto.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
+          },
+        },{id: "news-três-artigos-aceitos-no-sblp-2026-normalização-forte-para-pegs-bem-tipadas-uma-formalização-mecanizada-de-microkanren-em-agda-e-uma-semântica-mecanizada-de-ebpf-em-lean",
+          title: 'Três artigos aceitos no SBLP 2026: normalização forte para PEGs bem tipadas, uma...',
+          description: "",
+          section: "News",},{id: "news-three-papers-accepted-at-sblp-2026-strong-normalization-for-well-typed-pegs-a-mechanized-formalization-of-microkanren-in-agda-and-a-mechanized-semantics-for-ebpf-in-lean",
+          title: 'Three papers accepted at SBLP 2026: strong normalization for well-typed PEGs, a mechanized...',
+          description: "",
+          section: "News",},{id: "news-trophy-nosso-artigo-strong-normalization-for-well-typed-parsing-expression-grammars-em-coautoria-com-guilherme-drummond-elton-cardoso-e-samuel-feitosa-recebeu-o-prêmio-de-melhor-artigo-do-sblp-2026-as-provas-em-agda-estão-disponíveis-no-github",
+          title: '<img class="emoji" title=":trophy:" alt=":trophy:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f3c6.png" height="20" width="20"> Nosso artigo Strong Normalization for Well-Typed Parsing Expression Grammars, em coautoria com...',
+          description: "",
+          section: "News",},{id: "news-trophy-our-paper-strong-normalization-for-well-typed-parsing-expression-grammars-joint-work-with-guilherme-drummond-elton-cardoso-and-samuel-feitosa-received-the-best-paper-award-at-sblp-2026-the-agda-proofs-are-available-on-github",
+          title: '<img class="emoji" title=":trophy:" alt=":trophy:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f3c6.png" height="20" width="20"> Our paper Strong Normalization for Well-Typed Parsing Expression Grammars, joint work with...',
+          description: "",
+          section: "News",},{id: "news-nossos-artigos-do-sblp-2026-foram-apresentados-no-cbsoft-2026-as-provas-estão-disponíveis-no-github-do-grupo-lives",
+          title: 'Nossos artigos do SBLP 2026 foram apresentados no CBSoft 2026. As provas estão...',
+          description: "",
+          section: "News",},{id: "news-our-sblp-2026-papers-were-presented-at-cbsoft-2026-the-proofs-are-available-in-the-lives-group-github",
+          title: 'Our SBLP 2026 papers were presented at CBSoft 2026. The proofs are available...',
+          description: "",
+          section: "News",},{id: "news-três-artigos-aceitos-no-sbmf-2026-uma-conversão-verificada-para-a-forma-normal-de-greibach-o-lema-do-bombeamento-via-autômatos-com-pilha-e-uma-mecanização-de-lógicas-de-hoare-com-custo-de-recursos",
+          title: 'Três artigos aceitos no SBMF 2026: uma conversão verificada para a forma normal...',
+          description: "",
+          section: "News",},{id: "news-three-papers-accepted-at-sbmf-2026-a-machine-checked-greibach-normal-form-conversion-the-pumping-lemma-for-pushdown-automata-and-a-mechanization-of-resource-aware-hoare-logics",
+          title: 'Three papers accepted at SBMF 2026: a machine-checked Greibach normal form conversion, the...',
+          description: "",
+          section: "News",},{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/rodrigogribeiro", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=BuPTdyIAAAAJ", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script>
+<script src="/assets/al_search/js/shortcut-key.js"></script>
+
+
+  
+
+
+
+
+
+
+
+
+  </body>
+</html>

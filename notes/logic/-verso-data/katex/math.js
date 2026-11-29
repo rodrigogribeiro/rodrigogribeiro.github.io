@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",()=>{for(const e of document.querySelectorAll(".math.inline"))katex.render(e.textContent,e,{throwOnError:!1,displayMode:!1});for(const e of document.querySelectorAll(".math.display"))katex.render(e.textContent,e,{throwOnError:!1,displayMode:!0})});

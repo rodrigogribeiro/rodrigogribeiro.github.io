@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!-- Head -->
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <!-- Metadata, OpenGraph and Schema.org -->
+
+
+
+
+<!-- Standard metadata -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>
+  
+  
+    
+      1.7. Predicate Logic | Rodrigo Geraldo Ribeiro
+    
+  
+</title>
+<meta name="author" content="Rodrigo Geraldo Ribeiro">
+<meta name="description" content="Personal page of Rodrigo Ribeiro, Professor at the Department of Computing, Universidade Federal de Ouro Preto (UFOP), Brazil. Programming languages, type theory and formal verification.
+">
+
+  <meta name="keywords" content="programming languages, type theory, formal verification, proof assistants, Agda, Coq, Rocq, Lean, Haskell, parsing, PEG">
+
+
+
+
+
+
+
+
+
+
+<!-- Security: Content Security Policy -->
+<!-- Permissive CSP suitable for academic websites. Allows external images, videos, and common embed services. -->
+<!-- To customize for your needs, see: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;">
+<style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style>
+
+<!-- Tailwind-first core styles -->
+<link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62">
+
+
+
+
+
+
+  <!-- Tocbot -->
+  <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.css" integrity="sha256-zTN0r+0OKaIv2xqeNNIYxNk0pWJ6+IqPGc1iDgVzWF0=" crossorigin="anonymous">
+
+
+<!-- Icons -->
+
+  
+<!-- Font Awesome -->
+<link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous">
+
+<!-- Academicons -->
+<link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous">
+
+<!-- Scholar Icons -->
+<link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous">
+
+
+
+<link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
+
+<!-- Code Syntax Highlighting -->
+<link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
+
+<!-- Styles -->
+
+
+
+
+
+  <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%CE%BB&lt;/text&gt;&lt;/svg&gt;">
+
+
+
+
+<link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1">
+
+<link rel="canonical" href="https://rodrigogribeiro.github.io/notes/logic/part-i/ch06/">
+
+
+  <!-- Dark Mode -->
+  <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script>
+  <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark">
+  <script>
+    initTheme();
+  </script>
+
+
+
+
+
+
+
+  <!-- Image Features -->
+  
+
+
+
+
+
+  
+
+
+
+
+
+
+
+  <!-- Right-to-left support -->
+  
+
+
+
+
+
+
+
+
+  </head>
+
+  <!-- Body -->
+  <body class="fixed-top-nav ">
+    <!-- Header -->
+    <header><!-- Nav Bar -->
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation">
+    <div class="container">
+      
+        <a class="navbar-brand title font-weight-lighter" href="/">
+          
+            
+              <span class="font-weight-bold">Rodrigo</span>
+            
+            Geraldo
+            Ribeiro
+          
+        </a>
+      
+      <!-- Navbar Toggle -->
+      <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav">
+        <ul class="navbar-nav navbar-menu-list flex-nowrap">
+          
+
+          <!-- About -->
+          <li class="nav-item ">
+            <a class="nav-link" href="/">about
+              
+            </a>
+          </li>
+
+          <!-- Other pages -->
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/publications/">publications
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/students/">students
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/teaching/">teaching
+                    
+                  </a>
+                </li>
+              
+            
+          
+          <!-- Language switch -->
+          <li class="nav-item">
+            <a class="nav-link" href="/pt/" title="Versão em português" hreflang="pt-BR">
+              <i class="fa-solid fa-language"></i> PT
+            </a>
+          </li>
+          
+            <!-- Search -->
+            <li class="nav-item">
+              <button id="search-toggle" type="button" title="Search" aria-label="Open search">
+                <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span>
+              </button>
+            </li>
+          
+          
+            <!-- Toogle theme mode -->
+            <li class="toggle-container">
+              <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme">
+                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
+                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
+                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+              </button>
+            </li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+    <!-- Scrolling Progress Bar -->
+    <progress id="progress" value="0">
+      <div class="progress-container">
+        <span class="progress-bar"></span>
+      </div>
+    </progress>
+  
+</header>
+
+
+    <!-- Content -->
+    <div class="container mt-5" role="main">
+      
+        
+        
+        
+          <div class="row">
+            <!-- sidebar, which will move to the top on a small screen -->
+            <div class="col-sm-3">
+              <nav id="toc-sidebar" class="sticky-top toc toc-sidebar" aria-label="Table of contents" data-toc-collapse="expanded" data-toc-collapse-depth=""></nav>
+            </div>
+            <!-- main content area -->
+            <div class="col-sm-9">
+
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">1.7. Predicate Logic</h1>
+    <p class="post-description"></p>
+  </header>
+
+  <article>
+    <link rel="stylesheet" href="/notes/logic/verso-vars.css">
+<link rel="stylesheet" href="/notes/logic/verso-site.css">
+<link rel="stylesheet" href="/notes/logic/-verso-data/tippy-border.css">
+<link rel="stylesheet" href="/notes/logic/-verso-data/katex/katex.css">
+<script src="/notes/logic/-verso-data/katex/katex.js"></script>
+<script src="/notes/logic/-verso-data/katex/math.js"></script>
+<script src="/notes/logic/-verso-data/popper.min.js"></script>
+<script src="/notes/logic/-verso-data/tippy-bundle.umd.min.js"></script>
+<script src="/notes/logic/verso-hovers.js"></script>
+<div class="verso">
+<p class="verso-contents-link"><a href="/notes/logic/">↑ Contents</a></p>
+<div class="content-wrapper">
+          <nav class="prev-next-buttons">
+            <a class="local-button active" href="/notes/logic/part-i/ch05/#ch-05" rel="prev" title="1.6. The Simply Typed Lambda Calculus and the Curry-Howard Isomorphism"><span class="arrow">←</span><span class="where">1.6. The Simply Typed Lambda Calculus and the Curry-Howard Isomorphism</span></a><a class="local-button active" href="/notes/logic/part-i/ch07/#ch-07" rel="next" title="1.8. The Calculus of Constructions"><span class="where">1.8. The Calculus of Constructions</span><span class="arrow">→</span></a></nav>
+          <section>
+            
+            <p>
+              Propositional logic deals with indivisible propositions: <code class="math inline">P</code>, <code class="math inline">Q</code>, <code class="math inline">R</code> are
+either true or false, and the connectives combine these values. It cannot,
+however, talk about the <strong>elements</strong> of a set and their <strong>properties</strong>. Statements
+such as "every element of a set satisfies <code class="math inline">\varphi</code>" or "some element
+satisfies <code class="math inline">\varphi</code>" — ubiquitous in mathematics and in program
+specifications — are beyond its reach. For example, "every natural number is
+even or odd" cannot be represented in a way that exposes its structure: the
+best propositional translation would be a single atomic proposition <code class="math inline">P</code>,
+which says nothing about numbers.</p>
+            <p>
+              <strong>Predicate logic</strong> (or first-order logic) extends propositional logic with
+<strong>terms</strong>, which denote elements of a domain, <strong>predicates</strong>, which express
+properties of and relations between these elements, and the <strong>quantifiers</strong>
+<code class="math inline">\forall</code> and <code class="math inline">\exists</code>. In this chapter we review the syntax and semantics
+of predicate logic and present the quantifier rules of natural deduction and of
+the sequent calculus. This material paves the way for the next chapter, in
+which we will see how quantifiers can be represented by means of dependent
+types.</p>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Syntax">
+                1.7.1. Syntax</h2>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Syntax--Signatures-and-terms">
+                  1.7.1.1. Signatures and terms</h3>
+                <p>
+                  The syntax of the logic is parameterized by a <strong>signature</strong>. A signature
+<code class="math inline">\Sigma</code> is a set of function symbols together with a function
+<code class="math inline">a : \Sigma \to \mathbb{N}</code> that assigns to each symbol its <strong>arity</strong>, that is,
+the number of arguments it expects. Symbols <code class="math inline">f \in \Sigma</code> with <code class="math inline">a(f) = 0</code>
+are called <strong>constants</strong>.</p>
+                <p>
+                  The syntax of predicate logic describes two different kinds of entities:</p>
+                <ul>
+                  <li>
+                    <p>
+                      <strong>terms</strong>, which represent elements of the domain of discourse and are built
+  from variables and the symbols of the signature;</p>
+                    </li>
+                  <li>
+                    <p>
+                      <strong>formulas</strong>, which are the logical components, to which we assign truth
+  values.</p>
+                    </li>
+                  </ul>
+                <p>
+                  Let <code class="math inline">\mathcal{V}</code> be a countable set of variables. The set
+<code class="math inline">\mathcal{T}_{\Sigma}</code> of terms over <code class="math inline">\Sigma</code> is the smallest set such that:</p>
+                <ul>
+                  <li>
+                    <p>
+                      <code class="math inline">\mathcal{V} \subseteq \mathcal{T}_{\Sigma}</code>, that is, every variable is a
+  term;</p>
+                    </li>
+                  <li>
+                    <p>
+                      if <code class="math inline">f \in \Sigma</code>, <code class="math inline">a(f) = n</code> and <code class="math inline">t_1, \ldots, t_n \in \mathcal{T}_{\Sigma}</code>,
+  then <code class="math inline">f(t_1, \ldots, t_n) \in \mathcal{T}_{\Sigma}</code>.</p>
+                    </li>
+                  </ul>
+                <p>
+                  Equivalently, as a grammar:
+<code class="math display">t \;::=\; x \;\mid\; f(t_1, \ldots, t_n) \qquad (x \in \mathcal{V},\; f \in \Sigma,\; a(f) = n)</code></p>
+                <p>
+                  For example, consider the signature <code class="math inline">\Sigma = \{f : 2,\; a : 0\}</code>, consisting
+of a binary symbol <code class="math inline">f</code> and a constant <code class="math inline">a</code>. The following are terms over
+<code class="math inline">\Sigma</code>: <code class="math inline">a</code>, <code class="math inline">f(a, a)</code> and <code class="math inline">f(x, f(x, a))</code>. On the other hand, <code class="math inline">f(a)</code>
+is not a term, since <code class="math inline">f</code> expects two arguments. If we interpret <code class="math inline">f</code> as
+addition and <code class="math inline">a</code> as zero, the last term represents <code class="math inline">x + (x + 0)</code>; indeed, it
+is common to write binary symbols in infix notation.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Syntax--Predicates-and-formulas">
+                  1.7.1.2. Predicates and formulas</h3>
+                <p>
+                  To define formulas we also consider a set <code class="math inline">\mathcal{P}</code> of <strong>predicates</strong> (or
+relation symbols), each with its arity <code class="math inline">a : \mathcal{P} \to \mathbb{N}</code>. A
+predicate of arity <code class="math inline">0</code> is simply a propositional variable: thus propositional
+logic is a special case of predicate logic.</p>
+                <p>
+                  Formulas are generated by the grammar
+<code class="math display">
+\begin{array}{lcl}
+  \varphi &amp; ::= &amp; P(t_1,\ldots,t_n) \;\mid\; \varphi \circ \varphi \;\mid\; \neg\varphi \;\mid\; \bot \;\mid\; \top \\
+          &amp; \mid &amp; \exists x.\, \varphi \;\mid\; \forall x.\, \varphi
+\end{array}
+</code>
+where <code class="math inline">P \in \mathcal{P}</code>, <code class="math inline">a(P) = n</code>, <code class="math inline">t_1, \ldots, t_n \in \mathcal{T}_{\Sigma}</code>
+and <code class="math inline">\circ \in \{\supset, \leftrightarrow, \land, \lor\}</code>. Formulas of the form
+<code class="math inline">P(t_1, \ldots, t_n)</code> are called <strong>atomic</strong>. We use <code class="math inline">\supset</code> for implication,
+as is traditional in logic texts. For example, with a binary predicate <code class="math inline">=</code>
+(written infix) and the symbol <code class="math inline">+</code>, the formula
+<code class="math display">\forall x.\, \exists y.\, x + x = y</code>
+states that every element has a "double".</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Syntax--Free-and-bound-variables">
+                  1.7.1.3. Free and bound variables</h3>
+                <p>
+                  In a formula <code class="math inline">\forall x.\, \varphi</code>, we say that <code class="math inline">x</code> is <strong>bound</strong> in
+<code class="math inline">\varphi</code>: the quantifier is its <strong>binder</strong>, and <code class="math inline">\varphi</code> is its <strong>scope</strong>. The
+same holds for <code class="math inline">\exists x.\, \varphi</code>. A variable occurrence is <strong>free</strong> if it
+is not within the scope of a quantifier that binds it. Formally, the set
+<code class="math inline">\text{fv}</code> of free variables is defined by
+<code class="math display">
+\begin{array}{lcl}
+\text{fv}(x) &amp; = &amp; \{x\} \\
+\text{fv}(f(t_1, \ldots, t_n)) &amp; = &amp; \text{fv}(t_1) \cup \cdots \cup \text{fv}(t_n) \\
+\text{fv}(P(t_1, \ldots, t_n)) &amp; = &amp; \text{fv}(t_1) \cup \cdots \cup \text{fv}(t_n) \\
+\text{fv}(\bot) = \text{fv}(\top) &amp; = &amp; \emptyset \\
+\text{fv}(\neg\varphi) &amp; = &amp; \text{fv}(\varphi) \\
+\text{fv}(\varphi_1 \circ \varphi_2) &amp; = &amp; \text{fv}(\varphi_1) \cup \text{fv}(\varphi_2) \\
+\text{fv}(\forall x.\,\varphi) = \text{fv}(\exists x.\,\varphi) &amp; = &amp; \text{fv}(\varphi) \setminus \{x\}
+\end{array}
+</code>
+A formula is called <strong>closed</strong> (or a <strong>sentence</strong>) if
+<code class="math inline">\text{fv}(\varphi) = \emptyset</code>. Just as in the lambda calculus, the name of
+a bound variable is irrelevant: <code class="math inline">\forall x.\,P(x)</code> and <code class="math inline">\forall y.\,P(y)</code> are
+regarded as the same formula (alpha-equivalence).</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Syntax--Substitution">
+                  1.7.1.4. Substitution</h3>
+                <p>
+                  We write <code class="math inline">[x \mapsto t]\varphi</code> for the substitution of the term <code class="math inline">t</code> for the
+<strong>free</strong> occurrences of the variable <code class="math inline">x</code> in the formula <code class="math inline">\varphi</code>. As in the
+lambda calculus, we must avoid variable <strong>capture</strong>: if some variable of <code class="math inline">t</code>
+would be bound by a quantifier of <code class="math inline">\varphi</code>, we first rename the bound
+variable. We always assume that this renaming is done implicitly.</p>
+                <p>
+                  For example, consider the formula
+<code class="math display">\varphi = (\exists y.\, x + x = y) \lor (\exists x.\, x = y)</code>
+and the substitution <code class="math inline">[x \mapsto z + z]</code>. In the first disjunct, <code class="math inline">x</code> is free
+and gets replaced; in the second, <code class="math inline">x</code> is bound by <code class="math inline">\exists x</code> and remains
+unchanged:
+<code class="math display">[x \mapsto z + z]\varphi = (\exists y.\, (z + z) + (z + z) = y) \lor (\exists x.\, x = y)</code>
+If instead we naively applied <code class="math inline">[x \mapsto y]</code> to the first disjunct, we would
+obtain <code class="math inline">\exists y.\, y + y = y</code>, in which the substituted <code class="math inline">y</code> has been
+captured. The correct substitution first renames the bound variable:
+<code class="math inline">[x \mapsto y](\exists y.\,x + x = y) = \exists w.\, y + y = w</code>.</p>
+                <p>
+                  Substitution will be used both in the definition of the semantics and in the
+deduction rules for the quantifiers.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Semantics">
+                1.7.2. Semantics</h2>
+              <p>
+                To give meaning to formulas we need to say <strong>what</strong> they talk about. Given a
+signature <code class="math inline">\Sigma</code> and a set of predicates <code class="math inline">\mathcal{P}</code>, the meaning of a
+formula is defined in terms of a <strong>structure</strong>.</p>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Semantics--Structures">
+                  1.7.2.1. Structures</h3>
+                <p>
+                  A <strong>structure</strong> is a triple <code class="math inline">(M, F, R)</code> where:</p>
+                <ul>
+                  <li>
+                    <p>
+                      <code class="math inline">M</code> is a nonempty set, called the <strong>domain</strong> or <strong>universe</strong>;</p>
+                    </li>
+                  <li>
+                    <p>
+                      <code class="math inline">F</code> is a set of functions <code class="math inline">[\![f]\!] : M^n \to M</code>, one for each
+  <code class="math inline">f \in \Sigma</code> of arity <code class="math inline">n</code>;</p>
+                    </li>
+                  <li>
+                    <p>
+                      <code class="math inline">R</code> is a set of relations <code class="math inline">[\![P]\!] \subseteq M^n</code>, one for each
+  predicate <code class="math inline">P \in \mathcal{P}</code> of arity <code class="math inline">n</code>.</p>
+                    </li>
+                  </ul>
+                <p>
+                  For example, for the signature <code class="math inline">\{f : 2, a : 0\}</code> and a binary predicate
+<code class="math inline">E</code>, one possible structure is <code class="math inline">M = \mathbb{N}</code>, <code class="math inline">[\![f]\!](m, n) = m + n</code>,
+<code class="math inline">[\![a]\!] = 0</code> and <code class="math inline">[\![E]\!] = \{(m, m) \mid m \in \mathbb{N}\}</code>. Another
+structure for the same signature could use the set of lists, concatenation and
+the empty list. A formula may be true in one structure and false in another.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Semantics--Semantics-of-terms">
+                  1.7.2.2. Semantics of terms</h3>
+                <p>
+                  Once a structure is fixed, the semantics of a term depends on the values
+assigned to its free variables. Let <code class="math inline">t</code> be a term whose free variables are
+among <code class="math inline">\{x_1, \ldots, x_k\}</code>. Its interpretation is a function
+<code class="math display">[\![t]\!]^k : M^k \to M</code>
+that takes a <code class="math inline">k</code>-tuple <code class="math inline">(m_1, \ldots, m_k)</code> — the value of each variable —
+and returns an element of the domain. The semantics of a variable <code class="math inline">x_i</code> is the
+projection onto the <code class="math inline">i</code>-th position:
+<code class="math display">[\![x_i]\!]^k(m_1, \ldots, m_k) = m_i</code>
+and that of an application of a function symbol is obtained by interpreting
+the arguments and applying the corresponding function:
+<code class="math display">[\![f(t_1,\ldots,t_n)]\!]^k(m_1,\ldots,m_k) = [\![f]\!]\big([\![t_1]\!]^k(m_1,\ldots,m_k),\ldots,[\![t_n]\!]^k(m_1,\ldots,m_k)\big)</code></p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Semantics--Semantics-of-formulas">
+                  1.7.2.3. Semantics of formulas</h3>
+                <p>
+                  Using the semantics of terms, the semantics of a formula <code class="math inline">\varphi</code> whose free
+variables are among <code class="math inline">x_1, \ldots, x_k</code> is defined as a <strong>subset</strong>
+<code class="math inline">[\![\varphi]\!]^k \subseteq M^k</code>: the set of assignments of values to the
+variables that make <code class="math inline">\varphi</code> true. For atomic formulas:
+<code class="math display">[\![P(t_1, \ldots, t_n)]\!]^k = \{ \vec{m} \in M^k \mid ([\![t_1]\!]^k(\vec{m}), \ldots, [\![t_n]\!]^k(\vec{m})) \in [\![P]\!] \}</code>
+where <code class="math inline">\vec{m}</code> abbreviates <code class="math inline">(m_1, \ldots, m_k)</code>. The connectives correspond
+to set operations:
+<code class="math display">
+\begin{array}{lcl}
+   [\![\bot]\!]^k &amp; = &amp; \emptyset \\
+   [\![\top]\!]^k &amp; = &amp; M^k \\
+   [\![\neg \varphi]\!]^k &amp; = &amp; M^k - [\![\varphi]\!]^k\\
+   [\![\varphi_1 \land \varphi_2]\!]^k &amp; = &amp; [\![\varphi_1]\!]^k \cap [\![\varphi_2]\!]^k\\
+   [\![\varphi_1 \lor \varphi_2]\!]^k &amp; = &amp; [\![\varphi_1]\!]^k\cup [\![\varphi_2]\!]^k\\
+   [\![\varphi_1 \supset \varphi_2]\!]^k &amp; = &amp; [\![\neg \varphi_1 \lor \varphi_2]\!]^k
+\end{array}
+</code>
+(and <code class="math inline">\varphi_1 \leftrightarrow \varphi_2</code> is treated as
+<code class="math inline">(\varphi_1 \supset \varphi_2) \land (\varphi_2 \supset \varphi_1)</code>). The
+quantifiers introduce a new variable <code class="math inline">x_{k+1}</code>, interpreted in <code class="math inline">M^{k+1}</code>. The
+universal quantifier corresponds to an <strong>intersection</strong> over all possible values
+of the new variable; the existential to a <strong>union</strong>:
+<code class="math display">
+\begin{array}{lcl}
+[\![\forall x_{k + 1}.\,\varphi]\!]^k &amp; = &amp; \displaystyle\bigcap_{m\in M}\{(m_1,\ldots,m_k)\mid(m_1,\ldots,m_k,m)\in[\![\varphi]\!]^{k+1}\} \\[1.5em]
+[\![\exists x_{k + 1}.\,\varphi]\!]^k &amp; = &amp; \displaystyle\bigcup_{m\in M}\{(m_1,\ldots,m_k)\mid(m_1,\ldots,m_k,m)\in[\![\varphi]\!]^{k+1}\}
+\end{array}
+</code>
+That is, an assignment satisfies <code class="math inline">\forall x_{k+1}.\,\varphi</code> if, extended with
+<strong>any</strong> value <code class="math inline">m</code> for <code class="math inline">x_{k+1}</code>, it satisfies <code class="math inline">\varphi</code>; and it satisfies
+<code class="math inline">\exists x_{k+1}.\,\varphi</code> if <strong>some</strong> value <code class="math inline">m</code> makes <code class="math inline">\varphi</code> true.</p>
+                <p>
+                  For closed formulas (<code class="math inline">k = 0</code>) we have <code class="math inline">M^0 = \{()\}</code>, the set containing only
+the empty tuple. Hence <code class="math inline">[\![\varphi]\!]^0 \subseteq \{()\}</code> and there are only
+two possibilities:</p>
+                <ul>
+                  <li>
+                    <p>
+                      <code class="math inline">[\![\varphi]\!]^0 = \emptyset</code>, and we say that <code class="math inline">\varphi</code> is <strong>false</strong> in
+  the structure;</p>
+                    </li>
+                  <li>
+                    <p>
+                      <code class="math inline">[\![\varphi]\!]^0 = \{()\}</code>, and we say that <code class="math inline">\varphi</code> is <strong>true</strong> in the
+  structure.</p>
+                    </li>
+                  </ul>
+                <p>
+                  We thus recover the two truth values of propositional logic. A sentence that is
+true in <strong>every</strong> structure is called <strong>valid</strong>.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Semantics--A-semantics-in-Lean">
+                  1.7.2.4. A semantics in Lean</h3>
+                <p>
+                  The definition above can be transcribed into Lean. For simplicity we use De
+Bruijn indices for variables (as in the chapter on the lambda calculus) and
+represent the <code class="math inline">k</code>-tuple of values by a function <code>ρ : Nat → M</code>, the
+<strong>environment</strong>. Instead of subsets of <code class="math inline">M^k</code>, we interpret formulas directly as
+Lean propositions, parameterized by the environment. To keep the example small,
+we fix a signature with one constant, one binary symbol and one binary
+predicate.</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.namespace-10842" data-verso-hover="0">namespace</span><span class="inter-text"> </span><span class="unknown token" data-binding="">Ch06</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.inductive-10858" data-verso-hover="73">inductive</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch06.Tm" data-verso-hover="164" id="Ch06___Tm">Tm</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-null-10871">where</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch06.Tm.var" data-verso-hover="165" id="Ch06___Tm___var">var</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Tm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm" data-verso-hover="164">Tm</span></a><span class="inter-text">          -- variable (De Bruijn)
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch06.Tm.a" data-verso-hover="166" id="Ch06___Tm___a">a</span><span class="inter-text">   </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Tm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm" data-verso-hover="164">Tm</span></a><span class="inter-text">                -- constant
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch06.Tm.f" data-verso-hover="167" id="Ch06___Tm___f">f</span><span class="inter-text">   </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Tm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm" data-verso-hover="164">Tm</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Tm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm" data-verso-hover="164">Tm</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Tm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm" data-verso-hover="164">Tm</span></a><span class="inter-text">      -- binary symbol
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.inductive-11021" data-verso-hover="73">inductive</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch06.Fm" data-verso-hover="168" id="Ch06___Fm">Fm</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-null-11034">where</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch06.Fm.E" data-verso-hover="169" id="Ch06___Fm___E">E</span><span class="inter-text">    </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Tm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm" data-verso-hover="164">Tm</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Tm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm" data-verso-hover="164">Tm</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm" data-verso-hover="168">Fm</span></a><span class="inter-text">     -- binary predicate
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch06.Fm.bot" data-verso-hover="170" id="Ch06___Fm___bot">bot</span><span class="inter-text">  </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm" data-verso-hover="168">Fm</span></a><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch06.Fm.imp" data-verso-hover="171" id="Ch06___Fm___imp">imp</span><span class="inter-text">  </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm" data-verso-hover="168">Fm</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm" data-verso-hover="168">Fm</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm" data-verso-hover="168">Fm</span></a><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch06.Fm.and" data-verso-hover="172" id="Ch06___Fm___and">and</span><span class="inter-text">  </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm" data-verso-hover="168">Fm</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm" data-verso-hover="168">Fm</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm" data-verso-hover="168">Fm</span></a><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch06.Fm.or" data-verso-hover="173" id="Ch06___Fm___or">or</span><span class="inter-text">   </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm" data-verso-hover="168">Fm</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm" data-verso-hover="168">Fm</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm" data-verso-hover="168">Fm</span></a><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch06.Fm.all" data-verso-hover="174" id="Ch06___Fm___all">all</span><span class="inter-text">  </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm" data-verso-hover="168">Fm</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm" data-verso-hover="168">Fm</span></a><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch06.Fm.ex" data-verso-hover="175" id="Ch06___Fm___ex">ex</span><span class="inter-text">   </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm" data-verso-hover="168">Fm</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm" data-verso-hover="168">Fm</span></a><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.structureTk-11233">structure</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch06.Struct" data-verso-hover="176" id="Ch06___Struct">Struct</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-null-11250">where</span><span class="inter-text">
+  </span><span class="const token" data-binding="const-Ch06.Struct.M" data-verso-hover="177" id="Ch06___Struct___M">M</span><span class="inter-text">  </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="inter-text">
+  </span><span class="const token" data-binding="const-Ch06.Struct.a" data-verso-hover="178" id="Ch06___Struct___a">a</span><span class="inter-text">  </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3706" data-verso-hover="24">M</span><span class="inter-text">
+  </span><span class="const token" data-binding="const-Ch06.Struct.f" data-verso-hover="179" id="Ch06___Struct___f">f</span><span class="inter-text">  </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3706" data-verso-hover="24">M</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3706" data-verso-hover="24">M</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3706" data-verso-hover="24">M</span><span class="inter-text">
+  </span><span class="const token" data-binding="const-Ch06.Struct.E" data-verso-hover="180" id="Ch06___Struct___E">E</span><span class="inter-text">  </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3706" data-verso-hover="24">M</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3706" data-verso-hover="24">M</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text">
+
+-- extends the environment with a new value at position 0
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-11381">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch06.cons" data-verso-hover="181" id="Ch06___cons">cons</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.4240" data-verso-hover="24">M</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="unknown token" data-binding="">}</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.4242" data-verso-hover="182">m</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4240" data-verso-hover="24">M</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.4246" data-verso-hover="183">ρ</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4240" data-verso-hover="24">M</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4240" data-verso-hover="24">M</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">0</span><span class="inter-text">     </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4242" data-verso-hover="182">m</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4360" data-verso-hover="68">n</span><span class="inter-text"> </span><span class="unknown token" data-binding="">+</span><span class="inter-text"> </span><span class="unknown token" data-binding="">1</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4246" data-verso-hover="183">ρ</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4360" data-verso-hover="68">n</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-11472">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch06.Tm.eval" data-verso-hover="184" id="Ch06___Tm___eval">Tm.eval</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.4599" data-verso-hover="185">S</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Struct" title="Definition of example"><span class="const token" data-binding="const-Ch06.Struct" data-verso-hover="176">Struct</span></a><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.4603" data-verso-hover="186">ρ</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4599" data-verso-hover="185">S</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Struct___M" title="Definition of example"><span class="const token" data-binding="const-Ch06.Struct.M" data-verso-hover="177">M</span></a><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Tm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm" data-verso-hover="164">Tm</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4599" data-verso-hover="185">S</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Struct___M" title="Definition of example"><span class="const token" data-binding="const-Ch06.Struct.M" data-verso-hover="177">M</span></a><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Tm___var" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm.var" data-verso-hover="165">.var</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4631" data-verso-hover="68">i</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4603" data-verso-hover="186">ρ</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4631" data-verso-hover="68">i</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Tm___a" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm.a" data-verso-hover="166">.a</span></a><span class="inter-text">     </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4599" data-verso-hover="185">S</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Struct___a" title="Definition of example"><span class="const token" data-binding="const-Ch06.Struct.a" data-verso-hover="178">a</span></a><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Tm___f" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm.f" data-verso-hover="167">.f</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4648" data-verso-hover="142">t</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4649" data-verso-hover="142">u</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4599" data-verso-hover="185">S</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Struct___f" title="Definition of example"><span class="const token" data-binding="const-Ch06.Struct.f" data-verso-hover="179">f</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.4648" data-verso-hover="142">t</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Tm___eval" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm.eval" data-verso-hover="184">eval</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4599" data-verso-hover="185">S</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4603" data-verso-hover="186">ρ</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.4649" data-verso-hover="142">u</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Tm___eval" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm.eval" data-verso-hover="184">eval</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4599" data-verso-hover="185">S</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4603" data-verso-hover="186">ρ</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-11613">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch06.Fm.eval" data-verso-hover="187" id="Ch06___Fm___eval">Fm.eval</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.5108" data-verso-hover="185">S</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Struct" title="Definition of example"><span class="const token" data-binding="const-Ch06.Struct" data-verso-hover="176">Struct</span></a><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.5112" data-verso-hover="186">ρ</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5108" data-verso-hover="185">S</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Struct___M" title="Definition of example"><span class="const token" data-binding="const-Ch06.Struct.M" data-verso-hover="177">M</span></a><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm" data-verso-hover="168">Fm</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___E" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.E" data-verso-hover="169">.E</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5140" data-verso-hover="142">t</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5141" data-verso-hover="142">u</span><span class="inter-text">   </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5108" data-verso-hover="185">S</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Struct___E" title="Definition of example"><span class="const token" data-binding="const-Ch06.Struct.E" data-verso-hover="180">E</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.5140" data-verso-hover="142">t</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Tm___eval" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm.eval" data-verso-hover="184">eval</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5108" data-verso-hover="185">S</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5112" data-verso-hover="186">ρ</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.5141" data-verso-hover="142">u</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Tm___eval" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm.eval" data-verso-hover="184">eval</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5108" data-verso-hover="185">S</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5112" data-verso-hover="186">ρ</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___bot" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.bot" data-verso-hover="170">.bot</span></a><span class="inter-text">     </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="const token" data-binding="const-False" data-verso-hover="33">False</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___imp" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.imp" data-verso-hover="171">.imp</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5166" data-verso-hover="188">φ</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5167" data-verso-hover="188">ψ</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5166" data-verso-hover="188">φ</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___eval" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.eval" data-verso-hover="187">eval</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5108" data-verso-hover="185">S</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5112" data-verso-hover="186">ρ</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5167" data-verso-hover="188">ψ</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___eval" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.eval" data-verso-hover="187">eval</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5108" data-verso-hover="185">S</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5112" data-verso-hover="186">ρ</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___and" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.and" data-verso-hover="172">.and</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5191" data-verso-hover="188">φ</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5192" data-verso-hover="188">ψ</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5191" data-verso-hover="188">φ</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___eval" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.eval" data-verso-hover="187">eval</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5108" data-verso-hover="185">S</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5112" data-verso-hover="186">ρ</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∧</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5192" data-verso-hover="188">ψ</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___eval" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.eval" data-verso-hover="187">eval</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5108" data-verso-hover="185">S</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5112" data-verso-hover="186">ρ</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___or" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.or" data-verso-hover="173">.or</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5213" data-verso-hover="188">φ</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5214" data-verso-hover="188">ψ</span><span class="inter-text">  </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5213" data-verso-hover="188">φ</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___eval" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.eval" data-verso-hover="187">eval</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5108" data-verso-hover="185">S</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5112" data-verso-hover="186">ρ</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∨</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5214" data-verso-hover="188">ψ</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___eval" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.eval" data-verso-hover="187">eval</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5108" data-verso-hover="185">S</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5112" data-verso-hover="186">ρ</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___all" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.all" data-verso-hover="174">.all</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5231" data-verso-hover="188">φ</span><span class="inter-text">   </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5233" data-verso-hover="189">m</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5108" data-verso-hover="185">S</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Struct___M" title="Definition of example"><span class="const token" data-binding="const-Ch06.Struct.M" data-verso-hover="177">M</span></a><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5231" data-verso-hover="188">φ</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___eval" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.eval" data-verso-hover="187">eval</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5108" data-verso-hover="185">S</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch06/#Ch06___cons" title="Definition of example"><span class="const token" data-binding="const-Ch06.cons" data-verso-hover="181">cons</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5233" data-verso-hover="189">m</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5112" data-verso-hover="186">ρ</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___ex" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.ex" data-verso-hover="175">.ex</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5256" data-verso-hover="188">φ</span><span class="inter-text">    </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∃</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5260" data-verso-hover="189">m</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5108" data-verso-hover="185">S</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Struct___M" title="Definition of example"><span class="const token" data-binding="const-Ch06.Struct.M" data-verso-hover="177">M</span></a><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5256" data-verso-hover="188">φ</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___eval" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.eval" data-verso-hover="187">eval</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5108" data-verso-hover="185">S</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch06/#Ch06___cons" title="Definition of example"><span class="const token" data-binding="const-Ch06.cons" data-verso-hover="181">cons</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5260" data-verso-hover="189">m</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5112" data-verso-hover="186">ρ</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><p>
+                  The quantifier cases are the exact analogue of the intersection and union over
+<code class="math inline">m \in M</code>: the environment is extended with the new value. As an example,
+consider the structure of the natural numbers with <code class="math inline">a = 0</code>, <code class="math inline">f = +</code> and <code class="math inline">E</code>
+equality, and the sentence <code class="math inline">\forall x.\, \exists y.\, E(f(x, x), y)</code> ("every
+number has a double"). Under the existential quantifier, <code class="math inline">y</code> has index <code class="math inline">0</code>
+and <code class="math inline">x</code> has index <code class="math inline">1</code>:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.abbrev-12416">abbrev</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch06.natS" data-verso-hover="190" id="Ch06___natS">natS</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Struct" title="Definition of example"><span class="const token" data-binding="const-Ch06.Struct" data-verso-hover="176">Struct</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="unknown token" data-binding="const-Ch06.Struct.mk" data-verso-hover="191">⟨</span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="unknown token" data-binding="const-Ch06.Struct.mk" data-verso-hover="191">,</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">0</span><span class="unknown token" data-binding="const-Ch06.Struct.mk" data-verso-hover="191">,</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="unknown token" data-binding="">·</span><span class="inter-text"> </span><span class="unknown token" data-binding="">+</span><span class="inter-text"> </span><span class="unknown token" data-binding="">·</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="const-Ch06.Struct.mk" data-verso-hover="191">,</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="unknown token" data-binding="">·</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">·</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="const-Ch06.Struct.mk" data-verso-hover="191">⟩</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-12476">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Ch06.double" data-verso-hover="192" id="Ch06___double">double</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm" data-verso-hover="168">Fm</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___all" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.all" data-verso-hover="174">.all</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___ex" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.ex" data-verso-hover="175">.ex</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___E" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.E" data-verso-hover="169">.E</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch06/#Ch06___Tm___f" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm.f" data-verso-hover="167">.f</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch06/#Ch06___Tm___var" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm.var" data-verso-hover="165">.var</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">1</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch06/#Ch06___Tm___var" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm.var" data-verso-hover="165">.var</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">1</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch06/#Ch06___Tm___var" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm.var" data-verso-hover="165">.var</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">0</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-12546">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___double" title="Definition of example"><span class="const token" data-binding="const-Ch06.double" data-verso-hover="192">double</span></a><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___eval" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.eval" data-verso-hover="187">eval</span></a><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___natS" title="Definition of example"><span class="const token" data-binding="const-Ch06.natS" data-verso-hover="190">natS</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-12574">fun</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="193">0</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-3501890372813109803-12589-12591-60"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.byTactic-12589" data-verso-hover="42">by</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-3501890372813109803-12589-12591-60"><span class="tactic-state"><span class="goal"><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___eval" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.eval" data-verso-hover="187">Fm.eval</span></a><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___natS" title="Definition of example"><span class="const token" data-binding="const-Ch06.natS" data-verso-hover="190">natS</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.449" data-verso-hover="68">x</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="unknown token" data-binding="">0</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___double" title="Definition of example"><span class="const token" data-binding="const-Ch06.double" data-verso-hover="192">double</span></a></span></span></span></span></span><span class="inter-text">
+  </span><span class="tactic"><label for="tactic-state-6908043115093433952-12594-12601-62"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.intro-12594" data-verso-hover="150">intro</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.248" data-verso-hover="193">m</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-6908043115093433952-12594-12601-62"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.248" data-verso-hover="193">m</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><a href="/notes/logic/part-i/ch06/#Ch06___natS" title="Definition of example"><span class="const token" data-binding="const-Ch06.natS" data-verso-hover="190">natS</span></a><span class="inter-text"></span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Struct___M" title="Definition of example"><span class="const token" data-binding="const-Ch06.Struct.M" data-verso-hover="177">M</span></a></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___eval" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.eval" data-verso-hover="187">Fm.eval</span></a><span class="inter-text"> </span><a href="/notes/logic/part-i/ch06/#Ch06___natS" title="Definition of example"><span class="const token" data-binding="const-Ch06.natS" data-verso-hover="190">natS</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch06/#Ch06___cons" title="Definition of example"><span class="const token" data-binding="const-Ch06.cons" data-verso-hover="181">cons</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.248" data-verso-hover="193">m</span><span class="inter-text"> </span><span class="keyword token" data-binding="">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.458" data-verso-hover="68">x</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="unknown token" data-binding="">0</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___E" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.E" data-verso-hover="169">Fm.E</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch06/#Ch06___Tm___var" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm.var" data-verso-hover="165">Tm.var</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">1</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Tm___f" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm.f" data-verso-hover="167">f</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch06/#Ch06___Tm___var" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm.var" data-verso-hover="165">Tm.var</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">1</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notes/logic/part-i/ch06/#Ch06___Tm___var" title="Definition of example"><span class="const token" data-binding="const-Ch06.Tm.var" data-verso-hover="165">Tm.var</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">0</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">.</span><a href="/notes/logic/part-i/ch06/#Ch06___Fm___ex" title="Definition of example"><span class="const token" data-binding="const-Ch06.Fm.ex" data-verso-hover="175">ex</span></a></span></span></span></span></span><span class="inter-text">
+  </span><span class="tactic"><label for="tactic-state-7-12604-12626-64"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.exact-12604" data-verso-hover="160">exact</span><span class="inter-text"> </span><span class="unknown token" data-binding="const-Exists.intro" data-verso-hover="194">⟨</span><span class="var token" data-binding="var-_uniq.248" data-verso-hover="193">m</span><span class="inter-text"> </span><span class="unknown token" data-binding="">+</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.248" data-verso-hover="193">m</span><span class="unknown token" data-binding="const-Exists.intro" data-verso-hover="194">,</span><span class="inter-text"> </span><span class="const token" data-binding="const-rfl" data-verso-hover="9">rfl</span><span class="unknown token" data-binding="const-Exists.intro" data-verso-hover="194">⟩</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-7-12604-12626-64"><span class="tactic-state">All goals completed! 🐙</span></span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><p>
+                  Note that, when proving that the sentence is true in this structure, we supply
+an explicit <strong>witness</strong> (<code class="math inline">m + m</code>) for the existential. This constructive reading
+of the quantifiers is exactly what the deduction rules below capture.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Natural-deduction">
+                1.7.3. Natural deduction</h2>
+              <p>
+                Natural deduction for predicate logic keeps all the rules of propositional
+logic (introduction and elimination of <code class="math inline">\supset</code>, <code class="math inline">\land</code>, <code class="math inline">\lor</code>, <code class="math inline">\bot</code>,
+<code class="math inline">\top</code>) and adds rules for handling the quantifiers. As before, judgements
+have the form <code class="math inline">\Gamma \vdash \varphi</code>, where <code class="math inline">\Gamma</code> is a set of formulas
+(hypotheses). For reference, we recall the rules for implication, which will be
+used in the example below (with <code class="math inline">\neg\varphi</code> abbreviating
+<code class="math inline">\varphi \supset \bot</code>):
+<code class="math display">\frac{}{\Gamma, \varphi \vdash \varphi}\;(\text{Hyp}) \qquad \frac{\Gamma, \varphi \vdash \psi}{\Gamma \vdash \varphi \supset \psi}\;(\supset\text{I}) \qquad \frac{\Gamma \vdash \varphi \supset \psi \qquad \Gamma \vdash \varphi}{\Gamma \vdash \psi}\;(\supset\text{E})</code></p>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Natural-deduction--The-universal-quantifier">
+                  1.7.3.1. The universal quantifier</h3>
+                <p>
+                  The rules for the universal quantifier are:
+<code class="math display">\frac{\Gamma \vdash \varphi \qquad x \not\in\textrm{fv}(\Gamma)}{\Gamma\vdash \forall x.\, \varphi}\;(\forall\text{I}) \qquad \frac{\Gamma \vdash \forall x.\, \varphi}{\Gamma \vdash [x\mapsto t]\varphi}\;(\forall\text{E})</code></p>
+                <p>
+                  The introduction rule formalizes the reasoning "let <code class="math inline">x</code> be an <strong>arbitrary</strong>
+element": if we can prove <code class="math inline">\varphi</code> without assuming anything about <code class="math inline">x</code> —
+which is guaranteed by the condition <code class="math inline">x \notin \text{fv}(\Gamma)</code>, i.e., no
+hypothesis mentions <code class="math inline">x</code> — then <code class="math inline">\varphi</code> holds for every <code class="math inline">x</code>. Without this
+condition we could derive, from the hypothesis <code class="math inline">P(x)</code>, the conclusion
+<code class="math inline">\forall x.\,P(x)</code>, which is clearly wrong. The elimination rule says that,
+from a universal statement, we may obtain the instance for any term <code class="math inline">t</code>.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Natural-deduction--The-existential-quantifier">
+                  1.7.3.2. The existential quantifier</h3>
+                <p>
+                  The rules for the existential quantifier are:
+<code class="math display">\frac{\Gamma \vdash [x\mapsto t]\varphi}{\Gamma \vdash \exists x.\,\varphi}\;(\exists\text{I}) \qquad \frac{\Gamma\vdash \exists x.\,\varphi_1 \qquad \Gamma, [x\mapsto y]\varphi_1\vdash\varphi \qquad y\not\in\textrm{fv}(\Gamma)\cup\textrm{fv}(\varphi)}{\Gamma\vdash \varphi}\;(\exists\text{E})</code></p>
+                <p>
+                  To introduce an existential it suffices to exhibit a <strong>witness</strong> <code class="math inline">t</code> that
+satisfies the property. The elimination rule formalizes the reasoning "let
+<code class="math inline">y</code> be an element such that <code class="math inline">\varphi_1(y)</code>": if we know that some <code class="math inline">x</code>
+satisfies <code class="math inline">\varphi_1</code>, and we can prove <code class="math inline">\varphi</code> assuming <code class="math inline">\varphi_1</code> for a
+<strong>fresh</strong> <code class="math inline">y</code> (about which we know nothing else), then <code class="math inline">\varphi</code> holds. The
+condition that <code class="math inline">y</code> does not occur free in <code class="math inline">\Gamma</code> nor in the conclusion
+<code class="math inline">\varphi</code> guarantees that we made no assumptions about the unknown witness and
+that it does not "escape" into the conclusion. The variable <code class="math inline">y</code> is called the
+<strong>eigenvariable</strong> (or parameter) of the rule.</p>
+                <p>
+                  Observe the symmetry between the rules: <code class="math inline">\forall\text{I}</code> and
+<code class="math inline">\exists\text{E}</code> carry freshness conditions on variables, while
+<code class="math inline">\forall\text{E}</code> and <code class="math inline">\exists\text{I}</code> allow any term <code class="math inline">t</code> to be chosen.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Natural-deduction--Example">
+                  1.7.3.3. Example</h3>
+                <p>
+                  Let us derive <code class="math inline">\vdash \forall x.\, \neg A(x) \supset \neg \exists x.\, A(x)</code>:
+if no element satisfies <code class="math inline">A</code>, then there is no element satisfying <code class="math inline">A</code>.
+Building a derivation is most natural bottom-up, following the structure of the
+conclusion.</p>
+                <ol start="1">
+                  <li>
+                    <p>
+                      The conclusion is an implication; by <code class="math inline">(\supset\text{I})</code>, it suffices to
+   prove <code class="math inline">\neg\exists x.\,A(x)</code> under the hypothesis <code class="math inline">\forall x.\,\neg A(x)</code>.</p>
+                    </li>
+                  <li>
+                    <p>
+                      <code class="math inline">\neg\exists x.\,A(x)</code> abbreviates <code class="math inline">\exists x.\,A(x) \supset \bot</code>; by
+   <code class="math inline">(\supset\text{I})</code> again, it suffices to prove <code class="math inline">\bot</code> under the hypotheses
+   <code class="math inline">\Gamma = \forall x.\,\neg A(x),\; \exists x.\,A(x)</code>.</p>
+                    </li>
+                  <li>
+                    <p>
+                      To use the existential hypothesis, we apply <code class="math inline">(\exists\text{E})</code> with a
+   fresh variable <code class="math inline">y</code>: it suffices to prove <code class="math inline">\bot</code> under <code class="math inline">\Gamma, A(y)</code>.</p>
+                    </li>
+                  <li>
+                    <p>
+                      From <code class="math inline">\forall x.\,\neg A(x)</code>, by <code class="math inline">(\forall\text{E})</code> with <code class="math inline">t = y</code>, we
+   obtain <code class="math inline">\neg A(y)</code>; together with the hypothesis <code class="math inline">A(y)</code>, rule
+   <code class="math inline">(\supset\text{E})</code> yields <code class="math inline">\bot</code>.</p>
+                    </li>
+                  </ol>
+                <p>
+                  The complete derivation is shown below, where
+<code class="math inline">\Gamma = \forall x.\,\neg A(x),\; \exists x.\,A(x)</code>:
+<code class="math display">\frac{\dfrac{\dfrac{\Gamma \vdash \exists x.\,A(x) \qquad \dfrac{\dfrac{\Gamma, A(y) \vdash \forall x.\,\neg A(x)}{\Gamma, A(y) \vdash \neg A(y)}\;(\forall\text{E}) \qquad \Gamma, A(y) \vdash A(y)}{\Gamma, A(y) \vdash \bot}\;(\supset\text{E})}{\Gamma \vdash \bot}\;(\exists\text{E})}{\forall x.\,\neg A(x) \vdash \neg\exists x.\,A(x)}\;(\supset\text{I})}{\vdash \forall x.\, \neg A(x) \supset \neg \exists x.\, A(x)}\;(\supset\text{I})</code>
+The leaves are instances of (Hyp). The side condition of <code class="math inline">(\exists\text{E})</code>
+is satisfied, since <code class="math inline">y</code> occurs neither in <code class="math inline">\Gamma</code> nor in <code class="math inline">\bot</code>.</p>
+                <p>
+                  In Lean, the same proof can be written as a term or with tactics. In the term
+version, <code>fun h ⟨y, hy⟩ =&gt; h y hy</code> reads exactly like the derivation: the first
+abstraction is the outer <code class="math inline">(\supset\text{I})</code>; the pattern <code>⟨y, hy⟩</code> is the
+elimination of the existential, introducing the eigenvariable <code>y</code> and the
+hypothesis <code>hy : A y</code>; <code>h y</code> is the elimination of the universal; and the
+application to <code>hy</code> is the <code class="math inline">(\supset\text{E})</code>:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.variable-17800" data-verso-hover="27">variable</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.8" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="unknown token" data-binding="">}</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.12" data-verso-hover="195">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.8" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-17840">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.17" data-verso-hover="52">x</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="unknown token" data-binding="">¬</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.12" data-verso-hover="195">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.17" data-verso-hover="52">x</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="unknown token" data-binding="">¬</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∃</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.24" data-verso-hover="52">x</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.12" data-verso-hover="195">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.24" data-verso-hover="52">x</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-17889">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.31" data-verso-hover="196">h</span><span class="inter-text"> </span><span class="unknown token" data-binding="">⟨</span><span class="var token" data-binding="var-_uniq.62" data-verso-hover="52">y</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.63" data-verso-hover="197">hy</span><span class="unknown token" data-binding="">⟩</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.31" data-verso-hover="196">h</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.62" data-verso-hover="52">y</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.63" data-verso-hover="197">hy</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-17918">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.142" data-verso-hover="52">x</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="unknown token" data-binding="">¬</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.12" data-verso-hover="195">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.142" data-verso-hover="52">x</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="unknown token" data-binding="">¬</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∃</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.149" data-verso-hover="52">x</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.12" data-verso-hover="195">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.149" data-verso-hover="52">x</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-11531384088524623567-17965-17967-65"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.byTactic-17965" data-verso-hover="42">by</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-11531384088524623567-17965-17967-65"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.8" data-verso-hover="24">α</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.12" data-verso-hover="195">A</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.8" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="unknown token" data-binding="">(∀</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.184" data-verso-hover="52">x</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.8" data-verso-hover="24">α</span><span class="unknown token" data-binding="">),</span><span class="inter-text"> </span><span class="const token" data-binding="const-Not" data-verso-hover="40">¬</span><span class="var token" data-binding="var-_uniq.12" data-verso-hover="195">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.184" data-verso-hover="52">x</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="const token" data-binding="const-Not" data-verso-hover="40">¬</span><span class="const token" data-binding="const-Exists" data-verso-hover="198">∃</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.183" data-verso-hover="52">x</span><span class="const token" data-binding="const-Exists" data-verso-hover="198">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.12" data-verso-hover="195">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.183" data-verso-hover="52">x</span></span></span></span></span></span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.intro-17970" data-verso-hover="150">intro</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.155" data-verso-hover="196">h</span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-6107402527370358781-17978-17981-67"><span class="var token" data-binding="var-_uniq.159" data-verso-hover="199">hex</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-6107402527370358781-17978-17981-67"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.8" data-verso-hover="24">α</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.12" data-verso-hover="195">A</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.8" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.155" data-verso-hover="196">h</span></span><span class="colon">:</span><span class="type"><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.181" data-verso-hover="52">x</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.8" data-verso-hover="24">α</span><span class="unknown token" data-binding="">),</span><span class="inter-text"> </span><span class="const token" data-binding="const-Not" data-verso-hover="40">¬</span><span class="var token" data-binding="var-_uniq.12" data-verso-hover="195">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.181" data-verso-hover="52">x</span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.159" data-verso-hover="199">hex</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Exists" data-verso-hover="198">∃</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.181" data-verso-hover="52">x</span><span class="const token" data-binding="const-Exists" data-verso-hover="198">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.12" data-verso-hover="195">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.181" data-verso-hover="52">x</span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-False" data-verso-hover="33">False</span><span class="inter-text"></span></span></span></span></span></span><span class="inter-text">
+  </span><span class="tactic"><label for="tactic-state-120175021237773046-17984-18009-69"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.obtain-17984" data-verso-hover="157">obtain</span><span class="inter-text"> </span><span class="unknown token" data-binding="">⟨</span><span class="var token" data-binding="var-_uniq.177" data-verso-hover="52">y</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.178" data-verso-hover="197">hy</span><span class="unknown token" data-binding="">⟩</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.159" data-verso-hover="199">hex</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-120175021237773046-17984-18009-69"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.8" data-verso-hover="24">α</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.12" data-verso-hover="195">A</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.8" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.155" data-verso-hover="196">h</span></span><span class="colon">:</span><span class="type"><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.181" data-verso-hover="52">x</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.8" data-verso-hover="24">α</span><span class="unknown token" data-binding="">),</span><span class="inter-text"> </span><span class="const token" data-binding="const-Not" data-verso-hover="40">¬</span><span class="var token" data-binding="var-_uniq.12" data-verso-hover="195">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.181" data-verso-hover="52">x</span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.177" data-verso-hover="52">y</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.8" data-verso-hover="24">α</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.178" data-verso-hover="197">hy</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.12" data-verso-hover="195">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.177" data-verso-hover="52">y</span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-False" data-verso-hover="33">False</span><span class="inter-text"></span></span></span></span></span></span><span class="inter-text">
+  </span><span class="tactic"><label for="tactic-state-7-18012-18024-71"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.exact-18012" data-verso-hover="160">exact</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.155" data-verso-hover="196">h</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.177" data-verso-hover="52">y</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.178" data-verso-hover="197">hy</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-7-18012-18024-71"><span class="tactic-state">All goals completed! 🐙</span></span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><p>
+                  The natural deduction rules for predicate logic are <strong>sound</strong> (everything
+derivable is valid) and, in the classical version, <strong>complete</strong> (every valid
+formula is derivable): this is Gödel's completeness theorem. In other words,
+with these four quantifier rules, added to those of propositional logic, we can
+deduce every provable fact of predicate logic.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Sequent-calculus">
+                1.7.4. Sequent calculus</h2>
+              <p>
+                In the sequent calculus, instead of introduction and elimination rules, each
+connective has rules that introduce it on the <strong>right</strong> and on the <strong>left</strong> of the
+sequent <code class="math inline">\Gamma \Rightarrow \varphi</code>. As with natural deduction, the sequent
+calculus for predicate logic simply adds the quantifier rules to the
+propositional ones. For reference, the propositional rules used in the example
+below are:
+<code class="math display">\frac{}{\Gamma, \varphi \Rightarrow \varphi}\;(\text{Id}) \qquad \frac{\Gamma, \varphi \Rightarrow \psi}{\Gamma \Rightarrow \varphi \supset \psi}\;(\supset\text{R}) \qquad \frac{\Gamma, \varphi \supset \psi \Rightarrow \varphi \qquad \Gamma, \varphi \supset \psi, \psi \Rightarrow \chi}{\Gamma, \varphi \supset \psi \Rightarrow \chi}\;(\supset\text{L}) \qquad \frac{}{\Gamma, \bot \Rightarrow \varphi}\;(\bot\text{L})</code></p>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Sequent-calculus--The-universal-quantifier">
+                  1.7.4.1. The universal quantifier</h3>
+                <p>
+                  <code class="math display">\frac{\Gamma \Rightarrow \varphi \qquad x \not\in \textrm{fv}(\Gamma)}{\Gamma\Rightarrow \forall x.\, \varphi}\;(\forall\text{R}) \qquad \frac{\Gamma, \forall x.\,\varphi_1, [x\mapsto t]\varphi_1\Rightarrow \varphi}{\Gamma,\forall x.\,\varphi_1 \Rightarrow \varphi}\;(\forall\text{L})</code></p>
+                <p>
+                  Rule <code class="math inline">(\forall\text{R})</code> is identical to the natural deduction introduction
+rule. Rule <code class="math inline">(\forall\text{L})</code> says that, if we have the hypothesis
+<code class="math inline">\forall x.\,\varphi_1</code>, we may add any instance <code class="math inline">[x \mapsto t]\varphi_1</code> to
+the context. Note that the universal hypothesis is <strong>kept</strong> in the premise: it
+may need to be instantiated more than once, with different terms.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Sequent-calculus--The-existential-quantifier">
+                  1.7.4.2. The existential quantifier</h3>
+                <p>
+                  <code class="math display">\frac{\Gamma \Rightarrow [x\mapsto t]\varphi}{\Gamma\Rightarrow \exists x.\,\varphi}\;(\exists\text{R}) \qquad \frac{\Gamma, [x\mapsto y]\varphi\Rightarrow \varphi_1 \qquad y\not\in\textrm{fv}(\Gamma) \cup \textrm{fv}(\varphi_1)}{\Gamma,\exists x.\,\varphi \Rightarrow \varphi_1}\;(\exists\text{L})</code></p>
+                <p>
+                  <code class="math inline">(\exists\text{R})</code> requires a witness, like <code class="math inline">(\exists\text{I})</code>.
+<code class="math inline">(\exists\text{L})</code>, on the other hand, replaces the existential hypothesis
+with an instance for a fresh variable <code class="math inline">y</code>, which does not occur in the rest of
+the sequent.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Sequent-calculus--Example">
+                  1.7.4.3. Example</h3>
+                <p>
+                  The formula of the previous example can also be derived in the sequent
+calculus. Building the derivation bottom-up, we apply <code class="math inline">(\supset\text{R})</code>
+twice, then <code class="math inline">(\exists\text{L})</code> with the fresh variable <code class="math inline">y</code>,
+<code class="math inline">(\forall\text{L})</code> with <code class="math inline">t = y</code> and, finally, <code class="math inline">(\supset\text{L})</code> on
+<code class="math inline">\neg A(y) = A(y) \supset \bot</code>. Let
+<code class="math inline">\Delta = \forall x.\,\neg A(x),\; A(y),\; \neg A(y)</code>:
+<code class="math display">\frac{\dfrac{\dfrac{\dfrac{\dfrac{\Delta \Rightarrow A(y)\;(\text{Id}) \qquad \Delta, \bot \Rightarrow \bot\;(\bot\text{L})}{\Delta \Rightarrow \bot}\;(\supset\text{L})}{\forall x.\,\neg A(x),\; A(y) \Rightarrow \bot}\;(\forall\text{L})}{\forall x.\,\neg A(x),\; \exists x.\,A(x) \Rightarrow \bot}\;(\exists\text{L})}{\forall x.\,\neg A(x) \Rightarrow \neg\exists x.\,A(x)}\;(\supset\text{R})}{\Rightarrow \forall x.\,\neg A(x) \supset \neg\exists x.\,A(x)}\;(\supset\text{R})</code></p>
+                <p>
+                  Notice how, in the sequent calculus, every rule manipulates the <strong>structure</strong> of
+the principal formula and the derivation grows only "upwards", decomposing
+formulas. This property (the <strong>subformula property</strong>, a consequence of cut
+elimination) makes the sequent calculus a suitable tool for automated proof
+search.</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.end-21671" data-verso-hover="15">end</span><span class="inter-text"> </span><span class="unknown token" data-binding="">Ch06</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><p>
+                  This concludes our review of predicate logic. In the next chapter we will see
+how the Calculus of Constructions allows quantifiers to be represented as types
+— the universal quantifier as a type of dependent functions and the existential
+quantifier through an impredicative encoding — thereby extending the
+Curry-Howard isomorphism to predicate logic.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Predicate-Logic--Exercises">
+                1.7.5. Exercises</h2>
+              <ol start="1">
+                <li>
+                  <p>
+                    Consider the signature <code class="math inline">\Sigma = \{s : 1,\; z : 0,\; p : 2\}</code>. Which of the
+   expressions below are terms over <code class="math inline">\Sigma</code>?
+   <code class="math inline">s(s(z))</code>; <code class="math inline">p(z)</code>; <code class="math inline">p(s(x), p(z, y))</code>; <code class="math inline">s(z, z)</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Compute <code class="math inline">\text{fv}(\varphi)</code> for
+   <code class="math inline">\varphi = \forall x.\,(P(x, y) \supset \exists y.\,Q(y, z))</code> and determine
+   the result of <code class="math inline">[y \mapsto f(x)]\varphi</code>, renaming bound variables where
+   necessary.</p>
+                  </li>
+                <li>
+                  <p>
+                    Give a structure in which the sentence
+   <code class="math inline">\forall x.\,\exists y.\,R(x, y)</code> is true and
+   <code class="math inline">\exists y.\,\forall x.\,R(x, y)</code> is false.</p>
+                  </li>
+                <li>
+                  <p>
+                    Using the definition of the semantics, show that
+   <code class="math inline">[\![\neg\forall x.\,\varphi]\!]^k = [\![\exists x.\,\neg\varphi]\!]^k</code>.
+   Is this equivalence derivable in intuitionistic natural deduction? In which
+   direction?</p>
+                  </li>
+                <li>
+                  <p>
+                    Derive in natural deduction:
+   (a) <code class="math inline">\forall x.\,(P(x) \land Q(x)) \supset (\forall x.\,P(x)) \land (\forall x.\,Q(x))</code>;
+   (b) <code class="math inline">(\exists x.\,P(x) \lor Q(x)) \supset (\exists x.\,P(x)) \lor (\exists x.\,Q(x))</code>;
+   (c) <code class="math inline">\exists x.\,\forall y.\,R(x, y) \supset \forall y.\,\exists x.\,R(x, y)</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Show that the "proof" below is incorrect, identifying the violated
+   condition: from <code class="math inline">P(x) \vdash P(x)</code>, one concludes
+   <code class="math inline">P(x) \vdash \forall x.\,P(x)</code> by <code class="math inline">(\forall\text{I})</code>, and then
+   <code class="math inline">\vdash P(x) \supset \forall x.\,P(x)</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Derive the formulas of exercise 5 in the sequent calculus.</p>
+                  </li>
+                <li>
+                  <p>
+                    Prove the formulas of exercise 5 in Lean, first as terms and then with
+   tactics.</p>
+                  </li>
+                <li>
+                  <p>
+                    Using the definitions <code>Fm</code> and <code>Fm.eval</code> from this chapter, define the
+   formula <code class="math inline">\forall x.\,E(f(x, a), x)</code> and prove that it is true in the
+   structure <code>natS</code>.
+</p>
+                  </li>
+                </ol>
+              </section>
+            </section>
+          <nav class="prev-next-buttons">
+            <a class="local-button active" href="/notes/logic/part-i/ch05/#ch-05" rel="prev" title="1.6. The Simply Typed Lambda Calculus and the Curry-Howard Isomorphism"><span class="arrow">←</span><span class="where">1.6. The Simply Typed Lambda Calculus and the Curry-Howard Isomorphism</span></a><a class="local-button active" href="/notes/logic/part-i/ch07/#ch-07" rel="next" title="1.8. The Calculus of Constructions"><span class="where">1.8. The Calculus of Constructions</span><span class="arrow">→</span></a></nav>
+          </div>
+</div>
+
+  </article>
+
+  
+
+  
+    
+
+
+  
+</div>
+</div>
+          </div>
+        
+      
+    </div>
+
+    <!-- Footer -->
+    
+
+
+  <footer class="fixed-bottom" role="contentinfo">
+    <div class="container mt-0">
+      
+  © Copyright 2026
+  Rodrigo
+  Geraldo
+  Ribeiro. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>.
+
+  
+  
+    Last updated: November 29, 2026.
+  
+
+    </div>
+  </footer>
+
+
+
+    <!-- JavaScripts -->
+    <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script>
+
+<!-- Core navigation/runtime scripts -->
+<script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script>
+
+
+
+  <!-- Masonry & imagesLoaded -->
+  <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script>
+
+
+
+  <!-- Charts and Diagrams -->
+  
+
+
+
+
+
+
+
+  <!-- Math and Tikzjax -->
+  
+<script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
+<script src="/assets/al_math/js/mathjax-setup.js"></script>
+
+
+
+
+
+<!-- Tooltips & popovers runtime -->
+<script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script>
+
+
+
+
+
+  <!-- Tocbot -->
+  <script defer src="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.min.js" integrity="sha256-lo/r+jQ81wWrxdIiiiEEd538z4+dTJTt+leOuAS7GCw=" crossorigin="anonymous"></script>
+
+
+<!-- Load Common JS -->
+<script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script>
+<script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script>
+<script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script>
+
+<!-- Jupyter Open External Links New Tab -->
+<script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script>
+
+<!-- Badges -->
+
+  <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+
+
+  <script async src="https://badge.dimensions.ai/badge.js"></script>
+
+
+
+
+  <!-- Analytics -->
+  
+
+
+
+
+
+  <!-- Image Features -->
+  
+<!-- Medium Zoom JS -->
+<script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+<script defer src="/assets/al_img_tools/js/zoom.js"></script>
+
+
+
+
+
+  <!-- Scrolling Progress Bar -->
+  <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script>
+
+
+
+
+
+  <!-- Back to Top -->
+  
+  
+  
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script>
+  
+  <script>
+    addBackToTop();
+  </script>
+
+
+
+  <!-- Search -->
+  
+    
+<script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script>
+<ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys>
+<script src="/assets/al_search/js/search-setup.js"></script>
+<script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-publicações",
+          title: "publicações",
+          description: "Publicações em ordem cronológica reversa. A maioria dos artigos é acompanhada das provas mecanizadas e do código-fonte.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/pt/publicacoes/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "Publications in reverse chronological order. Most papers come with their mechanized proofs and source code.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-orientandos",
+          title: "orientandos",
+          description: "Alunos que oriento ou orientei na UFOP — doutorado, mestrado, trabalhos de conclusão de curso e iniciação científica.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/pt/orientandos/";
+          },
+        },{id: "nav-students",
+          title: "students",
+          description: "Students I advise or have advised at UFOP — PhD, MSc, undergraduate theses and undergraduate research.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/students/";
+          },
+        },{id: "nav-ensino",
+          title: "ensino",
+          description: "Disciplinas que leciono no Departamento de Computação (DECOM) da Universidade Federal de Ouro Preto.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/pt/ensino/";
+          },
+        },{id: "nav-teaching",
+          title: "teaching",
+          description: "Courses I teach at the Department of Computing (DECOM), Universidade Federal de Ouro Preto.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
+          },
+        },{id: "news-três-artigos-aceitos-no-sblp-2026-normalização-forte-para-pegs-bem-tipadas-uma-formalização-mecanizada-de-microkanren-em-agda-e-uma-semântica-mecanizada-de-ebpf-em-lean",
+          title: 'Três artigos aceitos no SBLP 2026: normalização forte para PEGs bem tipadas, uma...',
+          description: "",
+          section: "News",},{id: "news-three-papers-accepted-at-sblp-2026-strong-normalization-for-well-typed-pegs-a-mechanized-formalization-of-microkanren-in-agda-and-a-mechanized-semantics-for-ebpf-in-lean",
+          title: 'Three papers accepted at SBLP 2026: strong normalization for well-typed PEGs, a mechanized...',
+          description: "",
+          section: "News",},{id: "news-trophy-nosso-artigo-strong-normalization-for-well-typed-parsing-expression-grammars-em-coautoria-com-guilherme-drummond-elton-cardoso-e-samuel-feitosa-recebeu-o-prêmio-de-melhor-artigo-do-sblp-2026-as-provas-em-agda-estão-disponíveis-no-github",
+          title: '<img class="emoji" title=":trophy:" alt=":trophy:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f3c6.png" height="20" width="20"> Nosso artigo Strong Normalization for Well-Typed Parsing Expression Grammars, em coautoria com...',
+          description: "",
+          section: "News",},{id: "news-trophy-our-paper-strong-normalization-for-well-typed-parsing-expression-grammars-joint-work-with-guilherme-drummond-elton-cardoso-and-samuel-feitosa-received-the-best-paper-award-at-sblp-2026-the-agda-proofs-are-available-on-github",
+          title: '<img class="emoji" title=":trophy:" alt=":trophy:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f3c6.png" height="20" width="20"> Our paper Strong Normalization for Well-Typed Parsing Expression Grammars, joint work with...',
+          description: "",
+          section: "News",},{id: "news-nossos-artigos-do-sblp-2026-foram-apresentados-no-cbsoft-2026-as-provas-estão-disponíveis-no-github-do-grupo-lives",
+          title: 'Nossos artigos do SBLP 2026 foram apresentados no CBSoft 2026. As provas estão...',
+          description: "",
+          section: "News",},{id: "news-our-sblp-2026-papers-were-presented-at-cbsoft-2026-the-proofs-are-available-in-the-lives-group-github",
+          title: 'Our SBLP 2026 papers were presented at CBSoft 2026. The proofs are available...',
+          description: "",
+          section: "News",},{id: "news-três-artigos-aceitos-no-sbmf-2026-uma-conversão-verificada-para-a-forma-normal-de-greibach-o-lema-do-bombeamento-via-autômatos-com-pilha-e-uma-mecanização-de-lógicas-de-hoare-com-custo-de-recursos",
+          title: 'Três artigos aceitos no SBMF 2026: uma conversão verificada para a forma normal...',
+          description: "",
+          section: "News",},{id: "news-three-papers-accepted-at-sbmf-2026-a-machine-checked-greibach-normal-form-conversion-the-pumping-lemma-for-pushdown-automata-and-a-mechanization-of-resource-aware-hoare-logics",
+          title: 'Three papers accepted at SBMF 2026: a machine-checked Greibach normal form conversion, the...',
+          description: "",
+          section: "News",},{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/rodrigogribeiro", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=BuPTdyIAAAAJ", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script>
+<script src="/assets/al_search/js/shortcut-key.js"></script>
+
+
+  
+
+
+
+
+
+
+
+
+  </body>
+</html>

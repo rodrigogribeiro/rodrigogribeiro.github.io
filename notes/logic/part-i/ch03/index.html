@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!-- Head -->
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <!-- Metadata, OpenGraph and Schema.org -->
+
+
+
+
+<!-- Standard metadata -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>
+  
+  
+    
+      1.4. Sequent Calculus and Automated Proof Search | Rodrigo Geraldo Ribeiro
+    
+  
+</title>
+<meta name="author" content="Rodrigo Geraldo Ribeiro">
+<meta name="description" content="Personal page of Rodrigo Ribeiro, Professor at the Department of Computing, Universidade Federal de Ouro Preto (UFOP), Brazil. Programming languages, type theory and formal verification.
+">
+
+  <meta name="keywords" content="programming languages, type theory, formal verification, proof assistants, Agda, Coq, Rocq, Lean, Haskell, parsing, PEG">
+
+
+
+
+
+
+
+
+
+
+<!-- Security: Content Security Policy -->
+<!-- Permissive CSP suitable for academic websites. Allows external images, videos, and common embed services. -->
+<!-- To customize for your needs, see: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;">
+<style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style>
+
+<!-- Tailwind-first core styles -->
+<link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62">
+
+
+
+
+
+
+  <!-- Tocbot -->
+  <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.css" integrity="sha256-zTN0r+0OKaIv2xqeNNIYxNk0pWJ6+IqPGc1iDgVzWF0=" crossorigin="anonymous">
+
+
+<!-- Icons -->
+
+  
+<!-- Font Awesome -->
+<link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous">
+
+<!-- Academicons -->
+<link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous">
+
+<!-- Scholar Icons -->
+<link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous">
+
+
+
+<link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
+
+<!-- Code Syntax Highlighting -->
+<link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
+
+<!-- Styles -->
+
+
+
+
+
+  <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%CE%BB&lt;/text&gt;&lt;/svg&gt;">
+
+
+
+
+<link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1">
+
+<link rel="canonical" href="https://rodrigogribeiro.github.io/notes/logic/part-i/ch03/">
+
+
+  <!-- Dark Mode -->
+  <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script>
+  <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark">
+  <script>
+    initTheme();
+  </script>
+
+
+
+
+
+
+
+  <!-- Image Features -->
+  
+
+
+
+
+
+  
+
+
+
+
+
+
+
+  <!-- Right-to-left support -->
+  
+
+
+
+
+
+
+
+
+  </head>
+
+  <!-- Body -->
+  <body class="fixed-top-nav ">
+    <!-- Header -->
+    <header><!-- Nav Bar -->
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation">
+    <div class="container">
+      
+        <a class="navbar-brand title font-weight-lighter" href="/">
+          
+            
+              <span class="font-weight-bold">Rodrigo</span>
+            
+            Geraldo
+            Ribeiro
+          
+        </a>
+      
+      <!-- Navbar Toggle -->
+      <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav">
+        <ul class="navbar-nav navbar-menu-list flex-nowrap">
+          
+
+          <!-- About -->
+          <li class="nav-item ">
+            <a class="nav-link" href="/">about
+              
+            </a>
+          </li>
+
+          <!-- Other pages -->
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/publications/">publications
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/students/">students
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/teaching/">teaching
+                    
+                  </a>
+                </li>
+              
+            
+          
+          <!-- Language switch -->
+          <li class="nav-item">
+            <a class="nav-link" href="/pt/" title="Versão em português" hreflang="pt-BR">
+              <i class="fa-solid fa-language"></i> PT
+            </a>
+          </li>
+          
+            <!-- Search -->
+            <li class="nav-item">
+              <button id="search-toggle" type="button" title="Search" aria-label="Open search">
+                <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span>
+              </button>
+            </li>
+          
+          
+            <!-- Toogle theme mode -->
+            <li class="toggle-container">
+              <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme">
+                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
+                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
+                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+              </button>
+            </li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+    <!-- Scrolling Progress Bar -->
+    <progress id="progress" value="0">
+      <div class="progress-container">
+        <span class="progress-bar"></span>
+      </div>
+    </progress>
+  
+</header>
+
+
+    <!-- Content -->
+    <div class="container mt-5" role="main">
+      
+        
+        
+        
+          <div class="row">
+            <!-- sidebar, which will move to the top on a small screen -->
+            <div class="col-sm-3">
+              <nav id="toc-sidebar" class="sticky-top toc toc-sidebar" aria-label="Table of contents" data-toc-collapse="expanded" data-toc-collapse-depth=""></nav>
+            </div>
+            <!-- main content area -->
+            <div class="col-sm-9">
+
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">1.4. Sequent Calculus and Automated Proof Search</h1>
+    <p class="post-description"></p>
+  </header>
+
+  <article>
+    <link rel="stylesheet" href="/notes/logic/verso-vars.css">
+<link rel="stylesheet" href="/notes/logic/verso-site.css">
+<link rel="stylesheet" href="/notes/logic/-verso-data/tippy-border.css">
+<link rel="stylesheet" href="/notes/logic/-verso-data/katex/katex.css">
+<script src="/notes/logic/-verso-data/katex/katex.js"></script>
+<script src="/notes/logic/-verso-data/katex/math.js"></script>
+<script src="/notes/logic/-verso-data/popper.min.js"></script>
+<script src="/notes/logic/-verso-data/tippy-bundle.umd.min.js"></script>
+<script src="/notes/logic/verso-hovers.js"></script>
+<div class="verso">
+<p class="verso-contents-link"><a href="/notes/logic/">↑ Contents</a></p>
+<div class="content-wrapper">
+          <nav class="prev-next-buttons">
+            <a class="local-button active" href="/notes/logic/part-i/ch02/#ch-02" rel="prev" title="1.3. Propositional Logic: Intuitionism and Natural Deduction"><span class="arrow">←</span><span class="where">1.3. Propositional Logic: Intuitionism and Natural Deduction</span></a><a class="local-button active" href="/notes/logic/part-i/ch04/#ch-04" rel="next" title="1.5. The Untyped Lambda Calculus"><span class="where">1.5. The Untyped Lambda Calculus</span><span class="arrow">→</span></a></nav>
+          <section>
+            
+            <p>
+              In the previous chapter we studied natural deduction, a formal system that
+represents logical reasoning precisely. In this chapter we change the question:
+instead of merely <em>checking</em> proofs, we want to <em>build</em> them automatically.
+Given a sequent <code class="math inline">\Gamma \vdash \varphi</code>, is there an algorithm that decides
+whether it is provable and, if so, produces a proof? For intuitionistic
+propositional logic the answer is yes. The road to this algorithm goes through
+three stages: <em>normal natural deduction</em>, Gentzen's <em>sequent calculus</em> and,
+finally, a contraction-free variant of the sequent calculus proposed by Roy
+Dyckhoff, whose rules guarantee that the search terminates. At the end, we
+present a complete implementation of this algorithm in Haskell.</p>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Why-natural-deduction-is-not-an-algorithm">
+                1.4.1. Why natural deduction is not an algorithm</h2>
+              <p>
+                Natural deduction does not, by itself, constitute an algorithm for building
+proofs. Put simply, the problem lies in the <em>nondeterministic</em> choice of which
+rule to apply next.</p>
+              <p>
+                To understand the source of this nondeterminism, let us recall Per Martin-Löf's
+view of the meaning of propositions:</p>
+              <blockquote>
+<p>
+                  The meaning of a proposition is determined by [...] what counts as a</p>
+                </blockquote>
+<blockquote>
+<p>
+                  verification of it.</p>
+                </blockquote>
+<p>
+                In terms of inference rules, this means that the meaning of a connective is
+determined by its <em>introduction rules</em>. The rule
+<code class="math display">\frac{\Gamma \vdash \varphi_1 \quad \Gamma \vdash \varphi_2}{\Gamma \vdash \varphi_1 \land \varphi_2}</code></p>
+              <p>
+                says exactly what is needed to verify a conjunction. If meaning is given by the
+introductions, the elimination rules must be justified in terms of them — they
+merely "undo" what an introduction has built. This tension between introduction
+and elimination rules is the source of nondeterminism: when building a proof
+bottom-up, when should we stop using introduction rules and start using
+elimination rules (or vice versa)?</p>
+              <p>
+                Consider the task of deducing a formula <code class="math inline">\varphi</code> from a context containing
+<code class="math inline">\varphi' \supset \varphi</code>. It is natural to try to use this hypothesis via
+<code class="math inline">(\supset E)</code>, which yields the new goal <code class="math inline">\varphi'</code>. But what happens if
+<code class="math inline">\varphi'</code> has <code class="math inline">\varphi</code> as a subformula? The process would likely try to
+prove <code class="math inline">\varphi</code> again, leading to an endless loop.</p>
+              <p>
+                As an example, take <code class="math inline">\{(B \supset A) \supset A\} \vdash A</code>. The only
+hypothesis has conclusion <code class="math inline">A</code>, so we try to use it, which requires
+<code class="math inline">B \supset A</code>. By <code class="math inline">(\supset I)</code>, this requires <code class="math inline">A</code> (now with <code class="math inline">B</code> also in
+the context). And to obtain <code class="math inline">A</code>, we use the hypothesis once again. Writing
+<code class="math inline">\mathcal{D}</code> for the attempt to derive <code class="math inline">B \supset A</code>, the search produces
+<code class="math display">\mathcal{D} \;=\; \dfrac{\dfrac{\dfrac{}{(B \supset A) \supset A}\,\textsf{hyp} \quad \begin{array}{c}\vdots \\ B \supset A\end{array}}{A}\,{\supset}E}{B \supset A}\,{\supset}I</code></p>
+              <p>
+                and the original goal becomes
+<code class="math display">\dfrac{\dfrac{}{(B \supset A) \supset A}\,\textsf{hyp} \quad \begin{array}{c}\mathcal{D} \\ B \supset A\end{array}}{A}\,{\supset}E</code></p>
+              <p>
+                Note that the branch marked with <code class="math inline">\vdots</code> inside <code class="math inline">\mathcal{D}</code> once again
+asks for a derivation of <code class="math inline">B \supset A</code>, that is, a new copy of
+<code class="math inline">\mathcal{D}</code>, and so on.</p>
+              <p>
+                A naive search falls into an infinite loop. To avoid situations like this, we
+will restrict the shape of deductions so that they contain no redundancies. The
+resulting system is called <em>normal natural deduction</em>.</p>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Normal-natural-deduction">
+                1.4.2. Normal natural deduction</h2>
+              <p>
+                The idea is to split the judgments of natural deduction into two forms:</p>
+              <ul>
+                <li>
+                  <p>
+                    <code class="math inline">\varphi\,\uparrow</code>: <code class="math inline">\varphi</code> has a deduction (it is <em>verified</em> by
+  introduction rules, read bottom-up);</p>
+                  </li>
+                <li>
+                  <p>
+                    <code class="math inline">\varphi\,\downarrow</code>: <code class="math inline">\varphi</code> can be <em>used</em> in a deduction (it is
+  extracted from hypotheses by elimination rules, read top-down).</p>
+                  </li>
+                </ul>
+              <p>
+                The context consists only of formulas that can be used directly; we write
+<code class="math display">\Gamma^{\downarrow} = \{\varphi_1\downarrow, \ldots, \varphi_n\downarrow\}.</code></p>
+              <p>
+                Introduction rules produce <code class="math inline">\uparrow</code> judgments and elimination rules produce
+<code class="math inline">\downarrow</code> judgments, always from <code class="math inline">\downarrow</code> major premises. For
+conjunction:
+<code class="math display">\frac{\Gamma^{\downarrow} \vdash \varphi_1\uparrow \quad \Gamma^{\downarrow} \vdash \varphi_2\uparrow}{\Gamma^{\downarrow} \vdash \varphi_1 \land \varphi_2\uparrow} \qquad \frac{\Gamma^{\downarrow} \vdash \varphi_1 \land \varphi_2\downarrow}{\Gamma^{\downarrow} \vdash \varphi_1\downarrow} \qquad \frac{\Gamma^{\downarrow} \vdash \varphi_1 \land \varphi_2\downarrow}{\Gamma^{\downarrow} \vdash \varphi_2\downarrow}</code></p>
+              <p>
+                The introduction rule reads: "if we have deductions of <code class="math inline">\varphi_1</code> and of
+<code class="math inline">\varphi_2</code>, then we can deduce <code class="math inline">\varphi_1 \land \varphi_2</code>". The elimination
+rules read: "if we can use <code class="math inline">\varphi_1 \land \varphi_2</code>, then we can use
+<code class="math inline">\varphi_1</code>" (and similarly for <code class="math inline">\varphi_2</code>). For implication, the
+introduced hypothesis is added to the context as a usable formula, and the
+argument of <em>modus ponens</em> must be verified:
+<code class="math display">\frac{\Gamma^{\downarrow}, \varphi_1\downarrow \vdash \varphi_2\uparrow}{\Gamma^{\downarrow} \vdash \varphi_1 \supset \varphi_2\uparrow} \qquad \frac{\Gamma^{\downarrow} \vdash \varphi_1 \supset \varphi_2\downarrow \quad \Gamma^{\downarrow} \vdash \varphi_1\uparrow}{\Gamma^{\downarrow} \vdash \varphi_2\downarrow}</code></p>
+              <p>
+                For disjunction, the elimination produces a <em>verification</em>, since the
+conclusion <code class="math inline">\varphi</code> is arbitrary:
+<code class="math display">\frac{\Gamma^{\downarrow} \vdash \varphi_1\uparrow}{\Gamma^{\downarrow} \vdash \varphi_1 \lor \varphi_2\uparrow} \qquad \frac{\Gamma^{\downarrow} \vdash \varphi_2\uparrow}{\Gamma^{\downarrow} \vdash \varphi_1 \lor \varphi_2\uparrow} \qquad \frac{\Gamma^{\downarrow} \vdash \varphi_1 \lor \varphi_2\downarrow \quad \Gamma^{\downarrow}, \varphi_1\downarrow \vdash \varphi\uparrow \quad \Gamma^{\downarrow}, \varphi_2\downarrow \vdash \varphi\uparrow}{\Gamma^{\downarrow} \vdash \varphi\uparrow}</code></p>
+              <p>
+                For the constants, we have the introduction of <code class="math inline">\top</code> (with the side effect
+that there is no way to use <code class="math inline">\top</code> as a hypothesis) and the elimination of
+<code class="math inline">\bot</code> (with the side effect that there is no way to introduce <code class="math inline">\bot</code>
+directly):
+<code class="math display">\frac{}{\Gamma^{\downarrow} \vdash \top\uparrow} \qquad \frac{\Gamma^{\downarrow} \vdash \bot\downarrow}{\Gamma^{\downarrow} \vdash \varphi\uparrow}</code></p>
+              <p>
+                Hypotheses can be used directly:
+<code class="math display">\frac{}{\Gamma'^{\downarrow}, \varphi\downarrow, \Gamma^{\downarrow} \vdash \varphi\downarrow}</code></p>
+              <p>
+                Only one piece is missing: how do we switch from elimination mode
+(<code class="math inline">\downarrow</code>) to introduction mode (<code class="math inline">\uparrow</code>)? For this we use the
+<em>mode-switch</em> rule:
+<code class="math display">\frac{\Gamma^{\downarrow} \vdash \varphi\downarrow}{\Gamma^{\downarrow} \vdash \varphi\uparrow}</code></p>
+              <p>
+                Note that there is <em>no</em> rule in the opposite direction. This is what prevents
+redundancies: a formula obtained by introduction (<code class="math inline">\uparrow</code>) can never be
+used as the major premise of an elimination (which requires <code class="math inline">\downarrow</code>).</p>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Normal-natural-deduction--Example">
+                  1.4.2.1. Example</h3>
+                <p>
+                  Let us deduce
+<code class="math inline">\{A \supset B \land C\downarrow\} \vdash (A \supset B) \land (A \supset C)\uparrow</code>.
+The goal is a verified conjunction, so we apply the introduction rule,
+producing the goals <code class="math inline">A \supset B\uparrow</code> and <code class="math inline">A \supset C\uparrow</code>. Each is
+an implication, and by introduction we add <code class="math inline">A\downarrow</code> to the context. Now
+we need <code class="math inline">B\uparrow</code>; by the mode switch it suffices to have <code class="math inline">B\downarrow</code>,
+which we obtain by projecting <code class="math inline">B \land C\downarrow</code>, which in turn is obtained
+by applying the hypothesis <code class="math inline">A \supset B \land C\downarrow</code> to <code class="math inline">A\uparrow</code> —
+and the latter comes from <code class="math inline">A\downarrow</code> via the mode switch. The branch for
+<code class="math inline">C</code> is analogous.</p>
+                <p>
+                  To make the tree fit on the page, we present it in parts, omitting the
+contexts; next to each line we indicate the rule used, with <code class="math inline">\textsf{hyp}</code> for
+the use of a hypothesis and <code class="math inline">{\downarrow\uparrow}</code> for the mode switch. First,
+the derivation <code class="math inline">\mathcal{D}_B</code> of <code class="math inline">B\uparrow</code> from the hypotheses:
+<code class="math display">\mathcal{D}_B \;=\; \dfrac{\dfrac{\dfrac{\dfrac{}{A \supset B \land C\downarrow}\,\textsf{hyp} \quad \dfrac{\dfrac{}{A\downarrow}\,\textsf{hyp}}{A\uparrow}\,{\downarrow\uparrow}}{B \land C\downarrow}\,{\supset}E}{B\downarrow}\,{\land}E_1}{B\uparrow}\,{\downarrow\uparrow}</code></p>
+                <p>
+                  The derivation <code class="math inline">\mathcal{D}_C</code> of <code class="math inline">C\uparrow</code> is identical, replacing the
+projection <code class="math inline">{\land}E_1</code> with <code class="math inline">{\land}E_2</code>. With these, the complete
+derivation ends with two introductions of implication and one introduction of
+conjunction:
+<code class="math display">\dfrac{\dfrac{\begin{array}{c}\mathcal{D}_B \\ B\uparrow\end{array}}{A \supset B\uparrow}\,{\supset}I \qquad \dfrac{\begin{array}{c}\mathcal{D}_C \\ C\uparrow\end{array}}{A \supset C\uparrow}\,{\supset}I}{(A \supset B) \land (A \supset C)\uparrow}\,{\land}I</code></p>
+                <p>
+                  Observe the structure of the derivation: in the lower part, only introduction
+rules, read bottom-up; in the upper part, only elimination rules, read top-down
+from the hypotheses; and the two parts meet at the applications of the
+mode-switch rule.</p>
+                <p>
+                  The system presented does not allow the construction of deductions containing
+redundancies. We therefore say that its deductions are <em>normal</em>, in the sense
+that they cannot be reduced. Normal natural deduction explicitly marks, through
+the mode-switch rule, the moment at which the proof stops using introduction
+rules and starts using elimination rules.</p>
+                <p>
+                  Even so, proof search in this system is awkward: derivations grow in two
+directions that must meet in the middle. Next we present a system similar to
+normal natural deduction, but in which the manipulation of the context is
+explicit and derivations grow in a single direction: the sequent calculus.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Sequent-calculus">
+                1.4.3. Sequent calculus</h2>
+              <p>
+                The sequent calculus is a system for building proofs developed by Gentzen in</p>
+              <ol start="1935">
+                <li>
+                  <p>
+                    Our goal is to use it as an intermediate formalism for a proof
+construction algorithm. Unlike natural deduction, the sequent calculus allows
+the direct manipulation of sequents as a whole, and the context of hypotheses
+no longer plays a secondary (implicit) role in deductions:</p>
+                  </li>
+                </ol>
+              <ul>
+                <li>
+                  <p>
+                    the elimination rules now act directly on the context of hypotheses, and are
+  called <em>left rules</em>;</p>
+                  </li>
+                <li>
+                  <p>
+                    the introduction rules act only on the conclusion of the sequent, and are
+  called <em>right rules</em>.</p>
+                  </li>
+                </ul>
+              <p>
+                Moreover, there is no change of direction in deductions: whereas in normal
+natural deduction introductions grow bottom-up and eliminations top-down, in
+the sequent calculus <em>all</em> rules are read bottom-up, decomposing the goal
+sequent into simpler sequents. Sequents are written
+<code class="math inline">\Gamma \Longrightarrow \varphi</code>.</p>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Sequent-calculus--Rules">
+                  1.4.3.1. Rules</h3>
+                <p>
+                  The <em>initial sequent</em> corresponds to the use of hypotheses:
+<code class="math display">\frac{}{\Gamma, \varphi \Longrightarrow \varphi}\,(\textrm{Init})</code></p>
+                <p>
+                  For conjunction, the right rule is the same as in natural deduction; the left
+rules, instead of projecting an already deduced conjunction, add to the context
+one of the components of a conjunction present in it:
+<code class="math display">\frac{\Gamma \Longrightarrow \varphi_1 \quad \Gamma \Longrightarrow \varphi_2}{\Gamma \Longrightarrow \varphi_1 \land \varphi_2}\,(\land R) \qquad \frac{\Gamma, \varphi_1 \land \varphi_2, \varphi_1 \Longrightarrow \varphi}{\Gamma, \varphi_1 \land \varphi_2 \Longrightarrow \varphi}\,(\land L_1) \qquad \frac{\Gamma, \varphi_1 \land \varphi_2, \varphi_2 \Longrightarrow \varphi}{\Gamma, \varphi_1 \land \varphi_2 \Longrightarrow \varphi}\,(\land L_2)</code></p>
+                <p>
+                  For implication, the right rule is the usual introduction. The left rule says
+that, to use <code class="math inline">\varphi_1 \supset \varphi_2</code>, we must prove <code class="math inline">\varphi_1</code>, after
+which we may add <code class="math inline">\varphi_2</code> to the context:
+<code class="math display">\frac{\Gamma, \varphi_1 \Longrightarrow \varphi_2}{\Gamma \Longrightarrow \varphi_1 \supset \varphi_2}\,(\supset R) \qquad \frac{\Gamma, \varphi_1 \supset \varphi_2 \Longrightarrow \varphi_1 \quad \Gamma, \varphi_1 \supset \varphi_2, \varphi_2 \Longrightarrow \varphi}{\Gamma, \varphi_1 \supset \varphi_2 \Longrightarrow \varphi}\,(\supset L)</code></p>
+                <p>
+                  For disjunction, the right rules choose a side, and the left rule is case
+analysis:
+<code class="math display">\frac{\Gamma \Longrightarrow \varphi_1}{\Gamma \Longrightarrow \varphi_1 \lor \varphi_2}\,(\lor R_1) \qquad \frac{\Gamma \Longrightarrow \varphi_2}{\Gamma \Longrightarrow \varphi_1 \lor \varphi_2}\,(\lor R_2) \qquad \frac{\Gamma, \varphi_1 \lor \varphi_2, \varphi_1 \Longrightarrow \varphi \quad \Gamma, \varphi_1 \lor \varphi_2, \varphi_2 \Longrightarrow \varphi}{\Gamma, \varphi_1 \lor \varphi_2 \Longrightarrow \varphi}\,(\lor L)</code></p>
+                <p>
+                  Finally, for the constants:
+<code class="math display">\frac{}{\Gamma \Longrightarrow \top}\,(\top R) \qquad \frac{\Gamma \Longrightarrow \bot}{\Gamma \Longrightarrow \varphi}\,(\bot)</code></p>
+                <p>
+                  Note that, in the left rules above, the decomposed formula remains in the
+context of the premises. This corresponds to an implicit application of the
+<em>contraction</em> rule: the hypothesis can be used again later. As we shall see,
+this is precisely what threatens the termination of the search.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Sequent-calculus--Example">
+                  1.4.3.2. Example</h3>
+                <p>
+                  Let us prove <code class="math inline">\Longrightarrow A \lor B \supset B \lor A</code>. Reading the rules
+bottom-up: by <code class="math inline">(\supset R)</code>, the goal becomes
+<code class="math inline">A \lor B \Longrightarrow B \lor A</code>; by <code class="math inline">(\lor L)</code>, we split into two cases,
+one with <code class="math inline">A</code> and the other with <code class="math inline">B</code> in the context; in each case we choose
+the appropriate side of the disjunction and close with the initial sequent. The
+two branches are
+<code class="math display">\mathcal{D}_1 \;=\; \dfrac{\dfrac{}{A \lor B, A \Longrightarrow A}\,(\textrm{Init})}{A \lor B, A \Longrightarrow B \lor A}\,(\lor R_2) \qquad \mathcal{D}_2 \;=\; \dfrac{\dfrac{}{A \lor B, B \Longrightarrow B}\,(\textrm{Init})}{A \lor B, B \Longrightarrow B \lor A}\,(\lor R_1)</code></p>
+                <p>
+                  The two cases are then combined by <code class="math inline">(\lor L)</code> and, finally, <code class="math inline">(\supset R)</code>
+completes the proof:
+<code class="math display">\dfrac{\dfrac{\begin{array}{c}\mathcal{D}_1 \\ A \lor B, A \Longrightarrow B \lor A\end{array} \qquad \begin{array}{c}\mathcal{D}_2 \\ A \lor B, B \Longrightarrow B \lor A\end{array}}{A \lor B \Longrightarrow B \lor A}\,(\lor L)}{\Longrightarrow A \lor B \supset B \lor A}\,(\supset R)</code></p>
+                <p>
+                  Notice that, unlike natural deduction, we never need to "invent" a formula that
+does not appear in the sequent: every formula in the premises is a subformula
+of a formula in the conclusion. This <em>subformula property</em> is the key to
+automated search.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Sequent-calculus--Equivalence-with-natural-deduction">
+                  1.4.3.3. Equivalence with natural deduction</h3>
+                <p>
+                  The sequent calculus is equivalent to natural deduction, that is,
+<code class="math inline">\Gamma \Longrightarrow \varphi</code> is derivable if and only if
+<code class="math inline">\Gamma \vdash \varphi</code> is derivable. The proof involves two steps:</p>
+                <ol start="1">
+                  <li>
+                    <p>
+                      showing that natural deduction is equivalent to normal natural deduction
+   (which is essentially the cut-elimination theorem seen in the previous
+   chapter);</p>
+                    </li>
+                  <li>
+                    <p>
+                      showing that normal natural deduction is equivalent to the sequent
+   calculus.</p>
+                    </li>
+                  </ol>
+                <p>
+                  It is not the aim of this course to study the details of this proof, but it is
+important to keep in mind that this equivalence exists: it allows us to use the
+sequent calculus to <em>decide</em> provability in natural deduction.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Sequent-calculus--Termination-and-well-founded-orders">
+                  1.4.3.4. Termination and well-founded orders</h3>
+                <p>
+                  The importance of this equivalence comes from the fact that we will see a
+version of the sequent calculus that can be viewed as a proof construction
+algorithm for propositional logic. The key to this algorithm is guaranteeing
+its termination. To do so, we must ensure that the "recursive calls" — the
+premises of each rule — are made on arguments that are <em>smaller</em> according to
+some well-founded order.</p>
+                <p>
+                  An order relation is <em>well-founded</em> if it has no infinite descending chains
+<code class="math display">x_n &gt; x_{n-1} &gt; x_{n-2} &gt; \cdots</code></p>
+                <p>
+                  If every descending chain is finite, an algorithm whose recursive calls always
+decrease the argument according to this order cannot run forever. The usual
+order on the natural numbers is the simplest example; we will see below that we
+need a somewhat more sophisticated order, on multisets.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Automated-proof-search">
+                1.4.4. Automated proof search</h2>
+              <p>
+                So far we have studied two formalisms for building proofs in propositional
+logic: natural deduction and the sequent calculus. But how do we determine
+whether a sequent is provable or not? To use the sequent calculus as a decision
+procedure, we have to modify it to guarantee termination. We represent the new
+version using the notation <code class="math inline">\Gamma \longrightarrow \varphi</code>, and we treat the
+context as a <em>multiset</em> of formulas (a set in which repetitions matter). The
+idea is that each rule "decreases" the size of the sequent, measured by the
+number of connectives.</p>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Automated-proof-search--Contraction-free-rules">
+                  1.4.4.1. Contraction-free rules</h3>
+                <p>
+                  The rules for conjunction, disjunction and right implication are the same as
+before. The left rules, however, now <em>consume</em> the decomposed formula, which no
+longer appears in the premises:
+<code class="math display">\frac{\Gamma \longrightarrow \varphi_1 \quad \Gamma \longrightarrow \varphi_2}{\Gamma \longrightarrow \varphi_1 \land \varphi_2} \qquad \frac{\Gamma, \varphi_1, \varphi_2 \longrightarrow \varphi}{\Gamma, \varphi_1 \land \varphi_2 \longrightarrow \varphi}</code></p>
+                <p>
+                  <code class="math display">\frac{\Gamma \longrightarrow \varphi_1}{\Gamma \longrightarrow \varphi_1 \lor \varphi_2} \qquad \frac{\Gamma \longrightarrow \varphi_2}{\Gamma \longrightarrow \varphi_1 \lor \varphi_2} \qquad \frac{\Gamma, \varphi_1 \longrightarrow \varphi \quad \Gamma, \varphi_2 \longrightarrow \varphi}{\Gamma, \varphi_1 \lor \varphi_2 \longrightarrow \varphi}</code></p>
+                <p>
+                  <code class="math display">\frac{\Gamma, \varphi_1 \longrightarrow \varphi_2}{\Gamma \longrightarrow \varphi_1 \supset \varphi_2}</code></p>
+                <p>
+                  For the constants, <code class="math inline">\top</code> can be proved directly and can be removed from the
+context; <code class="math inline">\bot</code> in the context closes the proof:
+<code class="math display">\frac{}{\Gamma \longrightarrow \top} \qquad \frac{\Gamma \longrightarrow \varphi}{\Gamma, \top \longrightarrow \varphi} \qquad \frac{}{\Gamma, \bot \longrightarrow \varphi}</code></p>
+                <p>
+                  Finally, the hypothesis rule now applies only to <em>variables</em>; compound
+hypotheses will be decomposed by the other rules:
+<code class="math display">\frac{}{\Gamma, A \longrightarrow A}</code></p>
+                <p>
+                  In all of these rules, the premises are strictly smaller than the conclusion.
+As a result, the proof construction process is guaranteed to terminate: it is
+not possible to keep producing ever smaller sequents indefinitely.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Automated-proof-search--The-problem-with-left-implication">
+                  1.4.4.2. The problem with left implication</h3>
+                <p>
+                  But what about the left rule for implication? The obvious contraction-free
+version would be
+<code class="math display">\frac{\Gamma, \varphi_1 \supset \varphi_2 \longrightarrow \varphi_1 \quad \Gamma, \varphi_2 \longrightarrow \varphi}{\Gamma, \varphi_1 \supset \varphi_2 \longrightarrow \varphi}</code></p>
+                <p>
+                  and note that the first premise is <em>not</em> smaller than the conclusion: the
+hypothesis <code class="math inline">\varphi_1 \supset \varphi_2</code> must remain available (recall the
+example <code class="math inline">(B \supset A) \supset A</code>, in which the hypothesis was used twice), and
+the goal <code class="math inline">\varphi_1</code> may be as large as <code class="math inline">\varphi</code>. How can this problem be
+solved?</p>
+                <p>
+                  Dyckhoff's solution is to refine the rule according to the shape of the
+<em>antecedent</em> <code class="math inline">\varphi_1</code> of the implication. For each possible shape, a new
+rule is defined whose premises are smaller than the conclusion.</p>
+                <p>
+                  <strong>True antecedent.</strong> Since <code class="math inline">\top</code> is always provable, <code class="math inline">\top \supset \varphi_2</code>
+is equivalent to <code class="math inline">\varphi_2</code>:
+<code class="math display">\frac{\Gamma, \varphi_2 \longrightarrow \varphi}{\Gamma, \top \supset \varphi_2 \longrightarrow \varphi}</code></p>
+                <p>
+                  <strong>Disjunctive antecedent.</strong> Using <code class="math inline">(\varphi_1 \lor \varphi_2) \supset \varphi_3</code>
+is equivalent to using the two implications separately:
+<code class="math display">\frac{\Gamma, \varphi_1 \supset \varphi_3, \varphi_2 \supset \varphi_3 \longrightarrow \varphi}{\Gamma, (\varphi_1 \lor \varphi_2) \supset \varphi_3 \longrightarrow \varphi}</code></p>
+                <p>
+                  But is the premise really smaller than the conclusion? The formula <code class="math inline">\varphi_3</code>
+has been duplicated! The answer is yes, provided we consider an order on
+<em>multisets</em>: we are replacing one formula,
+<code class="math inline">(\varphi_1 \lor \varphi_2) \supset \varphi_3</code>, with two strictly smaller
+formulas, <code class="math inline">\varphi_1 \supset \varphi_3</code> and <code class="math inline">\varphi_2 \supset \varphi_3</code>.
+In the (Dershowitz-Manna) <em>multiset order</em>, replacing an element with any
+finite number of smaller elements always yields a smaller multiset, and this
+order is well-founded whenever the order on the elements is.</p>
+                <p>
+                  <strong>Conjunctive antecedent.</strong> Using <code class="math inline">(\varphi_1 \land \varphi_2) \supset \varphi_3</code>
+is equivalent to using its "curried" version:
+<code class="math display">\frac{\Gamma, \varphi_1 \supset (\varphi_2 \supset \varphi_3) \longrightarrow \varphi}{\Gamma, (\varphi_1 \land \varphi_2) \supset \varphi_3 \longrightarrow \varphi}</code></p>
+                <p>
+                  Here the number of connectives is the same on both sides. To guarantee the
+decrease, it suffices to give conjunction weight 2 and the other connectives
+weight 1: the conclusion loses a <code class="math inline">\land</code> (weight 2) and gains a <code class="math inline">\supset</code>
+(weight 1).</p>
+                <p>
+                  <strong>Variable antecedent.</strong> If the variable <code class="math inline">A</code> is in the context, we can apply
+<em>modus ponens</em> and replace <code class="math inline">A \supset \varphi_2</code> with <code class="math inline">\varphi_2</code>:
+<code class="math display">\frac{A \in \Gamma \quad \Gamma, \varphi_2 \longrightarrow \varphi}{\Gamma, A \supset \varphi_2 \longrightarrow \varphi}</code></p>
+                <p>
+                  <strong>Implicational antecedent.</strong> This is the critical case:
+<code class="math display">\frac{\Gamma, \varphi_2 \supset \varphi_3, \varphi_1 \longrightarrow \varphi_2 \quad \Gamma, \varphi_3 \longrightarrow \varphi}{\Gamma, (\varphi_1 \supset \varphi_2) \supset \varphi_3 \longrightarrow \varphi}</code></p>
+                <p>
+                  To use <code class="math inline">(\varphi_1 \supset \varphi_2) \supset \varphi_3</code>, we need to prove
+<code class="math inline">\varphi_1 \supset \varphi_2</code>, that is, to prove <code class="math inline">\varphi_2</code> assuming
+<code class="math inline">\varphi_1</code>. During this subproof, we might still need the original
+hypothesis — but Dyckhoff shows that the weaker version
+<code class="math inline">\varphi_2 \supset \varphi_3</code>, which is smaller, suffices. The second premise
+uses <code class="math inline">\varphi_3</code>, which is also smaller than the original hypothesis.</p>
+                <p>
+                  No rule is needed for <code class="math inline">\bot \supset \varphi_2</code>: this hypothesis is trivially
+true and can simply be discarded (the implementation below includes this
+simplification, called L0).</p>
+                <p>
+                  This system, known as G4ip or the <em>LJT calculus</em>, is sound and complete with
+respect to intuitionistic propositional logic: a sequent is derivable in it if
+and only if it is derivable in the original sequent calculus and, therefore, in
+natural deduction. Since every rule decreases the sequent according to a
+well-founded order, exhaustive bottom-up search always terminates. The calculus
+can thus be understood as the specification of an algorithm that decides
+whether <code class="math inline">\Gamma \vdash \varphi</code>.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Implementation-in-Haskell">
+                1.4.5. Implementation in Haskell</h2>
+              <p>
+                The course repository contains a complete implementation of the algorithm in
+Haskell, in the directory <code>haskell/src/ProofSearch</code>, organized into the
+following modules:</p>
+              <ul>
+                <li>
+                  <p>
+                    <code>Syntax/Formula.hs</code>: types for formulas, sequents, rule names and proof
+  trees;</p>
+                  </li>
+                <li>
+                  <p>
+                    <code>Rules.hs</code>: one function for each rule of the calculus;</p>
+                  </li>
+                <li>
+                  <p>
+                    <code>Search.hs</code>: the search algorithm;</p>
+                  </li>
+                <li>
+                  <p>
+                    <code>Parser/SequentParser.hs</code> and <code>Pretty/ProofTree.hs</code>: parsing and
+  pretty-printing;</p>
+                  </li>
+                <li>
+                  <p>
+                    <code>ProofSearch.hs</code>: an interactive REPL, run with <code>cabal run proof-search</code> from
+  the <code>haskell/</code> directory.</p>
+                  </li>
+                </ul>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Implementation-in-Haskell--Representation">
+                  1.4.5.1. Representation</h3>
+                <p>
+                  Propositional formulas are represented by an algebraic type that follows the
+grammar directly:</p>
+                <pre>data Formula
+  = Atom String
+  | Top
+  | Bot
+  | And Formula Formula
+  | Or Formula Formula
+  | Imp Formula Formula
+  deriving (Eq, Ord)
+</pre>
+<p>
+                  A sequent consists of the context (antecedent), represented by a list, and the
+goal (succedent):</p>
+                <pre>data Sequent = Sequent
+  { antecedent :: [Formula],
+    succedent :: Formula
+  }
+</pre>
+<p>
+                  A proof tree records the rule applied, the sequent concluded and the subproofs
+of the premises — exactly the structure of a derivation:</p>
+                <pre>data ProofTree = ProofTree
+  { ptRule :: RuleName,
+    ptConclusion :: Sequent,
+    ptPremises :: [ProofTree]
+  }
+
+data RuleName
+  = Ax | TopR | BotL
+  | ImpR | AndR | AndL | OrL | OrR1 | OrR2
+  | ImpLAtom   -- L1: P → Q with P ∈ Γ
+  | ImpLTop    -- L4: ⊤ → C
+  | ImpLBot    -- L0: ⊥ → C
+  | ImpLAnd    -- L2: (A ∧ B) → C
+  | ImpLOr     -- L3: (A ∨ B) → C
+  | ImpLImp    -- L5: (A → B) → C
+</pre></section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Implementation-in-Haskell--Rules-as-functions">
+                  1.4.5.2. Rules as functions</h3>
+                <p>
+                  Each rule is implemented as a function that takes a sequent and returns
+<code>Nothing</code>, if the rule is not applicable, or <code>Just (rule, premises)</code>, where
+<code>premises</code> is the list of new sequents to be proved. The rules without premises
+(axiom, <code class="math inline">\top</code>-R and <code class="math inline">\bot</code>-L) return an empty list of subgoals:</p>
+                <pre>tryAx :: Sequent -&gt; Maybe (RuleName, [Sequent])
+tryAx (Sequent gamma g@(Atom _))
+  | g `elem` gamma = Just (Ax, [])
+tryAx _ = Nothing
+
+tryTopR :: Sequent -&gt; Maybe (RuleName, [Sequent])
+tryTopR (Sequent _ Top) = Just (TopR, [])
+tryTopR _ = Nothing
+
+tryBotL :: Sequent -&gt; Maybe (RuleName, [Sequent])
+tryBotL (Sequent gamma _)
+  | Bot `elem` gamma = Just (BotL, [])
+  | otherwise = Nothing
+</pre>
+<p>
+                  Note that <code>tryAx</code> applies only when the goal is atomic, as in the hypothesis
+rule of the contraction-free calculus. The right rules merely inspect the goal:</p>
+                <pre>tryImpR :: Sequent -&gt; Maybe (RuleName, [Sequent])
+tryImpR (Sequent gamma (Imp a b)) =
+  Just (ImpR, [Sequent (a : gamma) b])
+tryImpR _ = Nothing
+
+tryAndR :: Sequent -&gt; Maybe (RuleName, [Sequent])
+tryAndR (Sequent gamma (And a b)) =
+  Just (AndR, [Sequent gamma a, Sequent gamma b])
+tryAndR _ = Nothing
+</pre>
+<p>
+                  The left rules search the context for a formula of the appropriate shape,
+using a list comprehension that enumerates the positions of the context. Rule
+L1, for example, looks for an implication <code>P → Q</code> with <code>P</code> atomic and present in
+the context, and replaces it with <code>Q</code> — without contraction, the original
+implication disappears:</p>
+                <pre>tryImpLAtom :: Sequent -&gt; Maybe (RuleName, [Sequent])
+tryImpLAtom (Sequent gamma g) =
+  case [ (q, i) | (i, Imp p@(Atom _) q) &lt;- zip [0 ..] gamma
+                , p `elem` gamma ] of
+    [] -&gt; Nothing
+    ((q, i) : _) -&gt;
+      let gamma' = replaceAt i q gamma
+       in Just (ImpLAtom, [Sequent gamma' g])
+</pre>
+<p>
+                  Rules L2, L3, L4 and L0 follow the same pattern. Rule L3, for example, replaces
+<code>(A ∨ B) → C</code> with the two implications <code>A → C</code> and <code>B → C</code>:</p>
+                <pre>tryImpLOr :: Sequent -&gt; Maybe (RuleName, [Sequent])
+tryImpLOr (Sequent gamma g) =
+  case [ (a, b, c, i) | (i, Imp (Or a b) c) &lt;- zip [0 ..] gamma ] of
+    [] -&gt; Nothing
+    ((a, b, c, i) : _) -&gt;
+      let gamma' = replaceAtWith i [Imp a c, Imp b c] gamma
+       in Just (ImpLOr, [Sequent gamma' g])
+</pre>
+<p>
+                  Rule L5 is handled differently: since it is not invertible (applying it to the
+wrong hypothesis may lead to a dead end, even if the sequent is provable), the
+implementation generates <em>all</em> of its possible applications, one for each
+implication <code>(A → B) → C</code> in the context:</p>
+                <pre>impLImpCandidates :: Sequent -&gt; [(RuleName, [Sequent])]
+impLImpCandidates (Sequent gamma g) =
+  [ (ImpLImp, [prem1, prem2])
+  | (i, Imp (Imp a b) c) &lt;- zip [0 ..] gamma,
+    let base = removeAt i gamma
+        prem1 = Sequent (Imp b c : base) (Imp a b)
+        prem2 = Sequent (c : base) g
+  ]
+</pre>
+<p>
+                  The first premise is written as <code>Γ, B → C ⊢ A → B</code>, which is Dyckhoff's
+original form; it is equivalent to the one presented earlier
+(<code class="math inline">\Gamma, \varphi_2 \supset \varphi_3, \varphi_1 \longrightarrow \varphi_2</code>),
+because the search will apply <code class="math inline">\supset</code>-R next, moving <code>A</code> into the context.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Implementation-in-Haskell--The-search-algorithm">
+                  1.4.5.3. The search algorithm</h3>
+                <p>
+                  With the rules in hand, the search algorithm is surprisingly short. The
+function <code>candidates</code> lists all possible rule applications for a sequent, in
+order of priority: first the <em>invertible</em> rules (whose application never turns
+a provable sequent into an unprovable one, and which therefore require no
+backtracking), then the non-invertible ones: <code class="math inline">\lor</code>-R₁, <code class="math inline">\lor</code>-R₂ and L5.</p>
+                <pre>candidates :: Sequent -&gt; [(RuleName, [Sequent])]
+candidates s =
+  concat
+    [ maybeToList (tryAx s),
+      maybeToList (tryTopR s),
+      maybeToList (tryBotL s),
+      maybeToList (tryImpR s),
+      maybeToList (tryAndR s),
+      maybeToList (tryAndL s),
+      maybeToList (tryOrL s),
+      maybeToList (tryImpLBot s),
+      maybeToList (tryImpLTop s),
+      maybeToList (tryImpLAnd s),
+      maybeToList (tryImpLOr s),
+      maybeToList (tryImpLAtom s),
+      maybeToList (tryOrR1 s),
+      maybeToList (tryOrR2 s),
+      impLImpCandidates s
+    ]
+</pre>
+<p>
+                  The search tries each candidate in order and returns the first one that
+succeeds. Trying a candidate means recursively searching for proofs of <em>all</em> of
+its subgoals; this is done with <code>mapM</code> in the <code>Maybe</code> monad, which fails as soon
+as any subgoal fails:</p>
+                <pre>search :: Sequent -&gt; Maybe ProofTree
+search s = firstSuccess (map (attempt s) (candidates s))
+
+firstSuccess :: [Maybe a] -&gt; Maybe a
+firstSuccess [] = Nothing
+firstSuccess (Just x : _) = Just x
+firstSuccess (Nothing : xs) = firstSuccess xs
+
+attempt :: Sequent -&gt; (RuleName, [Sequent]) -&gt; Maybe ProofTree
+attempt s (rn, subgoals) = do
+  subproofs &lt;- mapM search subgoals
+  return $ ProofTree rn s subproofs
+</pre>
+<p>
+                  Thanks to Haskell's lazy evaluation, <code>map (attempt s) (candidates s)</code> does not
+evaluate every candidate: <code>firstSuccess</code> stops at the first <code>Just</code>. We thus get,
+for free, a depth-first search with backtracking. The termination of <code>search</code>
+is not evident from the structure of the code (the recursive calls are not on
+subterms of the argument), but it follows from Dyckhoff's argument: each
+subgoal is strictly smaller than the original sequent according to the weighted
+multiset order discussed above. This is a typical example of <em>well-founded
+recursion</em>, which we will study in Lean later in the course.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Implementation-in-Haskell--Sample-runs">
+                  1.4.5.4. Sample runs</h3>
+                <p>
+                  The REPL reads a sequent, runs the search and prints the proof tree it found,
+with the conclusion of each rule and its premises indented below it. The proof
+of the identity uses <code class="math inline">\supset</code>-R and the axiom:</p>
+                <pre>proof&gt; |- P -&gt; P
+✓  Proof found:
+
+[→-R] ⊢ P → P
+└── [Ax] P ⊢ P
+   (2 rule applications)
+</pre>
+<p>
+                  <em>Modus ponens</em> is handled by rule L1, which replaces <code>P → Q</code> with <code>Q</code> (since
+<code>P ∈ Γ</code>), followed by the axiom:</p>
+                <pre>proof&gt; P -&gt; Q, P |- Q
+✓  Proof found:
+
+[L1 (P→Q, P∈Γ)] P → Q, P ⊢ Q
+└── [Ax] Q, P ⊢ Q
+   (2 rule applications)
+</pre>
+<p>
+                  For the S combinator,
+<code class="math inline">(P \supset Q \supset R) \supset (P \supset Q) \supset P \supset R</code>, the
+search introduces the three hypotheses and applies L1 repeatedly:</p>
+                <pre>proof&gt; |- (P -&gt; Q -&gt; R) -&gt; (P -&gt; Q) -&gt; P -&gt; R
+✓  Proof found:
+
+[→-R] ⊢ (P → Q → R) → (P → Q) → P → R
+└── [→-R] P → Q → R ⊢ (P → Q) → P → R
+    └── [→-R] P → Q, P → Q → R ⊢ P → R
+        └── [L1 (P→Q, P∈Γ)] P, P → Q, P → Q → R ⊢ R
+            └── [L1 (P→Q, P∈Γ)] P, Q, P → Q → R ⊢ R
+                └── [L1 (P→Q, P∈Γ)] P, Q, Q → R ⊢ R
+                    └── [Ax] P, Q, R ⊢ R
+   (7 rule applications)
+</pre>
+<p>
+                  On the other hand, the law of excluded middle is not provable, and since the
+search terminates, the program is able to <em>assert</em> this:</p>
+                <pre>proof&gt; |- P \/ (P -&gt; Bot)
+✗  Not provable in intuitionistic propositional logic.
+</pre>
+<p>
+                  The same happens with the sequent <code class="math inline">(B \supset A) \supset A \vdash A</code>, which
+sent the naive search in natural deduction into an infinite loop: in the
+contraction-free calculus the search terminates and reports that it is not
+provable. The double negation of the excluded middle,
+<code class="math inline">\neg\neg(P \lor \neg P)</code>, on the other hand, is provable, and its proof
+exercises rules L3 and L5:</p>
+                <pre>proof&gt; |- ((P \/ (P -&gt; Bot)) -&gt; Bot) -&gt; Bot
+✓  Proof found:
+
+[→-R] ⊢ ((P ∨ (P → ⊥)) → ⊥) → ⊥
+└── [L3 ((A∨B)→C)] (P ∨ (P → ⊥)) → ⊥ ⊢ ⊥
+    └── [L5 ((A→B)→C)] P → ⊥, (P → ⊥) → ⊥ ⊢ ⊥
+        ├── [→-R] ⊥ → ⊥, P → ⊥ ⊢ P → ⊥
+        │   └── [L0 (⊥→C, drop)] P, ⊥ → ⊥, P → ⊥ ⊢ ⊥
+        │       └── [L1 (P→Q, P∈Γ)] P, P → ⊥ ⊢ ⊥
+        │           └── [⊥-L] P, ⊥ ⊢ ⊥
+        └── [⊥-L] ⊥, P → ⊥ ⊢ ⊥
+</pre></section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Implementation-in-Haskell--Proof-search-in-Lean">
+                  1.4.5.5. Proof search in Lean</h3>
+                <p>
+                  Decision procedures like this one are part of proof assistants. Lean's Mathlib
+library provides the <code>itauto</code> tactic, a decision procedure for intuitionistic
+propositional logic whose implementation is based on Dyckhoff's G4ip calculus.
+It automatically finds the proofs of the S combinator and of the double
+negation of the excluded middle:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.namespace-31922" data-verso-hover="0">namespace</span><span class="inter-text"> </span><span class="unknown token" data-binding="">Ch03</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-31938">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">P</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">Q</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">R</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">P</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">Q</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">R</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">P</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">Q</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">P</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">R</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-15268951601480590268-32008-32010-0"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.byTactic-32008" data-verso-hover="42">by</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-15268951601480590268-32008-32010-0"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">P</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">Q</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">R</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"></span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">P</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">Q</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">R</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">P</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">Q</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">P</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">R</span></span></span></span></span></span><span class="inter-text">
+  </span><span class="tactic"><label for="tactic-state-7-32013-32019-2"><span class="keyword token" data-binding="kw-occ-Mathlib.Tactic.ITauto.itauto-32013" data-verso-hover="43">itauto</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-7-32013-32019-2"><span class="tactic-state">All goals completed! 🐙</span></span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-32021">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.293" data-verso-hover="18">P</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">¬</span><span class="unknown token" data-binding="">¬</span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.293" data-verso-hover="18">P</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∨</span><span class="inter-text"> </span><span class="unknown token" data-binding="">¬</span><span class="var token" data-binding="var-_uniq.293" data-verso-hover="18">P</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-12556329919255525941-32061-32063-3"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.byTactic-32061" data-verso-hover="42">by</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-12556329919255525941-32061-32063-3"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.293" data-verso-hover="18">P</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"></span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-Not" data-verso-hover="40">¬</span><span class="inter-text"></span><span class="const token" data-binding="const-Not" data-verso-hover="40">¬</span><span class="const token" data-binding="const-Or" data-verso-hover="39">(</span><span class="var token" data-binding="var-_uniq.293" data-verso-hover="18">P</span><span class="inter-text"> </span><span class="const token" data-binding="const-Or" data-verso-hover="39">∨</span><span class="inter-text"> </span><span class="const token" data-binding="const-Not" data-verso-hover="40">¬</span><span class="var token" data-binding="var-_uniq.293" data-verso-hover="18">P</span><span class="const token" data-binding="const-Or" data-verso-hover="39">)</span></span></span></span></span></span><span class="inter-text">
+  </span><span class="tactic"><label for="tactic-state-7-32066-32072-5"><span class="keyword token" data-binding="kw-occ-Mathlib.Tactic.ITauto.itauto-32066" data-verso-hover="43">itauto</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-7-32066-32072-5"><span class="tactic-state">All goals completed! 🐙</span></span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><p>
+                  For the excluded middle, the tactic fails and displays one of the states in
+which the search ran out of applicable rules (here, after choosing the right
+side of the disjunction and introducing the hypothesis <code>P</code>, it remains to prove
+<code>False</code>):</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-32356">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">P</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">P</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∨</span><span class="inter-text"> </span><span class="unknown token" data-binding="">¬</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">P</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-10178249160306843098-32390-32392-6"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.byTactic-32390" data-verso-hover="42">by</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-10178249160306843098-32390-32392-6"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">P</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"></span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">P</span><span class="inter-text"> </span><span class="const token" data-binding="const-Or" data-verso-hover="39">∨</span><span class="inter-text"> </span><span class="const token" data-binding="const-Not" data-verso-hover="40">¬</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">P</span></span></span></span></span></span><span class="inter-text">
+  </span><span class="has-info error"><span class="hover-container"><span class="hover-info messages"><code class="verso-message error"><span class="text"></span><span class="text">itauto failed</span><span class="text">
+</span><span class="text"></span><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.5" data-verso-hover="18">P</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.57" data-verso-hover="44">h0</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">P</span><span class="inter-text"></span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><span class="const token" data-binding="const-False" data-verso-hover="33">False</span><span class="inter-text"></span></span></span></span></code></span></span><span class="tactic"><label for="tactic-state-7-32395-32401-9"><span class="keyword token" data-binding="kw-occ-Mathlib.Tactic.ITauto.itauto-32395" data-verso-hover="43">itauto</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-7-32395-32401-9"><span class="tactic-state">All goals completed! 🐙</span></span></span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><pre class="hl lean lean-output error"><span class="verso-message"><span class="text"></span><span class="text"></span><span class="text">itauto failed</span><span class="text">
+</span><span class="text"></span><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.5" data-verso-hover="18">P</span></span><span class="colon">:</span><span class="type"><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.57" data-verso-hover="44">h0</span></span><span class="colon">:</span><span class="type"><span class="var token" data-binding="var-_uniq.5" data-verso-hover="18">P</span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="const token" data-binding="const-False" data-verso-hover="33">False</span></span></span></span></span></pre>
+<code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.end-32482" data-verso-hover="15">end</span><span class="inter-text"> </span><span class="unknown token" data-binding="">Ch03</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><p>
+                  Note that the tactic does not merely answer "yes" or "no": when it succeeds, it
+builds a <em>proof term</em> that is checked by Lean's kernel, exactly like the proof
+trees produced by the Haskell implementation.</p>
+                </section>
+              <section>
+                <h3 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Implementation-in-Haskell--References">
+                  1.4.5.6. References</h3>
+                <ul>
+                  <li>
+                    <p>
+                      MARTIN-LÖF, Per. On the meaning of the logical constants and the
+  justifications of the logical laws. <em>Nordic Journal of Philosophical Logic</em>,
+  1(1):11–60, 1996.</p>
+                    </li>
+                  <li>
+                    <p>
+                      GENTZEN, Gerhard. Untersuchungen über das logische Schließen. <em>Mathematische
+  Zeitschrift</em>, 39:176–210, 405–431, 1935. English translation in M. E. Szabo
+  (ed.), <em>The Collected Papers of Gerhard Gentzen</em>, pp. 68–131, North-Holland,
+  1969.</p>
+                    </li>
+                  <li>
+                    <p>
+                      DYCKHOFF, Roy. Contraction-free sequent calculi for intuitionistic logic.
+  <em>Journal of Symbolic Logic</em>, 57:795–807, 1992.</p>
+                    </li>
+                  </ul>
+                </section>
+              </section>
+            <section>
+              <h2 id="Logic-Applied-to-Computer-Science-___-Lecture-Notes--Part-I-___-Foundations--Sequent-Calculus-and-Automated-Proof-Search--Exercises">
+                1.4.6. Exercises</h2>
+              <ol start="1">
+                <li>
+                  <p>
+                    Build a normal natural deduction derivation of
+   <code class="math inline">\{A \land B\downarrow\} \vdash B \land A\uparrow</code> and of
+   <code class="math inline">\{A \supset B\downarrow, B \supset C\downarrow\} \vdash A \supset C\uparrow</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Build sequent calculus derivations (with <code class="math inline">\Longrightarrow</code>) for:
+   (a) <code class="math inline">\Longrightarrow A \land B \supset B \land A</code>;
+   (b) <code class="math inline">A \supset B, B \supset C \Longrightarrow A \supset C</code>;
+   (c) <code class="math inline">\Longrightarrow (A \lor B) \supset (A \supset C) \supset (B \supset C) \supset C</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Show that rule L2 decreases the weight of the sequent when conjunction has
+   weight 2 and the other connectives weight 1. What happens if all connectives
+   have weight 1?</p>
+                  </li>
+                <li>
+                  <p>
+                    Simulate the search algorithm by hand on the sequent
+   <code>P -&gt; Q, Q -&gt; R |- P -&gt; R</code>, indicating the rule chosen at each step.</p>
+                  </li>
+                <li>
+                  <p>
+                    Explain why <code class="math inline">\lor</code>-R₁ is not invertible, by exhibiting a provable sequent
+   for which applying it produces an unprovable sequent.</p>
+                  </li>
+                <li>
+                  <p>
+                    Extend the Haskell implementation with a biconditional connective
+   <code>Iff Formula Formula</code>, treating it as an abbreviation for
+   <code>And (Imp a b) (Imp b a)</code> before the search.</p>
+                  </li>
+                <li>
+                  <p>
+                    The implementation returns only the first proof found. Modify <code>search</code> to
+   return the list of <em>all</em> proofs, using the list monad instead of <code>Maybe</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Use Lean's <code>itauto</code> tactic to check which of the formulas below are
+   intuitionistically provable:
+   (a) <code class="math inline">((A \supset B) \supset A) \supset A</code> (Peirce's law);
+   (b) <code class="math inline">\neg\neg\neg A \supset \neg A</code>;
+   (c) <code class="math inline">(\neg A \lor B) \supset (A \supset B)</code>;
+   (d) <code class="math inline">(A \supset B) \supset (\neg A \lor B)</code>.
+</p>
+                  </li>
+                </ol>
+              </section>
+            </section>
+          <nav class="prev-next-buttons">
+            <a class="local-button active" href="/notes/logic/part-i/ch02/#ch-02" rel="prev" title="1.3. Propositional Logic: Intuitionism and Natural Deduction"><span class="arrow">←</span><span class="where">1.3. Propositional Logic: Intuitionism and Natural Deduction</span></a><a class="local-button active" href="/notes/logic/part-i/ch04/#ch-04" rel="next" title="1.5. The Untyped Lambda Calculus"><span class="where">1.5. The Untyped Lambda Calculus</span><span class="arrow">→</span></a></nav>
+          </div>
+</div>
+
+  </article>
+
+  
+
+  
+    
+
+
+  
+</div>
+</div>
+          </div>
+        
+      
+    </div>
+
+    <!-- Footer -->
+    
+
+
+  <footer class="fixed-bottom" role="contentinfo">
+    <div class="container mt-0">
+      
+  © Copyright 2026
+  Rodrigo
+  Geraldo
+  Ribeiro. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>.
+
+  
+  
+    Last updated: November 29, 2026.
+  
+
+    </div>
+  </footer>
+
+
+
+    <!-- JavaScripts -->
+    <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script>
+
+<!-- Core navigation/runtime scripts -->
+<script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script>
+
+
+
+  <!-- Masonry & imagesLoaded -->
+  <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script>
+
+
+
+  <!-- Charts and Diagrams -->
+  
+
+
+
+
+
+
+
+  <!-- Math and Tikzjax -->
+  
+<script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
+<script src="/assets/al_math/js/mathjax-setup.js"></script>
+
+
+
+
+
+<!-- Tooltips & popovers runtime -->
+<script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script>
+
+
+
+
+
+  <!-- Tocbot -->
+  <script defer src="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.min.js" integrity="sha256-lo/r+jQ81wWrxdIiiiEEd538z4+dTJTt+leOuAS7GCw=" crossorigin="anonymous"></script>
+
+
+<!-- Load Common JS -->
+<script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script>
+<script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script>
+<script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script>
+
+<!-- Jupyter Open External Links New Tab -->
+<script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script>
+
+<!-- Badges -->
+
+  <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+
+
+  <script async src="https://badge.dimensions.ai/badge.js"></script>
+
+
+
+
+  <!-- Analytics -->
+  
+
+
+
+
+
+  <!-- Image Features -->
+  
+<!-- Medium Zoom JS -->
+<script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+<script defer src="/assets/al_img_tools/js/zoom.js"></script>
+
+
+
+
+
+  <!-- Scrolling Progress Bar -->
+  <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script>
+
+
+
+
+
+  <!-- Back to Top -->
+  
+  
+  
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script>
+  
+  <script>
+    addBackToTop();
+  </script>
+
+
+
+  <!-- Search -->
+  
+    
+<script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script>
+<ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys>
+<script src="/assets/al_search/js/search-setup.js"></script>
+<script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-publicações",
+          title: "publicações",
+          description: "Publicações em ordem cronológica reversa. A maioria dos artigos é acompanhada das provas mecanizadas e do código-fonte.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/pt/publicacoes/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "Publications in reverse chronological order. Most papers come with their mechanized proofs and source code.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-orientandos",
+          title: "orientandos",
+          description: "Alunos que oriento ou orientei na UFOP — doutorado, mestrado, trabalhos de conclusão de curso e iniciação científica.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/pt/orientandos/";
+          },
+        },{id: "nav-students",
+          title: "students",
+          description: "Students I advise or have advised at UFOP — PhD, MSc, undergraduate theses and undergraduate research.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/students/";
+          },
+        },{id: "nav-ensino",
+          title: "ensino",
+          description: "Disciplinas que leciono no Departamento de Computação (DECOM) da Universidade Federal de Ouro Preto.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/pt/ensino/";
+          },
+        },{id: "nav-teaching",
+          title: "teaching",
+          description: "Courses I teach at the Department of Computing (DECOM), Universidade Federal de Ouro Preto.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
+          },
+        },{id: "news-três-artigos-aceitos-no-sblp-2026-normalização-forte-para-pegs-bem-tipadas-uma-formalização-mecanizada-de-microkanren-em-agda-e-uma-semântica-mecanizada-de-ebpf-em-lean",
+          title: 'Três artigos aceitos no SBLP 2026: normalização forte para PEGs bem tipadas, uma...',
+          description: "",
+          section: "News",},{id: "news-three-papers-accepted-at-sblp-2026-strong-normalization-for-well-typed-pegs-a-mechanized-formalization-of-microkanren-in-agda-and-a-mechanized-semantics-for-ebpf-in-lean",
+          title: 'Three papers accepted at SBLP 2026: strong normalization for well-typed PEGs, a mechanized...',
+          description: "",
+          section: "News",},{id: "news-trophy-nosso-artigo-strong-normalization-for-well-typed-parsing-expression-grammars-em-coautoria-com-guilherme-drummond-elton-cardoso-e-samuel-feitosa-recebeu-o-prêmio-de-melhor-artigo-do-sblp-2026-as-provas-em-agda-estão-disponíveis-no-github",
+          title: '<img class="emoji" title=":trophy:" alt=":trophy:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f3c6.png" height="20" width="20"> Nosso artigo Strong Normalization for Well-Typed Parsing Expression Grammars, em coautoria com...',
+          description: "",
+          section: "News",},{id: "news-trophy-our-paper-strong-normalization-for-well-typed-parsing-expression-grammars-joint-work-with-guilherme-drummond-elton-cardoso-and-samuel-feitosa-received-the-best-paper-award-at-sblp-2026-the-agda-proofs-are-available-on-github",
+          title: '<img class="emoji" title=":trophy:" alt=":trophy:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f3c6.png" height="20" width="20"> Our paper Strong Normalization for Well-Typed Parsing Expression Grammars, joint work with...',
+          description: "",
+          section: "News",},{id: "news-nossos-artigos-do-sblp-2026-foram-apresentados-no-cbsoft-2026-as-provas-estão-disponíveis-no-github-do-grupo-lives",
+          title: 'Nossos artigos do SBLP 2026 foram apresentados no CBSoft 2026. As provas estão...',
+          description: "",
+          section: "News",},{id: "news-our-sblp-2026-papers-were-presented-at-cbsoft-2026-the-proofs-are-available-in-the-lives-group-github",
+          title: 'Our SBLP 2026 papers were presented at CBSoft 2026. The proofs are available...',
+          description: "",
+          section: "News",},{id: "news-três-artigos-aceitos-no-sbmf-2026-uma-conversão-verificada-para-a-forma-normal-de-greibach-o-lema-do-bombeamento-via-autômatos-com-pilha-e-uma-mecanização-de-lógicas-de-hoare-com-custo-de-recursos",
+          title: 'Três artigos aceitos no SBMF 2026: uma conversão verificada para a forma normal...',
+          description: "",
+          section: "News",},{id: "news-three-papers-accepted-at-sbmf-2026-a-machine-checked-greibach-normal-form-conversion-the-pumping-lemma-for-pushdown-automata-and-a-mechanization-of-resource-aware-hoare-logics",
+          title: 'Three papers accepted at SBMF 2026: a machine-checked Greibach normal form conversion, the...',
+          description: "",
+          section: "News",},{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/rodrigogribeiro", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=BuPTdyIAAAAJ", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script>
+<script src="/assets/al_search/js/shortcut-key.js"></script>
+
+
+  
+
+
+
+
+
+
+
+
+  </body>
+</html>
