@@ -1,0 +1,397 @@
+# Advisees listed on /students/ and /pt/orientandos/ (rendered by _includes/students.liquid).
+# Fields: name, level (phd | msc | tcc | ic), start, end (omit while ongoing), title,
+# title_is_working (true for provisional titles), role ("co-advisor" when Rodrigo co-advises),
+# coadvisor (the other advisor), program (only when not PPGCC/UFOP).
+
+# ---------------------------------------------------------------- PhD
+- name: "Marcos Geraldo Braga Emiliano"
+  level: phd
+  start: 2026
+
+- name: "Guilherme Augusto Anício Drummond do Nascimento"
+  level: phd
+  start: 2026
+
+- name: "Elton Máximo Cardoso"
+  level: phd
+  start: 2020
+  end: 2025
+  title: "A Typed Approach for Parsing Expression Grammar Termination"
+  coadvisor: "Leonardo Vieira dos Santos Reis"
+
+- name: "Samuel da Silva Feitosa"
+  level: phd
+  start: 2017
+  end: 2019
+  title: "Strategies for Testing and Formalizing Properties of Modern Programming Languages"
+  role: co-advisor
+  coadvisor: "André Rauber Du Bois"
+  program: "PPGC/UFPel"
+
+- name: "Leandro Terra Cunha Melo"
+  level: phd
+  start: 2016
+  end: 2019
+  title: "Type Inference for C: Applications to the Analysis of Incomplete Programs"
+  role: co-advisor
+  coadvisor: "Fernando Magno Quintão Pereira"
+  program: "PPGCC/UFMG"
+
+# ---------------------------------------------------------------- MSc
+- name: "Karla Alexsandra de Souza Joriatti"
+  level: msc
+  start: 2025
+  title: "Interpretando efeitos algébricos por meio de mônadas: uma tradução formal de ANF para cálculo lambda monádico"
+  title_is_working: true
+  coadvisor: "Cristiano Damiani Vasconcellos"
+
+- name: "Gabriel Araújo Saldanha"
+  level: msc
+  start: 2026
+  title: "Uma Lógica de Hoare Mecanizada e Sensível a Recursos com Asserções Assintóticas"
+  title_is_working: true
+
+- name: "Felipe Péret Moraes Sasdelli"
+  level: msc
+  start: 2026
+
+- name: "Guilherme Carolino Rodrigues e Rocha"
+  level: msc
+  start: 2026
+
+- name: "Eduardo Henke"
+  level: msc
+  start: 2024
+  end: 2026
+  title: "Uma Formalização Mecanizada de microKanren em Agda"
+
+- name: "Marcos Geraldo Braga Emiliano"
+  level: msc
+  start: 2023
+  end: 2026
+  title: "A Mechanized Semantics for eBPF and Its Applications"
+
+- name: "Guilherme Augusto Anício Drummond do Nascimento"
+  level: msc
+  start: 2024
+  end: 2026
+  title: "Uma Ferramenta para Geração e Correção de Exercícios sobre Autômatos Finitos Determinísticos"
+
+- name: "Guilherme Daher de Paula Gonçalves Pinto"
+  level: msc
+  start: 2022
+  end: 2025
+  title: "Pest Control: A formal model of the Pest parser generator"
+  coadvisor: "Elton Máximo Cardoso"
+
+- name: "Loham Santos da Silva"
+  level: msc
+  start: 2021
+  end: 2024
+  title: "Geração Automatizada de Casos de Teste para Auto-Graders Utilizando Execução Simbólica"
+  coadvisor: "Reinaldo Silva Fortes"
+
+- name: "Ariel Agne da Silveira"
+  level: msc
+  start: 2021
+  end: 2023
+  title: "Uma formalização da lógica modal usando o assistente de provas Coq"
+  coadvisor: "Karina Girardi Roggia (UDESC)"
+
+- name: "Maycon José Jorge Amaro"
+  level: msc
+  start: 2021
+  end: 2023
+  title: "Compiling General Recursive Functions Into Finite Depth Pattern Matching"
+
+- name: "Ítalo Almeida Aguiar"
+  level: msc
+  start: 2020
+  end: 2022
+  title: "MASLAB: um software interativo de simulação para apoio no ensino de modelagem e análise de sistemas lineares"
+  coadvisor: "Rodrigo Augusto Ricco"
+
+- name: "Thales Antônio Delfino"
+  level: msc
+  start: 2017
+  end: 2019
+  title: "Certified Virtual Machine-Based Regular Expression Parsing"
+
+- name: "Raul Felipe Pimenta Lopes"
+  level: msc
+  end: 2018
+  title: "Certified Derivative-based Parsing of Regular Expressions"
+
+# ---------------------------------------------------------------- Undergraduate theses (TCC)
+- name: "Álefe Vitor Costa Tonidandel Mafaldo"
+  level: tcc
+  start: 2026
+  title: "Sistema híbrido autônomo para mitigação de PM2.5 em zonas de mineração: precipitação eletrostática, supressão por misting e verificação formal"
+  title_is_working: true
+
+- name: "Vitor Oliveira Diniz"
+  level: tcc
+  start: 2025
+  title: "Geração automática de casos de teste por execução simbólica: uma abordagem para programas introdutórios escritos em um subconjunto de Python"
+  title_is_working: true
+
+- name: "Paulo Vitor de Castro Magalhães Corrêa"
+  level: tcc
+  start: 2023
+  title: "Desenvolvimento de uma ferramenta para correção automática de exercícios de minimização de autômatos finitos determinísticos"
+  title_is_working: true
+
+- name: "Artur Bermond Torres"
+  level: tcc
+  start: 2024
+  end: 2026
+  title: "Stochastically generating well-typed CPS-calculus terms: a context-directed algorithm"
+
+- name: "Gabriel Araújo Saldanha"
+  level: tcc
+  start: 2025
+  end: 2026
+  title: "Desenvolvimento de uma ferramenta de análise assintótica automatizada de programas"
+
+- name: "Felipe Péret Moraes Sasdelli"
+  level: tcc
+  start: 2024
+  end: 2025
+  title: "Lógica dinâmica proposicional com armazenamento, recuperação e composição paralela: uma formalização em assistente de provas"
+
+- name: "Matheus Henrique dos Santos Almeida"
+  level: tcc
+  start: 2024
+  end: 2025
+  title: "Uma ferramenta de migração automática de projetos do framework Vue.js"
+
+- name: "Bernardo Saraiva Oliveira Duarte"
+  level: tcc
+  start: 2023
+  end: 2025
+  title: "Análise estática para limites de arranjos"
+
+- name: "Guilherme Augusto Anício Drummond do Nascimento"
+  level: tcc
+  start: 2023
+  end: 2024
+  title: "Elaboração de algoritmos para criação de exercícios sobre Autômatos Finitos Determinísticos"
+  coadvisor: "Valéria de Carvalho Santos"
+
+- name: "Caio Soares Costa"
+  level: tcc
+  start: 2022
+  end: 2023
+  title: "Desenvolvimento de algoritmos para correção automática de exercícios sobre autômatos finitos determinísticos"
+
+- name: "Maria Eduarda Diniz Camargos"
+  level: tcc
+  start: 2021
+  end: 2023
+  title: "Uma revisão sistemática da literatura sobre ferramentas para correção de trabalhos de cursos introdutórios de programação de computadores"
+
+- name: "Lucas Henrique Bento Toledo"
+  level: tcc
+  start: 2019
+  end: 2021
+  title: "Desenvolvimento de aplicações Android adaptáveis utilizando a linguagem Kotlin"
+
+- name: "Maycon José Jorge Amaro"
+  level: tcc
+  start: 2019
+  end: 2020
+  title: "Semântica denotacional para o lambda-cálculo computacional em Agda"
+
+- name: "Marcos Vinicius Moreira Serra Benevides"
+  level: tcc
+  start: 2019
+  end: 2019
+  title: "Implementação e análise de uma engine para expressões regulares via Coq e testes baseados em propriedades"
+  role: co-advisor
+  coadvisor: "Sérgio Souza Costa"
+  program: "UFMA"
+
+- name: "Luís Filipe Lima Alves Vieira"
+  level: tcc
+  start: 2017
+  end: 2018
+  title: "Uso de testes baseados em propriedades para verificação de contratos inteligentes da plataforma Ethereum"
+
+- name: "Ramon da Silva Mulia Junior"
+  level: tcc
+  start: 2012
+  end: 2013
+  title: "Especificação Formal de uma Linguagem com Tipos para Garantia de Confiabilidade"
+
+- name: "Thieres Nardy Dias"
+  level: tcc
+  start: 2011
+  end: 2012
+  title: "Projeto e Implementação de um Arcabouço para Construção de Resolvedores SAT"
+
+- name: "George Henrique Godim da Fonseca"
+  level: tcc
+  start: 2011
+  end: 2011
+  title: "Uma Abordagem Híbrida de SAT e Metaheurísticas para o Problema da Programação de Horários Escolares"
+  coadvisor: "Flávio Vinícius Cruzeiro Martins"
+
+- name: "Tiago Geraldo Ferreira"
+  level: tcc
+  start: 2010
+  end: 2010
+  title: "CRUD4J – Um Gerador de Aplicações para Acesso e Manipulação de Bancos de Dados Relacionais na Linguagem Java"
+
+- name: "Neliza Aparecida Alves Silva"
+  level: tcc
+  start: 2010
+  end: 2010
+  title: "Um Estudo das Melhores Práticas e Ferramentas para Testes de Softwares"
+  coadvisor: "Luis Gustavo Ferrão"
+
+- name: "Israel de Morais Madalena"
+  level: tcc
+  start: 2009
+  end: 2010
+  title: "Detecção de problemas de desenho baseada em métricas de software"
+
+- name: "Murilo Brasil Silva"
+  level: tcc
+  start: 2009
+  end: 2010
+  title: "Extração de Regras de Associação usando Análise Formal de Conceitos"
+
+# ---------------------------------------------------------------- Undergraduate research (IC)
+# Source: PROPPI/UFOP certificate of research projects (historico-ic.pdf, generated 2026-11-28).
+
+- name: "Bianca Barreto Leme"
+  level: ic
+  start: 2026
+  title: "GradeSpec: Uma Linguagem para Especificação de Critérios de Correção em Juízes Online"
+
+- name: "Marcos Vinicio Euzebio"
+  level: ic
+  start: 2026
+  title: "Geração Automática de Casos de Teste para Juízes Online por Análise de Fluxo de Controle"
+
+- name: "Marcelo Vieira Magalhães"
+  level: ic
+  start: 2024
+  end: 2025
+  title: "Desenvolvimento de uma interface para simulação de autômatos e comunicação com o Lean para provas formais de sistemas a eventos discretos"
+
+- name: "Bruno Alves Braga"
+  level: ic
+  start: 2024
+  end: 2025
+  title: "Desenvolvimento de uma linguagem de domínio específico para aplicações de monitoramento do Kernel Linux"
+
+- name: "Gabriel Araújo Saldanha"
+  level: ic
+  start: 2024
+  end: 2025
+  title: "Desenvolvimento de uma linguagem de domínio específico para geração de testes para aplicações de monitoramento do Kernel Linux"
+
+- name: "Vitor Oliveira Diniz"
+  level: ic
+  start: 2024
+  end: 2025
+  title: "Avaliação automatizada da dificuldade de questões introdutórias de programação por meio de códigos-fonte de referência e históricos de resoluções de discentes"
+  role: co-advisor
+
+- name: "Kezia Batista Alves da Conceição Brito"
+  level: ic
+  start: 2024
+  end: 2025
+  title: "Projeto e implementação de verificação da estrutura algorítmica no processo de correção de exercícios de programação do opCoders Judge"
+  role: co-advisor
+
+- name: "Marcos Geraldo Braga Emiliano"
+  level: ic
+  start: 2023
+  end: 2024
+  title: "Especificação formal da linguagem eBPF usando semântica de redução"
+
+- name: "Paulo Vitor de Castro Magalhães Corrêa"
+  level: ic
+  start: 2021
+  end: 2022
+  title: "Linguagens de Domínio Específico para Processamento de Formatos de Dados Binários"
+
+- name: "Thiago Camargo da Costa"
+  level: ic
+  start: 2021
+  end: 2022
+  title: "Definição de uma Semântica de Redução para Parsing Expression Grammars"
+
+- name: "Felipe Péret Moraes Sasdelli"
+  level: ic
+  start: 2020
+  end: 2021
+  title: "Verificação formal de algoritmos para construção automática de provas da lógica proposicional"
+
+- name: "Rafael Diniz de Oliveira"
+  level: ic
+  start: 2020
+  end: 2021
+  title: "Semântica formal e validação de filtros de pacotes Linux expressos na linguagem eBPF"
+
+- name: "Lucas de Araújo"
+  level: ic
+  start: 2020
+  end: 2021
+  title: "Definição de uma Semântica Formal Baseada em Tipos para Parsing Expression Grammars"
+
+- name: "Felipe Péret Moraes Sasdelli"
+  level: ic
+  start: 2019
+  end: 2020
+  title: "Aspectos computacionais da lógica proposicional: formalização em um assistente de provas da consistência da lógica proposicional"
+
+- name: "Lucas Henrique Bento Toledo"
+  level: ic
+  start: 2019
+  end: 2020
+  title: "Sistemas de informação adaptáveis: uma abordagem usando semântica formal"
+
+- name: "Fabrício Rodrigues Pereira"
+  level: ic
+  start: 2019
+  end: 2020
+  title: "Desenvolvimento de uma biblioteca de meta-heurísticas na linguagem Rust"
+
+- name: "Igor Gonçalves Gabarra Lopes"
+  level: ic
+  start: 2018
+  end: 2019
+  title: "Técnicas para detecção de ataques de negação de serviço baseadas em expressões regulares"
+
+- name: "Wesley Cláudio Dias"
+  level: ic
+  start: 2018
+  end: 2019
+  title: "Projeto e implementação de uma linguagem de domínio específico para descrição de formatos de dados binários"
+
+- name: "Bruno Araújo Camarda"
+  level: ic
+  start: 2015
+  end: 2016
+  title: "Sistema de Gerenciamento Automático de Memória Baseado em Regiões: Formalização e Uso em uma Linguagem de Programação para Sistemas Embarcados"
+
+- name: "Matheus Takeshi Yamakawa Ikeda"
+  level: ic
+  start: 2015
+  end: 2016
+  title: "Uso de lógica temporal linear para teste baseado em propriedades de sistemas embarcados"
+
+- name: "Guilherme Baumgratz Figueiroa"
+  level: ic
+  start: 2014
+  end: 2015
+  title: "Provas de terminação genéricas em teoria de tipos construtiva: métodos, técnicas e formalização"
+
+- name: "Raul Felipe Pimenta Lopes"
+  level: ic
+  start: 2014
+  end: 2015
+  title: "Projeto e implementação de uma linguagem de programação para desenvolvimento de sistemas embarcados corretos por construção"

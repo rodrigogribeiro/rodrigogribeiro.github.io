@@ -1,0 +1,127 @@
+{%- comment -%}
+  Lists advisees from _data/students.yml, grouped by level and split into current students and alumni.
+  Usage: {% include students.liquid lang="en" %} or lang="pt".
+  Entry fields: name, level (phd | msc | tcc | ic), start, end (omit while ongoing), title,
+  role ("co-advisor" when Rodrigo co-advises), coadvisor (other advisor), program (when not PPGCC/UFOP).
+{%- endcomment -%}
+{%- if include.lang == 'pt' -%}
+  {%- assign t_current = 'Em andamento' -%}
+  {%- assign t_alumni = 'Concluídos' -%}
+  {%- assign t_since = 'desde' -%}
+  {%- assign t_coadvised = 'coorientação' -%}
+  {%- assign t_coadvisor = 'coorientação' -%}
+  {%- assign t_with = 'com' -%}
+  {%- assign t_working = 'título provisório' -%}
+  {%- assign t_none = 'Nenhum no momento.' -%}
+{%- else -%}
+  {%- assign t_current = 'Current' -%}
+  {%- assign t_alumni = 'Alumni' -%}
+  {%- assign t_since = 'since' -%}
+  {%- assign t_coadvised = 'co-advised' -%}
+  {%- assign t_coadvisor = 'co-advisor' -%}
+  {%- assign t_with = 'with' -%}
+  {%- assign t_working = 'working title' -%}
+  {%- assign t_none = 'None at the moment.' -%}
+{%- endif -%}
+
+{%- assign levels = 'phd,msc,tcc,ic' | split: ',' -%}
+<div class="students">
+  {% for level in levels %}
+    {%- assign group = site.data.students | where: 'level', level -%}
+    {%- if group.size == 0 -%}{%- continue -%}{%- endif -%}
+    {%- case level -%}
+      {%- when 'phd' -%}
+        {%- if include.lang == 'pt' -%}{%- assign heading = 'Doutorado' -%}{%- else -%}{%- assign heading = 'PhD students' -%}{%- endif -%}
+      {%- when 'msc' -%}
+        {%- if include.lang == 'pt' -%}{%- assign heading = 'Mestrado' -%}{%- else -%}{%- assign heading = 'MSc students' -%}{%- endif -%}
+      {%- when 'tcc' -%}
+        {%- if include.lang == 'pt' -%}
+          {%- assign heading = 'Trabalhos de conclusão de curso (graduação)' -%}
+        {%- else -%}
+          {%- assign heading = 'Undergraduate theses' -%}
+        {%- endif -%}
+      {%- when 'ic' -%}
+        {%- if include.lang == 'pt' -%}
+          {%- assign heading = 'Iniciação científica' -%}
+        {%- else -%}
+          {%- assign heading = 'Undergraduate research' -%}
+        {%- endif -%}
+    {%- endcase -%}
+
+    {%- assign current = group | where_exp: 's', 's.end == nil' | sort: 'start' | reverse -%}
+    {%- assign alumni = group | where_exp: 's', 's.end != nil' | sort: 'end' | reverse -%}
+
+    <h2 class="students-level">{{ heading }}</h2>
+
+    {% if current.size > 0 or level == 'phd' or level == 'msc' %}
+      <h3 class="students-status">{{ t_current }}</h3>
+      {% if current.size > 0 %}
+        <ul class="students-list">
+          {% for s in current %}
+            <li>
+              <strong>{{ s.name }}</strong> ({{ t_since }}
+              {{ s.start }})
+              {%- if s.title %}
+                — <em>{{ s.title }}</em>
+                {%- if s.title_is_working %} ({{ t_working }}){% endif -%}
+              {%- endif -%}
+              {%- if s.role == 'co-advisor' or s.coadvisor or s.program %}
+                <br>
+                <small>
+                  {%- if s.role == 'co-advisor' -%}
+                    {{ t_coadvised }}
+                    {%- if s.coadvisor %}
+                      {{ t_with }}
+                      {{ s.coadvisor -}}
+                    {%- endif -%}
+                  {%- elsif s.coadvisor -%}
+                    {{ t_coadvisor }}: {{ s.coadvisor }}
+                  {%- endif -%}
+                  {%- if s.program -%}
+                    {%- if s.role == 'co-advisor' or s.coadvisor %} · {% endif -%}
+                    {{ s.program }}
+                  {%- endif -%}
+                </small>
+              {%- endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>{{ t_none }}</p>
+      {% endif %}
+    {% endif %}
+
+    {% if alumni.size > 0 %}
+      <h3 class="students-status">{{ t_alumni }}</h3>
+      <ul class="students-list">
+        {% for s in alumni %}
+          <li>
+            <strong>{{ s.name }}</strong> ({% if s.start and s.start != s.end %}{{ s.start }}–{% endif -%}
+            {{- s.end }})
+            {%- if s.title %}
+              — <em>{{ s.title }}</em>
+            {%- endif -%}
+            {%- if s.role == 'co-advisor' or s.coadvisor or s.program %}
+              <br>
+              <small>
+                {%- if s.role == 'co-advisor' -%}
+                  {{ t_coadvised }}
+                  {%- if s.coadvisor %}
+                    {{ t_with }}
+                    {{ s.coadvisor -}}
+                  {%- endif -%}
+                {%- elsif s.coadvisor -%}
+                  {{ t_coadvisor }}: {{ s.coadvisor }}
+                {%- endif -%}
+                {%- if s.program -%}
+                  {%- if s.role == 'co-advisor' or s.coadvisor %} · {% endif -%}
+                  {{ s.program }}
+                {%- endif -%}
+              </small>
+            {%- endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endfor %}
+</div>
