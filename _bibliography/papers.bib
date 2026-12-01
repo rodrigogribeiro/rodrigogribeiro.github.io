@@ -3,42 +3,63 @@
 
 @inproceedings{ribeiro2026strongnorm,
   title       = {{Strong Normalization for Well-Typed Parsing Expression Grammars}},
-  author      = {do Nascimento, Guilherme Augusto Anício Drummond and Cardoso, Elton Máximo and Feitosa, Samuel da Silva and Ribeiro, Rodrigo},
-  booktitle   = {Proceedings of the XXX Brazilian Symposium on Programming Languages (SBLP 2026)},
+  author      = {Nascimento, Guilherme Augusto Anício Drummond do and Cardoso, Elton Máximo and Feitosa, Samuel da Silva and Ribeiro, Rodrigo},
+  booktitle   = {Anais do XXX Simpósio Brasileiro de Linguagens de Programação (SBLP 2026)},
   year        = {2026},
+  month       = {sep},
+  pages       = {47--54},
   publisher   = {Sociedade Brasileira de Computação},
+  doi         = {10.5753/sblp.2026.27720},
   abstract    = {Parsing Expression Grammars (PEGs) are a deterministic formalism for describing syntax that has gained wide adoption in practice. We show that well-typed PEGs always terminate, using a logical-relations argument inspired by the strong normalization proof for the simply typed lambda-calculus. The proof is mechanized in the Agda proof assistant.},
   code        = {https://github.com/lives-group/peg-strong-normalization},
   bibtex_show = {true},
   abbr        = {SBLP},
-  award       = {Best Paper Award at SBLP 2026},
-  additional_info = { (to appear)}
+  award       = {Best Paper Award at SBLP 2026}
 }
 
 @inproceedings{ribeiro2026microkanren,
   title       = {{A Mechanized Formalization of MicroKanren in Agda}},
   author      = {Henke, Eduardo and Ribeiro, Rodrigo},
-  booktitle   = {Proceedings of the XXX Brazilian Symposium on Programming Languages (SBLP 2026)},
+  booktitle   = {Anais do XXX Simpósio Brasileiro de Linguagens de Programação (SBLP 2026)},
   year        = {2026},
+  month       = {sep},
+  pages       = {55--63},
   publisher   = {Sociedade Brasileira de Computação},
+  doi         = {10.5753/sblp.2026.27723},
   abstract    = {We present a machine-checked formalization of microKanren in the Agda proof assistant. Building on McBride's accumulating most-general unifier, we develop a coinductive stream model for non-deterministic search with machine-verified soundness, completeness, and maximality for the unification goal.},
   code        = {https://github.com/lives-group/agda-kanren},
   bibtex_show = {true},
-  abbr        = {SBLP},
-  additional_info = { (to appear)}
+  abbr        = {SBLP}
+}
+
+@inproceedings{ribeiro2026pegmatching,
+  title       = {{A Parsing Expression Grammar-based Approach for Syntax Tree Pattern Matching}},
+  author      = {Nascimento, Guilherme Augusto Anício Drummond do and Ribeiro, Rodrigo Geraldo},
+  booktitle   = {Anais do XXX Simpósio Brasileiro de Linguagens de Programação (SBLP 2026)},
+  year        = {2026},
+  month       = {sep},
+  pages       = {64--71},
+  publisher   = {Sociedade Brasileira de Computação},
+  doi         = {10.5753/sblp.2026.27725},
+  abstract    = {We present a formal PEG-based approach to pattern matching on parse trees. Given an arbitrary Parsing Expression Grammar, we define a tree-producing semantics, a typing and subtyping relation for parse trees and patterns, and a pattern matching algorithm, all equipped with correctness proofs. The formalization is implemented as a Haskell library and we show some case studies like the design of simple static analysis tools.},
+  code        = {https://github.com/lives-group/peg-matching},
+  bibtex_show = {true},
+  abbr        = {SBLP}
 }
 
 @inproceedings{ribeiro2026ebpf,
   title       = {{A Mechanized Semantics for eBPF and its Applications in Program Verification}},
   author      = {Emiliano, Marcos Geraldo Braga and Ribeiro, Rodrigo},
-  booktitle   = {Proceedings of the XXX Brazilian Symposium on Programming Languages (SBLP 2026)},
+  booktitle   = {Anais do XXX Simpósio Brasileiro de Linguagens de Programação (SBLP 2026)},
   year        = {2026},
+  month       = {sep},
+  pages       = {38--46},
   publisher   = {Sociedade Brasileira de Computação},
+  doi         = {10.5753/sblp.2026.27719},
   abstract    = {This paper presents a mechanized formalization of eBPF in Lean 4, comprising a small-step operational semantics over 64-bit machine words and flat byte-addressed memory, a separation logic over register files and partial heaps, and a sound frame rule with a semantic soundness theorem connecting the derivation system to the operational model.},
   code        = {https://github.com/lives-group/lean-ebpf},
   bibtex_show = {true},
-  abbr        = {SBLP},
-  additional_info = { (to appear)}
+  abbr        = {SBLP}
 }
 
 @inproceedings{ribeiro2026greibach,
