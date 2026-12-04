@@ -1,0 +1,32 @@
+{%- comment -%}
+  Lists blog posts written in one language.
+  Usage: {% include blog_list.liquid lang="en" %} or lang="pt". Posts declare `lang: en` or `lang: pt-BR`.
+{%- endcomment -%}
+{%- if include.lang == 'pt' -%}
+  {%- assign posts = site.posts | where_exp: 'p', "p.lang contains 'pt'" -%}
+  {%- assign t_none = 'Nenhum post por enquanto.' -%}
+{%- else -%}
+  {%- assign posts = site.posts | where_exp: 'p', "p.lang == 'en'" -%}
+  {%- assign t_none = 'No posts yet.' -%}
+{%- endif -%}
+<div class="post">
+  {% if posts.size > 0 %}
+    <ul class="post-list">
+      {% for post in posts %}
+        <li>
+          <h3>
+            <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          </h3>
+          {% if post.description %}
+            <p>{{ post.description }}</p>
+          {% endif %}
+          <p class="post-meta">
+            {% if include.lang == 'pt' %}{{ post.date | date: '%d/%m/%Y' }}{% else %}{{ post.date | date: '%B %d, %Y' }}{% endif %}
+          </p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>{{ t_none }}</p>
+  {% endif %}
+</div>
