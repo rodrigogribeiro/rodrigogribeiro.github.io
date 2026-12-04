@@ -4,7 +4,6 @@ alt_url: /
 layout: about
 title: sobre
 permalink: /pt/
-subtitle: Professor do <a href='https://www3.decom.ufop.br/'>Departamento de Computação (DECOM)</a>, Universidade Federal de Ouro Preto (UFOP), Brasil.
 contact_note: >
   A melhor forma de entrar em contato é por e-mail. Estou sempre disposto a conversar com estudantes interessados em linguagens de programação e verificação formal.
 

@@ -4,7 +4,6 @@ alt_url: /pt/
 layout: about
 title: about
 permalink: /
-subtitle: Professor at the <a href='https://www3.decom.ufop.br/'>Department of Computing (DECOM)</a>, Universidade Federal de Ouro Preto (UFOP), Brazil.
 
 profile:
   align: right
