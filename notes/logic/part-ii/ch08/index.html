@@ -214,6 +214,13 @@
           
           
           
+          
+          
+          
+          
+          
+          
+          
               
                 
                 <li class="nav-item ">
@@ -240,6 +247,17 @@
                 
                 <li class="nav-item ">
                   <a class="nav-link" href="/teaching/">teaching
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/blog/">blog
                     
                   </a>
                 </li>
@@ -910,7 +928,7 @@ example : ((α → β) → α) → (α → β) → β := _
 
   
   
-    Last updated: December 01, 2026.
+    Last updated: December 04, 2026.
   
 
     </div>
@@ -1080,7 +1098,43 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/teaching/";
           },
-        },{id: "news-quatro-artigos-aceitos-no-sblp-2026-normalização-forte-para-pegs-bem-tipadas-uma-formalização-mecanizada-de-microkanren-em-agda-uma-semântica-mecanizada-de-ebpf-em-lean-e-uma-abordagem-baseada-em-pegs-para-casamento-de-padrões-em-árvores-sintáticas",
+        },{id: "nav-blog",
+          title: "blog",
+          description: "Notas sobre teoria de tipos, assistentes de provas e verificação de programas.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-blog",
+          title: "blog",
+          description: "Notes on type theory, proof assistants and program verification.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "post-verifying-assembly-programs-in-lean-separation-logic-and-a-verified-vcg",
+        
+          title: "Verifying assembly programs in Lean: separation logic and a verified VCG",
+        
+        description: "A guided tour of a small Lean 4 formalization: an assembly language, its operational semantics, a separation logic, a weakest-precondition calculus and a verification condition generator proved sound.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/separation-logic-assembly-lean/";
+          
+        },
+      },{id: "post-verificando-programas-assembly-em-lean-lógica-de-separação-e-um-vcg-verificado",
+        
+          title: "Verificando programas assembly em Lean: lógica de separação e um VCG verificado",
+        
+        description: "Um passeio guiado por uma pequena formalização em Lean 4: uma linguagem assembly, sua semântica operacional, uma lógica de separação, um cálculo de pré-condições mais fracas e um gerador de condições de verificação provado correto.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/pt/blog/2026/logica-de-separacao-assembly-lean/";
+          
+        },
+      },{id: "news-quatro-artigos-aceitos-no-sblp-2026-normalização-forte-para-pegs-bem-tipadas-uma-formalização-mecanizada-de-microkanren-em-agda-uma-semântica-mecanizada-de-ebpf-em-lean-e-uma-abordagem-baseada-em-pegs-para-casamento-de-padrões-em-árvores-sintáticas",
           title: 'Quatro artigos aceitos no SBLP 2026: normalização forte para PEGs bem tipadas, uma...',
           description: "",
           section: "News",},{id: "news-four-papers-accepted-at-sblp-2026-strong-normalization-for-well-typed-pegs-a-mechanized-formalization-of-microkanren-in-agda-a-mechanized-semantics-for-ebpf-in-lean-and-a-peg-based-approach-for-syntax-tree-pattern-matching",
