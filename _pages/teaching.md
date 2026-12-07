@@ -21,7 +21,7 @@ I have been a faculty member at UFOP since 2008. Course material is published on
 #### Graduate courses (PPGCC/UFOP)
 
 - Theory of Computation
-- Logic Applied to Computer Science (PCC116, also offered as BCC244) — [lecture notes](/notes/logic/), written in [Verso](https://github.com/leanprover/verso); all Lean code in the notes is machine-checked.
+- Logic Applied to Computer Science (PCC116, also offered as BCC244) — [lecture notes](/notes/logic/) (also available [in Portuguese](/notas/logica/)), written in [Verso](https://github.com/leanprover/verso); all Lean code in the notes is machine-checked.
 
 #### Tutorials
 

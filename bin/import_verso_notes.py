@@ -8,11 +8,21 @@ navigation and search). Lean code keeps its highlighting and hover information.
 Usage (from the repository root):
 
     python3 bin/import_verso_notes.py SOURCE_DIR DEST_DIR URL_PREFIX [--lang en]
+        [--alt-prefix URL] [--alt-rename OLD:NEW ...]
 
-Example:
+DEST_DIR must be the folder that URL_PREFIX points to (e.g. notes/logic for /notes/logic/),
+because the copied assets are served from their location in the repository.
+
+--alt-prefix and --alt-rename link every page to the same page of a version of the notes in
+another language (used by the site's language switch). For the logic course notes:
 
     python3 bin/import_verso_notes.py \\
-        ~/Documents/aulas/2026-1/pcc116/notas/_out/en/html-multi notes/logic /notes/logic/
+        ~/Documents/aulas/2026-1/pcc116/notas/_out/en/html-multi notes/logic /notes/logic/ \\
+        --lang en --alt-prefix /notas/logica/ --alt-rename part-:parte- --alt-rename ch:cap
+
+    python3 bin/import_verso_notes.py \\
+        ~/Documents/aulas/2026-1/pcc116/notas/_out/html-multi notas/logica /notas/logica/ \\
+        --lang pt-BR --alt-prefix /notes/logic/ --alt-rename parte-:part- --alt-rename cap:ch
 
 DEST_DIR is deleted and recreated on every run.
 """
@@ -118,7 +128,7 @@ def rewrite_links(body, prefix):
     return re.sub(r'\b(href|src)="([^"]*)"', fix, body)
 
 
-def convert_page(src, rel_dir, prefix, lang, hover_js_seen):
+def convert_page(src, rel_dir, prefix, lang, hover_js_seen, alt_url=None):
     text = src.read_text(encoding="utf-8")
     main = extract(r"<main>(.*)</main>", text)
     if main is None:
@@ -147,7 +157,8 @@ def convert_page(src, rel_dir, prefix, lang, hover_js_seen):
         f"title: {json.dumps(title, ensure_ascii=False)}\n"
         f"permalink: {permalink}\n"
         f"lang: {lang}\n"
-        "render_with_liquid: false\n"
+        + (f"alt_url: {alt_url}\n" if alt_url else "")
+        + "render_with_liquid: false\n"
         + ("" if is_root else "toc:\n  sidebar: left\n")
         + "---\n"
     )
@@ -163,7 +174,8 @@ def convert_page(src, rel_dir, prefix, lang, hover_js_seen):
         f'<script src="{prefix}-verso-data/tippy-bundle.umd.min.js"></script>\n'
         f'<script src="{prefix}verso-hovers.js"></script>\n'
     )
-    contents = "" if is_root else f'<p class="verso-contents-link"><a href="{prefix}">↑ Contents</a></p>\n'
+    label = "↑ Sumário" if lang.startswith("pt") else "↑ Contents"
+    contents = "" if is_root else f'<p class="verso-contents-link"><a href="{prefix}">{label}</a></p>\n'
     page = fm + head + f'<div class="verso">\n{contents}{main.strip()}\n</div>\n'
     return page, styles
 
@@ -174,7 +186,20 @@ def main():
     ap.add_argument("dest", type=Path)
     ap.add_argument("prefix", help="site URL of DEST, e.g. /notes/logic/")
     ap.add_argument("--lang", default="en")
+    ap.add_argument("--alt-prefix", help="site URL of the same notes in another language")
+    ap.add_argument("--alt-rename", action="append", default=[], metavar="OLD:NEW",
+                    help="rename a path fragment when building the other language's URL")
     args = ap.parse_args()
+    alt_prefix = "/" + args.alt_prefix.strip("/") + "/" if args.alt_prefix else None
+    renames = [tuple(r.split(":", 1)) for r in args.alt_rename]
+
+    def alt_url_for(rel_dir):
+        if not alt_prefix:
+            return None
+        path = rel_dir
+        for old, new in renames:
+            path = path.replace(old, new)
+        return alt_prefix + (path + "/" if path else "")
 
     src, dest = args.source.expanduser().resolve(), args.dest
     prefix = "/" + args.prefix.strip("/") + "/"
@@ -199,7 +224,7 @@ def main():
         if rel.parts and rel.parts[0] in SKIP:
             continue
         rel_dir = rel.as_posix() if rel.parts else ""
-        page, styles = convert_page(f, rel_dir, prefix, args.lang, hover_js)
+        page, styles = convert_page(f, rel_dir, prefix, args.lang, hover_js, alt_url_for(rel_dir))
         for s in styles:
             if s not in css_blocks:
                 css_blocks.append(s)

@@ -21,7 +21,7 @@ Sou docente da UFOP desde 2008. O material das disciplinas é publicado no Moodl
 #### Pós-graduação (PPGCC/UFOP)
 
 - Teoria da Computação
-- Lógica Aplicada à Computação (PCC116, também oferecida como BCC244) — [notas de aula, em inglês](/notes/logic/), escritas em [Verso](https://github.com/leanprover/verso); todo o código Lean das notas é verificado mecanicamente.
+- Lógica Aplicada à Computação (PCC116, também oferecida como BCC244) — [notas de aula](/notas/logica/) (também disponíveis [em inglês](/notes/logic/)), escritas em [Verso](https://github.com/leanprover/verso); todo o código Lean das notas é verificado mecanicamente.
 
 #### Tutoriais
 

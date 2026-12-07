@@ -1,0 +1,953 @@
+---
+layout: page
+title: "1.8. O Cálculo de Construções"
+permalink: /notas/logica/parte-i/cap07/
+lang: pt-BR
+alt_url: /notes/logic/part-i/ch07/
+render_with_liquid: false
+toc:
+  sidebar: left
+---
+<link rel="stylesheet" href="/notas/logica/verso-vars.css">
+<link rel="stylesheet" href="/notas/logica/verso-site.css">
+<link rel="stylesheet" href="/notas/logica/-verso-data/tippy-border.css">
+<link rel="stylesheet" href="/notas/logica/-verso-data/katex/katex.css">
+<script src="/notas/logica/-verso-data/katex/katex.js"></script>
+<script src="/notas/logica/-verso-data/katex/math.js"></script>
+<script src="/notas/logica/-verso-data/popper.min.js"></script>
+<script src="/notas/logica/-verso-data/tippy-bundle.umd.min.js"></script>
+<script src="/notas/logica/verso-hovers.js"></script>
+<div class="verso">
+<p class="verso-contents-link"><a href="/notas/logica/">↑ Sumário</a></p>
+<div class="content-wrapper">
+          <nav class="prev-next-buttons">
+            <a class="local-button active" href="/notas/logica/parte-i/cap06/#cap-06" rel="prev" title="1.7. Lógica de Predicados"><span class="arrow">←</span><span class="where">1.7. Lógica de Predicados</span></a><a class="local-button active" href="/notas/logica/parte-ii/#parte-ii" rel="next" title="2. Parte II — Programação e Provas em Lean"><span class="where">2. Parte II — Programação e Provas em Lean</span><span class="arrow">→</span></a></nav>
+          <section>
+            
+            <p>
+              O lambda cálculo tipado simples separa rigidamente dois mundos: o dos <strong>termos</strong>
+(as provas) e o dos <strong>tipos</strong> (as proposições). Tipos não podem depender de
+termos, e termos não podem depender de tipos. Essa separação é responsável pela
+simplicidade do STLC, mas também pela sua limitação lógica: o STLC corresponde
+apenas à lógica <strong>proposicional</strong>. A lógica de predicados, estudada no capítulo
+anterior, exige <strong>quantificadores</strong>,
+<code class="math display">\forall x : A.\; P(x) \qquad \exists x : A.\; P(x)</code>
+e estes não têm representação natural no STLC: a proposição <code class="math inline">P(x)</code> <strong>depende</strong>
+do termo <code class="math inline">x</code>.</p>
+            <p>
+              Para ir além, precisamos de um sistema capaz de expressar três novas formas de
+dependência:</p>
+            <ul>
+              <li>
+                <p>
+                  <strong>polimorfismo</strong> — termos que dependem de tipos, como a identidade
+  polimórfica, que recebe um tipo <code class="math inline">\alpha</code> e devolve a identidade em
+  <code class="math inline">\alpha</code>;</p>
+                </li>
+              <li>
+                <p>
+                  <strong>tipos dependentes</strong> — tipos que dependem de termos, como o tipo dos vetores
+  de comprimento <code class="math inline">n</code>, ou a proposição <code class="math inline">P(x)</code>;</p>
+                </li>
+              <li>
+                <p>
+                  <strong>operadores de tipo</strong> — tipos que dependem de tipos, como o construtor
+  <code class="math inline">\mathrm{List}</code>, que leva um tipo <code class="math inline">\alpha</code> ao tipo das listas de
+  <code class="math inline">\alpha</code>.</p>
+                </li>
+              </ul>
+            <p>
+              O <strong>Cálculo de Construções</strong> (CoC), proposto por Thierry Coquand e Gérard Huet em
+1988, incorpora todas essas formas de dependência em um único sistema coerente,
+no qual termos e tipos pertencem à mesma categoria sintática. O CoC é a base
+teórica de assistentes de provas como Coq (cujo nome homenageia o cálculo) e
+Lean. Neste capítulo:</p>
+            <ul>
+              <li>
+                <p>
+                  situamos o CoC na hierarquia dos <strong>sistemas de tipos puros</strong> (o cubo de
+  Barendregt);</p>
+                </li>
+              <li>
+                <p>
+                  apresentamos as regras de tipagem do CoC e a noção de <strong>igualdade
+  definicional</strong> por redução beta-delta;</p>
+                </li>
+              <li>
+                <p>
+                  mostramos como os conectivos lógicos e os quantificadores podem ser
+  <strong>codificados</strong> no CoC, à maneira de Church;</p>
+                </li>
+              <li>
+                <p>
+                  descrevemos a implementação em Haskell (pasta <code>haskell/src/CoC</code>) de um
+  verificador de tipos e de um REPL com táticas para a construção interativa
+  de provas.</p>
+                </li>
+              </ul>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--O-cubo-de-Barendregt">
+                1.8.1. O cubo de Barendregt</h2>
+              <p>
+                Henk Barendregt organizou oito sistemas de tipos em um cubo, segundo as formas
+de dependência que eles permitem. No vértice de origem está o STLC,
+<code class="math inline">\lambda{\to}</code>, em que apenas <strong>termos dependem de termos</strong> (funções comuns).
+Cada um dos três eixos do cubo acrescenta uma nova forma de dependência:</p>
+              <table class="tabular"><thead><tr><th><p>
+                        Sistema</p>
+                      </th><th><p>
+                        Dependência acrescentada</p>
+                      </th><th><p>
+                        Exemplo</p>
+                      </th></tr></thead><tr><td><p>
+                      <code class="math inline">\lambda{2}</code></p>
+                    </td><td><p>
+                      termos que dependem de tipos (polimorfismo)</p>
+                    </td><td><p>
+                      <code class="math inline">\lambda\alpha{:}*.\,\lambda x{:}\alpha.\,x</code></p>
+                    </td></tr><tr><td><p>
+                      <code class="math inline">\lambda{\underline{\omega}}</code></p>
+                    </td><td><p>
+                      tipos que dependem de tipos (operadores de tipo)</p>
+                    </td><td><p>
+                      <code class="math inline">\lambda\alpha{:}*.\,\alpha \to \alpha</code></p>
+                    </td></tr><tr><td><p>
+                      <code class="math inline">\lambda{P}</code></p>
+                    </td><td><p>
+                      tipos que dependem de termos (tipos dependentes)</p>
+                    </td><td><p>
+                      <code class="math inline">\Pi x{:}A.\,P\;x</code></p>
+                    </td></tr></table><p>
+                O sistema <code class="math inline">\lambda 2</code> é o <strong>Sistema F</strong> de Girard e Reynolds;
+<code class="math inline">\lambda P</code> corresponde ao sistema LF, usado como <em>framework</em> lógico. As
+combinações dos eixos geram os demais vértices — por exemplo,
+<code class="math inline">\lambda\omega = \lambda 2 + \lambda\underline{\omega}</code> é o Sistema
+<code class="math inline">F_\omega</code>. O vértice oposto ao STLC, que combina as três extensões, é o
+Cálculo de Construções, <code class="math inline">\lambda C</code>.</p>
+              </section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Sistemas-de-tipos-puros">
+                1.8.2. Sistemas de tipos puros</h2>
+              <p>
+                Os oito sistemas do cubo podem ser descritos de modo uniforme como <strong>sistemas
+de tipos puros</strong> (PTS, de <em>pure type systems</em>). Um PTS é especificado por uma
+tripla <code class="math inline">(\mathcal{S}, \mathcal{A}, \mathcal{R})</code>:</p>
+              <ul>
+                <li>
+                  <p>
+                    <code class="math inline">\mathcal{S}</code> é um conjunto de <strong>sorts</strong> — os "tipos dos tipos";</p>
+                  </li>
+                <li>
+                  <p>
+                    <code class="math inline">\mathcal{A}</code> é um conjunto de <strong>axiomas</strong> da forma <code class="math inline">s_1 : s_2</code>, que
+  determinam o tipo de cada sort;</p>
+                  </li>
+                <li>
+                  <p>
+                    <code class="math inline">\mathcal{R}</code> é um conjunto de <strong>regras</strong> <code class="math inline">(s_1, s_2, s_3)</code> que dizem quais
+  tipos <code class="math inline">\Pi</code> podem ser formados: se o domínio tem sort <code class="math inline">s_1</code> e o
+  contradomínio tem sort <code class="math inline">s_2</code>, o tipo <code class="math inline">\Pi</code> resultante tem sort <code class="math inline">s_3</code>.
+  Quando <code class="math inline">s_3 = s_2</code>, abreviamos a regra por <code class="math inline">(s_1, s_2)</code>.</p>
+                  </li>
+                </ul>
+              <p>
+                Para o Cálculo de Construções:
+<code class="math display">\mathcal{S} = \{*, \square\} \qquad \mathcal{A} = \{* : \square\} \qquad \mathcal{R} = \{(*, *),\; (*, \square),\; (\square, *),\; (\square, \square)\}</code>
+O sort <code class="math inline">*</code> é o sort das <strong>proposições</strong> (ou dos "tipos pequenos"): <code class="math inline">A : *</code>
+significa que <code class="math inline">A</code> é um tipo/proposição. O sort <code class="math inline">\square</code> é o sort dos
+<strong>tipos de tipos</strong> (chamados <em>kinds</em>); por exemplo, <code class="math inline">* : \square</code> e
+<code class="math inline">* \to * : \square</code>. Os habitantes de <code class="math inline">\square</code> são, portanto, os
+<em>kinds</em>, e o próprio <code class="math inline">\square</code> não possui tipo.</p>
+              <p>
+                Cada regra de <code class="math inline">\mathcal{R}</code> habilita uma forma de dependência:</p>
+              <table class="tabular"><thead><tr><th><p>
+                        Regra</p>
+                      </th><th><p>
+                        Significado</p>
+                      </th><th><p>
+                        Exemplo</p>
+                      </th></tr></thead><tr><td><p>
+                      <code class="math inline">(*, *)</code></p>
+                    </td><td><p>
+                      funções entre termos</p>
+                    </td><td><p>
+                      <code class="math inline">A \to B</code></p>
+                    </td></tr><tr><td><p>
+                      <code class="math inline">(\square, *)</code></p>
+                    </td><td><p>
+                      polimorfismo</p>
+                    </td><td><p>
+                      <code class="math inline">\forall \alpha{:}*.\; \alpha \to \alpha</code></p>
+                    </td></tr><tr><td><p>
+                      <code class="math inline">(*, \square)</code></p>
+                    </td><td><p>
+                      tipos dependentes de termos</p>
+                    </td><td><p>
+                      <code class="math inline">A \to *</code>, o tipo de um predicado sobre <code class="math inline">A</code></p>
+                    </td></tr><tr><td><p>
+                      <code class="math inline">(\square, \square)</code></p>
+                    </td><td><p>
+                      operadores de tipo</p>
+                    </td><td><p>
+                      <code class="math inline">* \to *</code></p>
+                    </td></tr></table><p>
+                Os sistemas do cubo diferem apenas no conjunto <code class="math inline">\mathcal{R}</code>, todos contendo
+<code class="math inline">(*, *)</code>: <code class="math inline">\lambda{\to}</code> tem apenas <code class="math inline">(*,*)</code>; <code class="math inline">\lambda 2</code> acrescenta
+<code class="math inline">(\square, *)</code>; <code class="math inline">\lambda\underline{\omega}</code> acrescenta <code class="math inline">(\square,\square)</code>;
+<code class="math inline">\lambda P</code> acrescenta <code class="math inline">(*, \square)</code>; e <code class="math inline">\lambda C</code> tem as quatro.</p>
+              </section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Sintaxe">
+                1.8.3. Sintaxe</h2>
+              <p>
+                No CoC, <strong>termos e tipos</strong> pertencem à mesma categoria sintática:
+<code class="math display">t, A, B \;::=\; s \;\mid\; x \;\mid\; t\;t \;\mid\; \lambda x{:}A.\, t \;\mid\; \Pi x{:}A.\, B</code>
+em que <code class="math inline">s \in \{*, \square\}</code> é um sort, <code class="math inline">x</code> é uma variável, <code class="math inline">t\;t</code> é uma
+aplicação, <code class="math inline">\lambda x{:}A.\,t</code> é uma abstração e <code class="math inline">\Pi x{:}A.\,B</code> é o
+<strong>produto dependente</strong>: o tipo das funções que recebem um <code class="math inline">x : A</code> e devolvem
+um resultado de tipo <code class="math inline">B</code>, em que <code class="math inline">B</code> pode mencionar <code class="math inline">x</code>. Sob a leitura
+lógica, <code class="math inline">\Pi x{:}A.\,B</code> é o quantificador universal <code class="math inline">\forall x{:}A.\,B</code>.</p>
+              <p>
+                O tipo função usual é um caso particular. Quando <code class="math inline">x \notin \mathsf{fv}(B)</code>,
+o resultado não depende do argumento, e escrevemos
+<code class="math display">A \to B \;\stackrel{\text{def}}{=}\; \Pi\_{:}A.\, B</code>
+Do ponto de vista lógico, a implicação é um "quantificador universal sobre
+provas de <code class="math inline">A</code>" cujas provas não são usadas na conclusão.</p>
+              <p>
+                Alguns exemplos de termos e seus tipos:</p>
+              <table class="tabular"><thead><tr><th><p>
+                        Termo</p>
+                      </th><th><p>
+                        Tipo</p>
+                      </th></tr></thead><tr><td><p>
+                      <code class="math inline">*</code></p>
+                    </td><td><p>
+                      <code class="math inline">\square</code></p>
+                    </td></tr><tr><td><p>
+                      <code class="math inline">\lambda \alpha{:}*.\, \lambda x{:}\alpha.\, x</code></p>
+                    </td><td><p>
+                      <code class="math inline">\Pi\alpha{:}*.\, \alpha \to \alpha</code></p>
+                    </td></tr><tr><td><p>
+                      <code class="math inline">\Pi\alpha{:}*.\, \alpha \to \alpha</code></p>
+                    </td><td><p>
+                      <code class="math inline">*</code></p>
+                    </td></tr><tr><td><p>
+                      <code class="math inline">\lambda \alpha{:}*.\, \Pi\beta{:}*.\, \alpha \to \beta</code></p>
+                    </td><td><p>
+                      <code class="math inline">* \to *</code></p>
+                    </td></tr></table><p>
+                O segundo exemplo é a identidade polimórfica (dependência de termo em tipo); o
+terceiro mostra que o <strong>tipo</strong> da identidade polimórfica é, ele próprio, uma
+proposição de sort <code class="math inline">*</code> — essa característica, a <strong>impredicatividade</strong>, é o que
+permitirá as codificações de Church adiante; o último é um operador de tipo.</p>
+              </section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Sistema-de-tipos">
+                1.8.4. Sistema de tipos</h2>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Sistema-de-tipos--Contextos">
+                  1.8.4.1. Contextos</h3>
+                <p>
+                  Um <strong>contexto</strong> <code class="math inline">\Gamma</code> é uma lista de declarações, que podem ser hipóteses ou
+definições:
+<code class="math display">\Gamma \;::=\; \emptyset \;\mid\; \Gamma,\, x : A \;\mid\; \Gamma,\, x := t : A</code>
+A declaração <code class="math inline">x : A</code> diz que <code class="math inline">x</code> tem tipo <code class="math inline">A</code> (uma hipótese); a
+declaração <code class="math inline">x := t : A</code> diz que <code class="math inline">x</code> é <strong>definido</strong> como <code class="math inline">t</code>, com tipo
+<code class="math inline">A</code>. Definições habilitam a <strong>delta-redução</strong>, que substitui um nome pela sua
+definição. Assistentes de provas dependem fortemente de definições: no Lean,
+cada <code>def</code> acrescenta uma declaração desse tipo ao ambiente global.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Sistema-de-tipos--Regras-de-tipagem">
+                  1.8.4.2. Regras de tipagem</h3>
+                <p>
+                  O julgamento <code class="math inline">\Gamma \vdash t : A</code> é definido pelas regras a seguir. As
+duas primeiras tratam dos sorts e das variáveis:
+<code class="math display">\frac{}{\Gamma \vdash * : \square}\;\text{(Ax)} \qquad \frac{(x : A) \in \Gamma}{\Gamma \vdash x : A}\;\text{(Var)} \qquad \frac{(x := t : A) \in \Gamma}{\Gamma \vdash x : A}\;\text{(Def)}</code>
+A regra (Ax) é o único axioma de <code class="math inline">\mathcal{A}</code>. A regra (Def) dá a um nome
+definido o tipo declarado; a redução <code class="math inline">x \longrightarrow_\delta t</code> fará parte
+da igualdade definicional.</p>
+                <p>
+                  A formação de produtos dependentes é governada pelas regras de
+<code class="math inline">\mathcal{R}</code>:
+<code class="math display">\frac{\Gamma \vdash A : s_1 \qquad \Gamma,\, x : A \vdash B : s_2 \qquad (s_1, s_2) \in \mathcal{R}}{\Gamma \vdash \Pi x{:}A.\, B : s_2}\;\text{(Pi)}</code>
+Por exemplo, para tipar <code class="math inline">\Pi\alpha{:}*.\,\alpha \to \alpha</code>, temos
+<code class="math inline">* : \square</code> e, sob <code class="math inline">\alpha : *</code>, <code class="math inline">\alpha \to \alpha : *</code>; a regra
+<code class="math inline">(\square, *)</code> permite concluir que o produto tem sort <code class="math inline">*</code>.</p>
+                <p>
+                  Abstração e aplicação generalizam as regras do STLC:
+<code class="math display">\frac{\Gamma \vdash \Pi x{:}A.\, B : s \qquad \Gamma,\, x : A \vdash t : B}{\Gamma \vdash \lambda x{:}A.\, t : \Pi x{:}A.\, B}\;\text{(Lam)} \qquad \frac{\Gamma \vdash f : \Pi x{:}A.\, B \qquad \Gamma \vdash a : A}{\Gamma \vdash f\; a : B[x := a]}\;\text{(App)}</code>
+A primeira premissa de (Lam) garante que o tipo da abstração é bem formado. Em
+(App), o tipo do resultado é obtido <strong>substituindo</strong> o argumento no
+contradomínio: se <code class="math inline">f : \Pi n{:}\mathbb{N}.\,\mathrm{Vec}\;n</code>, então
+<code class="math inline">f\;3 : \mathrm{Vec}\;3</code>. Logicamente, (App) é a eliminação do
+universal: de <code class="math inline">\forall x{:}A.\,B</code> e de <code class="math inline">a : A</code>, obtemos <code class="math inline">B[x := a]</code>.</p>
+                <p>
+                  Finalmente, a regra de <strong>conversão</strong> permite trocar o tipo de um termo por
+qualquer tipo <strong>definicionalmente igual</strong>:
+<code class="math display">\frac{\Gamma \vdash t : A \qquad \Gamma \vdash B : s \qquad A =_{\beta\delta} B}{\Gamma \vdash t : B}\;\text{(Conv)}</code>
+Essa regra é indispensável quando tipos contêm computação: se
+<code class="math inline">t : (\lambda\alpha{:}*.\,\alpha \to \alpha)\;\beta</code>, queremos poder usar <code class="math inline">t</code>
+como um elemento de <code class="math inline">\beta \to \beta</code>.</p>
+                <p>
+                  As regras acima omitem, por simplicidade, as condições de boa formação dos
+contextos (cada tipo declarado em <code class="math inline">\Gamma</code> deve ter um sort, e as variáveis
+devem ser distintas), que fazem parte da apresentação completa.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Sistema-de-tipos--Exemplo-de-deriva______o">
+                  1.8.4.3. Exemplo de derivação</h3>
+                <p>
+                  Vejamos a derivação de
+<code class="math inline">\vdash \lambda\alpha{:}*.\,\lambda x{:}\alpha.\,x : \Pi\alpha{:}*.\,\alpha \to \alpha</code>.
+Escrevendo <code class="math inline">\Gamma = \alpha : *</code> e <code class="math inline">\Delta = \alpha : *,\, x : \alpha</code>, a
+parte central é a tipagem do corpo:
+<code class="math display">\frac{\dfrac{\Gamma \vdash \alpha \to \alpha : * \qquad \dfrac{(x : \alpha) \in \Delta}{\Delta \vdash x : \alpha}\;\text{(Var)}}{\Gamma \vdash \lambda x{:}\alpha.\,x : \alpha \to \alpha}\;\text{(Lam)} \qquad \vdash \Pi\alpha{:}*.\,\alpha \to \alpha : *}{\vdash \lambda\alpha{:}*.\,\lambda x{:}\alpha.\,x : \Pi\alpha{:}*.\,\alpha \to \alpha}\;\text{(Lam)}</code>
+em que as premissas de boa formação dos tipos são obtidas por (Pi):
+<code class="math display">\frac{\dfrac{}{\vdash * : \square}\;\text{(Ax)} \qquad \dfrac{\Gamma \vdash \alpha : * \qquad \Gamma, \_ : \alpha \vdash \alpha : *}{\Gamma \vdash \alpha \to \alpha : *}\;\text{(Pi)}\,(*,*)}{\vdash \Pi\alpha{:}*.\,\alpha \to \alpha : *}\;\text{(Pi)}\,(\square,*)</code></p>
+                </section>
+              </section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Redu______o-e-igualdade-definicional">
+                1.8.5. Redução e igualdade definicional</h2>
+              <p>
+                O CoC possui duas formas de redução. A <strong>beta-redução</strong> é a já conhecida
+aplicação de uma função ao seu argumento; a <strong>delta-redução</strong> desdobra
+definições do contexto:
+<code class="math display">(\lambda x{:}A.\, t)\; a \;\longrightarrow_\beta\; t[x := a] \qquad\qquad x \;\longrightarrow_\delta\; t \quad\text{quando}\quad (x := t : A) \in \Gamma</code></p>
+              <p>
+                A <strong>igualdade definicional</strong> <code class="math inline">=_{\beta\delta}</code> é o fecho reflexivo, simétrico e
+transitivo de <code class="math inline">\longrightarrow_{\beta\delta}</code> (fechado também sob todos os
+construtores de termos). Graças às propriedades do CoC discutidas adiante
+(confluência e normalização forte), verificar <code class="math inline">A =_{\beta\delta} B</code> é
+decidível: basta reduzir ambos os termos à <strong>forma normal</strong> e testar se os
+resultados são <strong>alfa-equivalentes</strong>.</p>
+              <p>
+                Na prática, normalizar completamente é frequentemente desnecessário. Muitas
+vezes basta saber qual é o construtor mais externo de um termo — por exemplo,
+para verificar se o tipo de uma função é de fato um <code class="math inline">\Pi</code>. Para isso usamos
+a <strong>forma normal de cabeça fraca</strong> (WHNF, de <em>weak head normal form</em>), em que
+apenas a "cabeça" do termo é reduzida. Os termos em WHNF são caracterizados
+pelas regras:
+<code class="math display">\frac{}{s \;\text{em WHNF}} \qquad \frac{}{x \;\text{em WHNF}} \qquad \frac{}{\lambda x{:}A.\,t \;\text{em WHNF}} \qquad \frac{}{\Pi x{:}A.\,B \;\text{em WHNF}} \qquad \frac{f \;\text{em WHNF}\quad f \neq \lambda}{f\;a \;\text{em WHNF}}</code>
+(com <code class="math inline">x</code> uma variável sem definição no contexto). Note que não se reduz sob
+<code class="math inline">\lambda</code> e <code class="math inline">\Pi</code>, nem nos argumentos de uma aplicação. A <strong>forma normal
+completa</strong> é obtida reduzindo à WHNF e, em seguida, normalizando recursivamente
+os subtermos, inclusive sob ligadores.</p>
+              <p>
+                Em Lean, a igualdade definicional é visível nas provas por <code>rfl</code>: o
+verificador aceita a prova se os dois lados forem definicionalmente iguais,
+usando beta, delta e outras reduções:</p>
+              <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.namespace-12578" data-verso-hover="0">namespace</span><span class="inter-text"> </span><span class="unknown token" data-binding="">Cap07</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-12595">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap07.twice" data-verso-hover="200" id="Cap07___twice">twice</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="62">f</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="24">α</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.8" data-verso-hover="52">x</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="24">α</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="62">f</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="62">f</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.8" data-verso-hover="52">x</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+
+-- delta (desdobrar twice) seguido de beta
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-12702">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___twice" title="Definition of example"><span class="const token" data-binding="const-Cap07.twice" data-verso-hover="200">twice</span></a><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="unknown token" data-binding="">·</span><span class="inter-text"> </span><span class="unknown token" data-binding="">+</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">1</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">0</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">2</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="const token" data-binding="const-rfl" data-verso-hover="9">rfl</span><span class="inter-text">
+
+-- conversão: o tipo (fun α =&gt; α → α) Nat reduz a Nat → Nat
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-12813">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap07.Endo" data-verso-hover="201" id="Cap07___Endo">Endo</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-12841">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.212" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.212" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.212" data-verso-hover="24">α</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-12861">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap07.succE" data-verso-hover="202" id="Cap07___succE">succE</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___Endo" title="Definition of example"><span class="const token" data-binding="const-Cap07.Endo" data-verso-hover="201">Endo</span></a><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="67">Nat</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-12885">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.224" data-verso-hover="68">n</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.224" data-verso-hover="68">n</span><span class="inter-text"> </span><span class="unknown token" data-binding="">+</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">1</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-12900">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___succE" title="Definition of example"><span class="const token" data-binding="const-Cap07.succE" data-verso-hover="202">succE</span></a><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">1</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=</span><span class="inter-text"> </span><span class="typed token" data-binding="" data-verso-hover="68">2</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="const token" data-binding="const-rfl" data-verso-hover="9">rfl</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code></section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Codifica______es-de-Church">
+                1.8.6. Codificações de Church</h2>
+              <p>
+                No STLC, cada conectivo lógico exigia novas construções sintáticas: pares para
+<code class="math inline">\wedge</code>, injeções e <code class="math inline">\mathbf{case}</code> para <code class="math inline">\vee</code>, <code class="math inline">\mathbf{unit}</code> e
+<code class="math inline">\mathbf{absurd}</code> para <code class="math inline">\top</code> e <code class="math inline">\bot</code>. No CoC isso não é necessário: os
+conectivos podem ser <strong>codificados</strong> como tipos <code class="math inline">\Pi</code>, sem estender a
+sintaxe. A ideia é a mesma das codificações de Church do lambda cálculo não
+tipado: uma proposição é caracterizada pela forma como pode ser <strong>usada</strong>. O
+ingrediente essencial é a <strong>impredicatividade</strong> de <code class="math inline">*</code>: um tipo como
+<code class="math inline">\Pi c{:}*.\,\ldots</code> quantifica sobre <strong>todas</strong> as proposições — inclusive
+ele próprio — e ainda assim é uma proposição de sort <code class="math inline">*</code>.</p>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Codifica______es-de-Church--Verdade-e-falsidade">
+                  1.8.6.1. Verdade e falsidade</h3>
+                <p>
+                  A verdade é a proposição que "implica qualquer coisa que ela própria implique":
+<code class="math display">\top \;\stackrel{\text{def}}{=}\; \Pi\alpha{:}*.\, \alpha \to \alpha</code>
+cujo único habitante (a menos de igualdade definicional) é a identidade
+polimórfica, <code class="math inline">\mathbf{tt} = \lambda\alpha{:}*.\, \lambda x{:}\alpha.\, x</code>.
+A falsidade é a proposição que implica <strong>todas</strong> as proposições:
+<code class="math display">\bot \;\stackrel{\text{def}}{=}\; \Pi\alpha{:}*.\, \alpha</code>
+Se tivéssemos uma prova <code class="math inline">f : \bot</code>, então <code class="math inline">f\;A : A</code> para qualquer <code class="math inline">A</code> —
+este é o princípio <em>ex falso quodlibet</em>,
+<code class="math display">\mathbf{exFalso} = \lambda f{:}\bot.\,\lambda\alpha{:}*.\,f\;\alpha \;:\; \bot \to \Pi\alpha{:}*.\, \alpha</code>
+A negação é definida, como de costume, por <code class="math inline">\neg A \stackrel{\text{def}}{=} A \to \bot</code>.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Codifica______es-de-Church--Conjun______o-e-disjun______o">
+                  1.8.6.2. Conjunção e disjunção</h3>
+                <p>
+                  Uma prova de <code class="math inline">A \wedge B</code> é algo que permite concluir qualquer <code class="math inline">c</code> a partir
+de uma função que usa uma prova de <code class="math inline">A</code> e uma de <code class="math inline">B</code>:
+<code class="math display">A \wedge B \;\stackrel{\text{def}}{=}\; \Pi c{:}*.\, (A \to B \to c) \to c</code>
+A introdução recebe as duas provas e as entrega à continuação; as eliminações
+escolhem <code class="math inline">c</code> adequadamente:
+<code class="math display">
+\begin{array}{lcl}
+\mathbf{and\_intro} & = & \lambda c{:}*.\,\lambda f{:}A \to B \to c.\; f\; t_A\; t_B \\
+\mathbf{fst} & = & \lambda p{:}A \wedge B.\; p\;A\;(\lambda a{:}A.\,\lambda b{:}B.\, a) \\
+\mathbf{snd} & = & \lambda p{:}A \wedge B.\; p\;B\;(\lambda a{:}A.\,\lambda b{:}B.\, b)
+\end{array}
+</code>
+Analogamente, uma prova de <code class="math inline">A \vee B</code> permite concluir qualquer <code class="math inline">c</code>
+desde que saibamos tratar os dois casos:
+<code class="math display">A \vee B \;\stackrel{\text{def}}{=}\; \Pi c{:}*.\, (A \to c) \to (B \to c) \to c</code>
+com injeções <code class="math inline">\lambda c\, f_l\, f_r.\; f_l\; t_A</code> e
+<code class="math inline">\lambda c\, f_l\, f_r.\; f_r\; t_B</code>. A eliminação (análise de casos) é a
+própria aplicação: dada <code class="math inline">p : A \vee B</code>, temos
+<code class="math inline">p\;C\;g\;h : C</code> sempre que <code class="math inline">g : A \to C</code> e <code class="math inline">h : B \to C</code>.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Codifica______es-de-Church--Quantificadores">
+                  1.8.6.3. Quantificadores</h3>
+                <p>
+                  O quantificador universal não precisa de codificação alguma: é o próprio tipo
+<code class="math inline">\Pi</code>:
+<code class="math display">\forall x{:}A.\, P(x) \;\stackrel{\text{def}}{=}\; \Pi x{:}A.\, P(x)</code>
+O existencial é codificado de forma análoga à disjunção — uma disjunção
+"indexada" por <code class="math inline">x : A</code>:
+<code class="math display">\exists x{:}A.\, P(x) \;\stackrel{\text{def}}{=}\; \Pi c{:}*.\, (\Pi x{:}A.\, P(x) \to c) \to c</code>
+Uma prova de <code class="math inline">\exists x{:}A.\,P(x)</code> permite concluir qualquer <code class="math inline">c</code> que
+decorra de <code class="math inline">P(x)</code> para um <code class="math inline">x</code> <strong>arbitrário</strong> — exatamente a regra de
+eliminação do existencial da dedução natural, com a condição sobre a
+eigenvariável expressa pelo <code class="math inline">\Pi x</code>. A introdução com testemunha <code class="math inline">a</code> e prova
+<code class="math inline">p_a : P(a)</code> é <code class="math inline">\lambda c\, k.\; k\; a\; p_a</code>.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Codifica______es-de-Church--Resumo-das-codifica______es">
+                  1.8.6.4. Resumo das codificações</h3>
+                <table class="tabular"><thead><tr><th><p>
+                          Conectivo</p>
+                        </th><th><p>
+                          Codificação no CoC</p>
+                        </th></tr></thead><tr><td><p>
+                        <code class="math inline">\top</code></p>
+                      </td><td><p>
+                        <code class="math inline">\Pi\alpha{:}*.\,\alpha\to\alpha</code></p>
+                      </td></tr><tr><td><p>
+                        <code class="math inline">\bot</code></p>
+                      </td><td><p>
+                        <code class="math inline">\Pi\alpha{:}*.\,\alpha</code></p>
+                      </td></tr><tr><td><p>
+                        <code class="math inline">A \to B</code></p>
+                      </td><td><p>
+                        <code class="math inline">\Pi\_{:}A.\,B</code></p>
+                      </td></tr><tr><td><p>
+                        <code class="math inline">A \wedge B</code></p>
+                      </td><td><p>
+                        <code class="math inline">\Pi c{:}*.\,(A\to B\to c)\to c</code></p>
+                      </td></tr><tr><td><p>
+                        <code class="math inline">A \vee B</code></p>
+                      </td><td><p>
+                        <code class="math inline">\Pi c{:}*.\,(A\to c)\to(B\to c)\to c</code></p>
+                      </td></tr><tr><td><p>
+                        <code class="math inline">\forall x{:}A.\,P</code></p>
+                      </td><td><p>
+                        <code class="math inline">\Pi x{:}A.\,P</code></p>
+                      </td></tr><tr><td><p>
+                        <code class="math inline">\exists x{:}A.\,P</code></p>
+                      </td><td><p>
+                        <code class="math inline">\Pi c{:}*.\,(\Pi x{:}A.\,P\to c)\to c</code></p>
+                      </td></tr></table></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Codifica______es-de-Church--Codifica______es-em-Lean">
+                  1.8.6.5. Codificações em Lean</h3>
+                <p>
+                  O sort <code>Prop</code> do Lean é impredicativo, assim como o <code class="math inline">*</code> do CoC: um
+<code>∀</code> sobre todas as proposições ainda é uma proposição. Compare com <code>Type</code>, que é
+predicativo — quantificar sobre <code>Type</code> produz algo em <code>Type 1</code>:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="has-info information"><span class="hover-container"><span class="hover-info messages"><code class="verso-message information"><span class="text"></span><span class="highlighted"><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_pp_uniq.4" data-verso-hover="18">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">),</span><span class="inter-text"> </span><span class="var token" data-binding="var-_pp_uniq.4" data-verso-hover="18">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_pp_uniq.4" data-verso-hover="18">α</span></span><span class="text"> : </span><span class="highlighted"><span class="inter-text"></span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"></span></span></code></span></span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.check-17006">#check</span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">α</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+</span><span class="has-info information"><span class="hover-container"><span class="hover-info messages"><code class="verso-message information"><span class="text"></span><span class="highlighted"><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_pp_uniq.4" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_pp_uniq.4" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_pp_uniq.4" data-verso-hover="24">α</span></span><span class="text"> : </span><span class="highlighted"><span class="inter-text"></span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type 1</span><span class="inter-text"></span></span></code></span></span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.check-17040">#check</span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.11" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.11" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.11" data-verso-hover="24">α</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><pre class="hl lean lean-output information"><span class="verso-message"><span class="text"></span><span class="text"></span><span class="highlighted"><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_pp_uniq.4" data-verso-hover="18">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">),</span><span class="inter-text"> </span><span class="var token" data-binding="var-_pp_uniq.4" data-verso-hover="18">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_pp_uniq.4" data-verso-hover="18">α</span></span><span class="text"> : </span><span class="highlighted"><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span></span></span></pre><pre class="hl lean lean-output information"><span class="verso-message"><span class="text"></span><span class="text"></span><span class="highlighted"><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_pp_uniq.4" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_pp_uniq.4" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_pp_uniq.4" data-verso-hover="24">α</span></span><span class="text"> : </span><span class="highlighted"><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type 1</span></span></span></pre><p>
+                  Podemos, assim, transcrever as codificações de Church diretamente:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-17276">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap07.CTrue" data-verso-hover="203" id="Cap07___CTrue">CTrue</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">α</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-17321">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap07.CFalse" data-verso-hover="204" id="Cap07___CFalse">CFalse</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.15" data-verso-hover="18">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.15" data-verso-hover="18">α</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-17360">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap07.CAnd" data-verso-hover="205" id="Cap07___CAnd">CAnd</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.20" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.22" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.28" data-verso-hover="18">c</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.20" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.22" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.28" data-verso-hover="18">c</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.28" data-verso-hover="18">c</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-17428">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap07.COr" data-verso-hover="206" id="Cap07___COr">COr</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.47" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.49" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.55" data-verso-hover="18">c</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.47" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.55" data-verso-hover="18">c</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.49" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.55" data-verso-hover="18">c</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.55" data-verso-hover="18">c</span><span class="inter-text">
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-17505">def</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap07.CEx" data-verso-hover="207" id="Cap07___CEx">CEx</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.78" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="unknown token" data-binding="">}</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.82" data-verso-hover="195">P</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.78" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.88" data-verso-hover="18">c</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.93" data-verso-hover="52">x</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.82" data-verso-hover="195">P</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.93" data-verso-hover="52">x</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.88" data-verso-hover="18">c</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.88" data-verso-hover="18">c</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.theorem-17595">theorem</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap07.tt" data-verso-hover="208" id="Cap07___tt">tt</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___CTrue" title="Definition of example"><span class="const token" data-binding="const-Cap07.CTrue" data-verso-hover="203">CTrue</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-17617">fun</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.116" data-verso-hover="47">x</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.116" data-verso-hover="47">x</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.theorem-17631">theorem</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap07.exFalso" data-verso-hover="209" id="Cap07___exFalso">exFalso</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___CFalse" title="Definition of example"><span class="const token" data-binding="const-Cap07.CFalse" data-verso-hover="204">CFalse</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.123" data-verso-hover="18">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.123" data-verso-hover="18">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-17681">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.128" data-verso-hover="210">f</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.131" data-verso-hover="18">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.128" data-verso-hover="210">f</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.131" data-verso-hover="18">α</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.theorem-17699">theorem</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap07.and_intro" data-verso-hover="211" id="Cap07___and_intro">and_intro</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.137" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.139" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">}</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.141" data-verso-hover="21">a</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.137" data-verso-hover="18">A</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.143" data-verso-hover="23">b</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.139" data-verso-hover="18">B</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___CAnd" title="Definition of example"><span class="const token" data-binding="const-Cap07.CAnd" data-verso-hover="205">CAnd</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.137" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.139" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-17762">fun</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.159" data-verso-hover="212">f</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.159" data-verso-hover="212">f</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.141" data-verso-hover="21">a</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.143" data-verso-hover="23">b</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.theorem-17780">theorem</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap07.and_fst" data-verso-hover="213" id="Cap07___and_fst">and_fst</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.165" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.167" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">}</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.169" data-verso-hover="214">p</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___CAnd" title="Definition of example"><span class="const token" data-binding="const-Cap07.CAnd" data-verso-hover="205">CAnd</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.165" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.167" data-verso-hover="18">B</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.165" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="var token" data-binding="var-_uniq.169" data-verso-hover="214">p</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.165" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-17838">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.177" data-verso-hover="21">a</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.177" data-verso-hover="21">a</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.theorem-17853">theorem</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap07.and_snd" data-verso-hover="215" id="Cap07___and_snd">and_snd</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.187" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.189" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">}</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.191" data-verso-hover="214">p</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___CAnd" title="Definition of example"><span class="const token" data-binding="const-Cap07.CAnd" data-verso-hover="205">CAnd</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.187" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.189" data-verso-hover="18">B</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.189" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="var token" data-binding="var-_uniq.191" data-verso-hover="214">p</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.189" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-17911">fun</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.202" data-verso-hover="23">b</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.202" data-verso-hover="23">b</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.theorem-17926">theorem</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap07.or_inl" data-verso-hover="216" id="Cap07___or_inl">or_inl</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.209" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.211" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">}</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.213" data-verso-hover="21">a</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.209" data-verso-hover="18">A</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___COr" title="Definition of example"><span class="const token" data-binding="const-Cap07.COr" data-verso-hover="206">COr</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.209" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.211" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-17977">fun</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.227" data-verso-hover="217">fl</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.227" data-verso-hover="218">fl</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.213" data-verso-hover="21">a</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.theorem-17997">theorem</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap07.or_inr" data-verso-hover="219" id="Cap07___or_inr">or_inr</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.237" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.239" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">}</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.241" data-verso-hover="23">b</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.239" data-verso-hover="18">B</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___COr" title="Definition of example"><span class="const token" data-binding="const-Cap07.COr" data-verso-hover="206">COr</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.237" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.239" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-18048">fun</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.259" data-verso-hover="220">fr</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.259" data-verso-hover="220">fr</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.241" data-verso-hover="23">b</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.theorem-18068">theorem</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap07.ex_intro" data-verso-hover="221" id="Cap07___ex_intro">ex_intro</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.265" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="unknown token" data-binding="">}</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.269" data-verso-hover="195">P</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.265" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">}</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.271" data-verso-hover="52">a</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.265" data-verso-hover="24">α</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+    </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.273" data-verso-hover="222">h</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.269" data-verso-hover="195">P</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.271" data-verso-hover="52">a</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___CEx" title="Definition of example"><span class="const token" data-binding="const-Cap07.CEx" data-verso-hover="207">CEx</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.269" data-verso-hover="195">P</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-18151">fun</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.293" data-verso-hover="223">k</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.293" data-verso-hover="223">k</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.271" data-verso-hover="52">a</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.273" data-verso-hover="222">h</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><p>
+                  As codificações são <strong>equivalentes</strong> aos conectivos indutivos do Lean. Por
+exemplo, para a conjunção e o existencial:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.theorem-18303">theorem</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap07.cand_iff" data-verso-hover="224" id="Cap07___cand_iff">cand_iff</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___CAnd" title="Definition of example"><span class="const token" data-binding="const-Cap07.CAnd" data-verso-hover="205">CAnd</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">↔</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∧</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="const-Iff.intro" data-verso-hover="225">⟨</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-18364">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.17" data-verso-hover="214">p</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="unknown token" data-binding="const-And.intro" data-verso-hover="29">⟨</span><a href="/notas/logica/parte-i/cap07/#Cap07___and_fst" title="Definition of example"><span class="const token" data-binding="const-Cap07.and_fst" data-verso-hover="213">and_fst</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.17" data-verso-hover="214">p</span><span class="unknown token" data-binding="const-And.intro" data-verso-hover="29">,</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___and_snd" title="Definition of example"><span class="const token" data-binding="const-Cap07.and_snd" data-verso-hover="215">and_snd</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.17" data-verso-hover="214">p</span><span class="unknown token" data-binding="const-And.intro" data-verso-hover="29">⟩</span><span class="unknown token" data-binding="const-Iff.intro" data-verso-hover="225">,</span><span class="inter-text">
+   </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-18404">fun</span><span class="inter-text"> </span><span class="unknown token" data-binding="">⟨</span><span class="var token" data-binding="var-_uniq.55" data-verso-hover="21">a</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.56" data-verso-hover="23">b</span><span class="unknown token" data-binding="">⟩</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___and_intro" title="Definition of example"><span class="const token" data-binding="const-Cap07.and_intro" data-verso-hover="211">and_intro</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.55" data-verso-hover="21">a</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.56" data-verso-hover="23">b</span><span class="unknown token" data-binding="const-Iff.intro" data-verso-hover="225">⟩</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.theorem-18440">theorem</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap07.cex_iff" data-verso-hover="226" id="Cap07___cex_iff">cex_iff</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.123" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="unknown token" data-binding="">}</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.127" data-verso-hover="195">P</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.123" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text">
+    </span><a href="/notas/logica/parte-i/cap07/#Cap07___CEx" title="Definition of example"><span class="const token" data-binding="const-Cap07.CEx" data-verso-hover="207">CEx</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.127" data-verso-hover="195">P</span><span class="inter-text"> </span><span class="unknown token" data-binding="">↔</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∃</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.137" data-verso-hover="52">x</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.127" data-verso-hover="195">P</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.137" data-verso-hover="52">x</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="unknown token" data-binding="const-Iff.intro" data-verso-hover="225">⟨</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-18521">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.151" data-verso-hover="227">h</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.151" data-verso-hover="227">h</span><span class="inter-text"> </span><span class="unknown token" data-binding="">_</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-18535">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.155" data-verso-hover="52">x</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.158" data-verso-hover="228">hx</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="unknown token" data-binding="const-Exists.intro" data-verso-hover="194">⟨</span><span class="var token" data-binding="var-_uniq.155" data-verso-hover="52">x</span><span class="unknown token" data-binding="const-Exists.intro" data-verso-hover="194">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.158" data-verso-hover="228">hx</span><span class="unknown token" data-binding="const-Exists.intro" data-verso-hover="194">⟩</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="const-Iff.intro" data-verso-hover="225">,</span><span class="inter-text">
+   </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-18564">fun</span><span class="inter-text"> </span><span class="unknown token" data-binding="">⟨</span><span class="var token" data-binding="var-_uniq.201" data-verso-hover="52">x</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.202" data-verso-hover="228">hx</span><span class="unknown token" data-binding="">⟩</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___ex_intro" title="Definition of example"><span class="const token" data-binding="const-Cap07.ex_intro" data-verso-hover="221">ex_intro</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.201" data-verso-hover="52">x</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.202" data-verso-hover="228">hx</span><span class="unknown token" data-binding="const-Iff.intro" data-verso-hover="225">⟩</span><span class="inter-text">
+
+-- a comutatividade da conjunção codificada
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-18647">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.276" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.278" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___CAnd" title="Definition of example"><span class="const token" data-binding="const-Cap07.CAnd" data-verso-hover="205">CAnd</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.276" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.278" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___CAnd" title="Definition of example"><span class="const token" data-binding="const-Cap07.CAnd" data-verso-hover="205">CAnd</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.278" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.276" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-18697">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.290" data-verso-hover="214">p</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___and_intro" title="Definition of example"><span class="const token" data-binding="const-Cap07.and_intro" data-verso-hover="211">and_intro</span></a><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notas/logica/parte-i/cap07/#Cap07___and_snd" title="Definition of example"><span class="const token" data-binding="const-Cap07.and_snd" data-verso-hover="215">and_snd</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.290" data-verso-hover="214">p</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><a href="/notas/logica/parte-i/cap07/#Cap07___and_fst" title="Definition of example"><span class="const token" data-binding="const-Cap07.and_fst" data-verso-hover="213">and_fst</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.290" data-verso-hover="214">p</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><p>
+                  Note que, na prova de <code>cex_iff</code>, a direção da esquerda para a direita
+<strong>instancia</strong> <code class="math inline">c</code> com a própria proposição <code>∃ x, P x</code>: só é possível porque
+<code class="math inline">c</code> varia sobre todas as proposições. Essa é a impredicatividade em ação.
+Embora as codificações sejam suficientes do ponto de vista lógico, elas têm
+limitações (por exemplo, não é possível derivar o princípio de indução para os
+naturais codificados). Por isso, Coq e Lean estendem o CoC com <strong>tipos
+indutivos</strong>, obtendo o <em>Calculus of Inductive Constructions</em>.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Propriedades-do-CoC">
+                1.8.7. Propriedades do CoC</h2>
+              <p>
+                O CoC possui as seguintes propriedades metateóricas fundamentais:</p>
+              <ul>
+                <li>
+                  <p>
+                    <strong>Confluência</strong> (teorema de Church-Rosser): se
+  <code class="math inline">t \twoheadrightarrow_\beta t_1</code> e <code class="math inline">t \twoheadrightarrow_\beta t_2</code>,
+  existe <code class="math inline">t'</code> tal que <code class="math inline">t_1 \twoheadrightarrow_\beta t'</code> e
+  <code class="math inline">t_2 \twoheadrightarrow_\beta t'</code>. Em particular, a forma normal de um
+  termo, quando existe, é única.</p>
+                  </li>
+                <li>
+                  <p>
+                    <strong>Normalização forte</strong>: todo termo bem tipado do CoC possui forma normal, e
+  toda sequência de reduções a partir dele termina — não existem computações
+  infinitas. Como consequência, o CoC não é Turing-completo, mas é suficiente
+  para a matemática construtiva.</p>
+                  </li>
+                <li>
+                  <p>
+                    <strong>Consistência lógica</strong>: <code class="math inline">\bot</code> não é habitado no contexto vazio, ou seja,
+  não é possível provar <code class="math inline">\Pi\alpha{:}*.\,\alpha</code> sem hipóteses. Isso decorre
+  da normalização: um habitante fechado em forma normal de
+  <code class="math inline">\Pi\alpha{:}*.\,\alpha</code> teria a forma <code class="math inline">\lambda\alpha{:}*.\,t</code> com
+  <code class="math inline">t : \alpha</code> em forma normal no contexto <code class="math inline">\alpha : *</code>, e não há tal
+  <code class="math inline">t</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    <strong>Decidibilidade da verificação de tipos</strong>: dados <code class="math inline">\Gamma</code> e <code class="math inline">t</code>, é
+  decidível determinar se existe <code class="math inline">A</code> tal que <code class="math inline">\Gamma \vdash t : A</code>. O
+  algoritmo é dirigido pela sintaxe (inferindo tipos de baixo para cima) e
+  sua terminação depende da normalização forte, pois a regra (Conv) exige
+  comparar tipos por normalização.</p>
+                  </li>
+                </ul>
+              </section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Implementa______o-em-Haskell">
+                1.8.8. Implementação em Haskell</h2>
+              <p>
+                A pasta <code>haskell/src/CoC</code> contém um verificador de tipos para o CoC e um REPL
+(executado com <code>cabal run coc</code>) com modo de prova por táticas. Seus módulos
+seguem de perto a apresentação teórica.</p>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Implementa______o-em-Haskell--Sintaxe">
+                  1.8.8.1. Sintaxe</h3>
+                <p>
+                  O tipo <code>Term</code> reflete a gramática unificada, com um construtor extra para
+anotações de tipo <code class="math inline">(t : A)</code>. O contexto é uma lista de associação cujas
+entradas são hipóteses (<code>HasType</code>) ou definições (<code>HasDef</code>):</p>
+                <pre>data Sort = Star | Box
+
+data Term
+  = Sort Sort
+  | Var  String
+  | App  Term Term
+  | Lam  String Term Term   -- λx:A. t
+  | Pi   String Term Term   -- Πx:A. B
+  | Ann  Term Term          -- (t : A)
+
+data CtxEntry
+  = HasType Term            -- x : A
+  | HasDef  Term Term       -- x := t : A
+
+type Ctx = [(String, CtxEntry)]
+</pre></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Implementa______o-em-Haskell--Substitui______o-e-alfa-equival___ncia">
+                  1.8.8.2. Substituição e alfa-equivalência</h3>
+                <p>
+                  Diferentemente das implementações dos capítulos anteriores, o verificador do
+CoC trabalha diretamente com nomes. A substituição <code>subst x s t</code>, que computa
+<code class="math inline">t[x := s]</code>, evita captura renomeando o ligador quando ele ocorre livre em
+<code class="math inline">s</code>. A função <code>freshFor</code> gera um nome novo acrescentando apóstrofos:</p>
+                <pre>subst :: String -&gt; Term -&gt; Term -&gt; Term
+subst x s t = go t
+  where
+    fvs = freeVars s
+    go (Var y) | y == x    = s
+               | otherwise = Var y
+    go (Lam y a b)
+      | y == x             = Lam y (go a) b   -- x sombreada
+      | y `Set.member` fvs =
+          let y' = freshFor (fvs `Set.union` freeVars b
+                               `Set.union` Set.singleton x) y
+          in  Lam y' (go a) (go (subst y (Var y') b))
+      | otherwise          = Lam y (go a) (go b)
+    -- casos análogos para Pi, App, Ann e Sort
+</pre><p>
+                  A alfa-equivalência percorre os dois termos simultaneamente, associando a
+cada variável ligada a <strong>profundidade</strong> do seu ligador. Duas variáveis ligadas
+são iguais se foram ligadas na mesma profundidade; duas livres, se têm o mesmo
+nome — uma forma de comparar "à De Bruijn" sem converter os termos:</p>
+                <pre>alphaEq :: Term -&gt; Term -&gt; Bool
+alphaEq = go [] []
+  where
+    go e1 e2 (Var x) (Var y) =
+      case (lookup x e1, lookup y e2) of
+        (Just d1, Just d2) -&gt; d1 == d2
+        (Nothing, Nothing) -&gt; x == y
+        _                  -&gt; False
+    go e1 e2 (Lam x a1 b1) (Lam y a2 b2) =
+      let d = length e1
+      in  go e1 e2 a1 a2 && go ((x,d):e1) ((y,d):e2) b1 b2
+    -- ...
+</pre></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Implementa______o-em-Haskell--Redu______o">
+                  1.8.8.3. Redução</h3>
+                <p>
+                  O módulo <code>CoC.Reduce</code> implementa a WHNF, a forma normal e a igualdade
+definicional. Em <code>whnf</code>, uma variável com definição no contexto é desdobrada
+(delta) e uma aplicação cuja cabeça reduz a um <code class="math inline">\lambda</code> é contraída (beta);
+os demais termos já estão em WHNF:</p>
+                <pre>whnf :: Ctx -&gt; Term -&gt; Term
+whnf ctx (Var x) =
+  case lookupDef x ctx of
+    Just t  -&gt; whnf ctx t           -- delta
+    Nothing -&gt; Var x
+whnf ctx (App f a) =
+  case whnf ctx f of
+    Lam x _ body -&gt; whnf ctx (subst x a body)  -- beta
+    f'           -&gt; App f' a
+whnf ctx (Ann t _) = whnf ctx t
+whnf _   t         = t   -- Sort, Lam, Pi
+
+nf :: Ctx -&gt; Term -&gt; Term
+nf ctx t =
+  case whnf ctx t of
+    App f a    -&gt; App (nf ctx f) (nf ctx a)
+    Lam x ty b -&gt; Lam x (nf ctx ty) (nf (extendCtx x ty ctx) b)
+    Pi  x ty b -&gt; Pi  x (nf ctx ty) (nf (extendCtx x ty ctx) b)
+    t'         -&gt; t'
+
+betaEq :: Ctx -&gt; Term -&gt; Term -&gt; Bool
+betaEq ctx s t = alphaEq (nf ctx s) (nf ctx t)
+</pre><p>
+                  A função <code>nf</code> segue exatamente a descrição da forma normal completa: WHNF
+seguida da normalização recursiva dos subtermos. A igualdade definicional
+<code>betaEq</code> compara as formas normais módulo alfa-equivalência.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Implementa______o-em-Haskell--Verificador-de-tipos">
+                  1.8.8.4. Verificador de tipos</h3>
+                <p>
+                  O verificador (<code>CoC.Check</code>) é composto por três funções mutuamente
+recursivas: <code>infer</code> infere o tipo de um termo; <code>check</code> verifica que um termo
+tem um tipo esperado, <strong>a menos de igualdade definicional</strong> — é aqui que a regra
+(Conv) é implementada —; e <code>inferSort</code> infere o tipo de um termo e exige que
+ele seja um sort.</p>
+                <pre>infer :: Ctx -&gt; Term -&gt; Either String Term
+infer _   (Sort Star) = Right (Sort Box)                 -- (Ax)
+infer _   (Sort Box)  = Left "□ has no type"
+infer ctx (Var x)     =                                  -- (Var)/(Def)
+  case lookupType x ctx of
+    Just ty -&gt; Right ty
+    Nothing -&gt; Left $ "Variable not in scope: " ++ x
+infer ctx (App f a) = do                                 -- (App)
+  fTy &lt;- infer ctx f
+  case whnf ctx fTy of
+    Pi x dom cod -&gt; do
+      check ctx a dom
+      return (subst x a cod)
+    other -&gt; Left "Expected a function type"
+infer ctx (Lam x a body) = do                            -- (Lam)
+  _ &lt;- inferSort ctx a
+  b &lt;- infer (extendCtx x a ctx) body
+  return (Pi x a b)
+infer ctx (Pi x a b) = do                                -- (Pi)
+  s1 &lt;- inferSort ctx a
+  s2 &lt;- inferSort (extendCtx x a ctx) b
+  if validRule s1 s2 then return (Sort s2)
+  else Left "Invalid PTS rule"
+
+check :: Ctx -&gt; Term -&gt; Term -&gt; Either String ()
+check ctx t expected = do                                -- (Conv)
+  actual &lt;- infer ctx t
+  if betaEq ctx actual expected then Right ()
+  else Left "Type mismatch"
+
+inferSort :: Ctx -&gt; Term -&gt; Either String Sort
+inferSort ctx ty = do
+  k &lt;- infer ctx ty
+  case whnf ctx k of
+    Sort s -&gt; Right s
+    _      -&gt; Left "Expected a sort"
+</pre><p>
+                  Alguns detalhes merecem destaque. No caso da aplicação, o tipo da função é
+posto em WHNF antes de se verificar se é um <code class="math inline">\Pi</code>: o tipo pode ser, por
+exemplo, um nome definido (como <code>True</code>) ou uma aplicação de um operador de
+tipo, e precisa ser reduzido para expor o <code class="math inline">\Pi</code>. Como o CoC admite as quatro
+regras de <code class="math inline">\mathcal{R}</code>, a função <code>validRule</code> simplesmente devolve
+<code>True</code> para qualquer par de sorts; para obter outros vértices do cubo
+bastaria restringi-la (por exemplo, aceitar apenas <code>(Star, Star)</code> resultaria
+no STLC). Por fim, o caso (Lam) é uma versão algorítmica da regra: em vez de
+exigir a boa formação de todo o <code class="math inline">\Pi</code>, verifica que o domínio é um tipo e
+infere o tipo do corpo.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Implementa______o-em-Haskell--Codifica______es-pr___-carregadas">
+                  1.8.8.5. Codificações pré-carregadas</h3>
+                <p>
+                  O módulo <code>CoC.Encode</code> define as codificações de Church como funções Haskell
+que constroem termos, e um conjunto de definições (<code>builtins</code>) carregadas no
+contexto inicial do REPL, como <code>True</code>, <code>False</code>, <code>tt</code>, <code>exFalso</code>,
+<code>and_intro</code>, <code>and_fst</code>, <code>and_snd</code>, <code>or_inl</code> e <code>or_inr</code>. Por exemplo:</p>
+                <pre>-- A ∧ B  ≡  Πc:*. (A → B → c) → c
+andTy :: Term -&gt; Term -&gt; Term
+andTy a b =
+  Pi "c" (Sort Star)
+    (arr (arr a (arr b (Var "c"))) (Var "c"))
+
+-- ∃x:A. B  ≡  Πc:*. (Πx:A. B → c) → c
+existsTy :: String -&gt; Term -&gt; Term -&gt; Term
+existsTy x a b =
+  Pi "c" (Sort Star)
+    (arr (Pi x a (arr b (Var "c"))) (Var "c"))
+</pre><p>
+                  em que <code>arr a b = Pi "_" a b</code> constrói o tipo função não dependente.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Implementa______o-em-Haskell--REPL-e-t___ticas">
+                  1.8.8.6. REPL e táticas</h3>
+                <p>
+                  O REPL aceita comandos para definir nomes (<code>:def</code>), verificar tipos
+(<code>:check</code>), normalizar termos (<code>:eval</code>) e reduzir à WHNF (<code>:whnf</code>):</p>
+                <pre>coc&gt; \(a:*)(x:a). x
+λa. λx. x : Πa:*. a → a
+
+coc&gt; :def id := \(a:*)(x:a). x
+id : Πa:*. a → a
+
+coc&gt; :eval id * (\(x:*). x)
+  Value: λx. x
+  Type:  * → *
+</pre><p>
+                  O modo de prova reutiliza a arquitetura do capítulo anterior: um estado de
+prova é uma lista de objetivos, cada um com seu contexto local e o tipo a ser
+habitado, e uma função <code>assemble</code> que monta o termo final; todas as táticas são
+construídas pelo combinador <code>refine</code>. A diferença é que agora tipos podem
+conter computação, e as táticas precisam reduzir o objetivo (com <code>whnf</code>) e
+comparar tipos com <code>betaEq</code> em vez de igualdade sintática. A tática <code>intro</code>,
+por exemplo, aceita qualquer objetivo cuja WHNF seja um <code class="math inline">\Pi</code> e substitui a
+variável ligada pelo nome escolhido no contradomínio:</p>
+                <pre>introTactic :: String -&gt; ProofState -&gt; Either String ProofState
+introTactic x = refine $ \g -&gt;
+  case whnf (cocCtx g) (goalTy g) of
+    Pi binder dom cod -&gt;
+      let cod'    = subst binder (Var x) cod
+          ctx'    = extendCtx x dom (cocCtx g)
+          newGoal = g { cocCtx = ctx', goalTy = cod' }
+      in  Right ([newGoal], \[t] -&gt; Lam x dom t)
+    other -&gt; Left "intro: goal is not a Π-type"
+</pre><p>
+                  Como os conectivos são codificados, táticas como <code>split</code>, <code>left</code>, <code>right</code> e
+<code>exists</code> precisam <strong>reconhecer</strong> a forma da codificação no objetivo. A tática
+<code>split</code>, por exemplo, usa <code>matchAnd</code> para verificar se o objetivo tem a forma
+<code class="math inline">\Pi c{:}*.\,(A \to B \to c) \to c</code>, abre os objetivos <code class="math inline">A</code> e <code class="math inline">B</code> e
+constrói o termo <code class="math inline">\lambda c{:}*.\,\lambda f{:}A \to B \to c.\,f\;h_A\;h_B</code>:</p>
+                <pre>splitTactic = refine $ \g -&gt;
+  case matchAnd (cocCtx g) (goalTy g) of
+    Nothing     -&gt; Left "split: goal does not look like A ∧ B"
+    Just (a, b) -&gt;
+      let comb [ha, hb] =
+            Lam "c" (Sort Star)
+              (Lam "f" (Pi "_" a (Pi "_" b (Var "c")))
+                (App (App (Var "f") ha) hb))
+      in  Right ([g { goalTy = a }, g { goalTy = b }], comb)
+</pre><p>
+                  Analogamente, <code>exists t</code> reconhece a codificação do existencial, troca o
+objetivo <code class="math inline">\exists x{:}A.\,B</code> por <code class="math inline">B[x := t]</code> e constrói
+<code class="math inline">\lambda c.\,\lambda k.\,k\;t\;h</code>. A tabela abaixo resume as táticas
+disponíveis:</p>
+                <table class="tabular"><thead><tr><th><p>
+                          Tática</p>
+                        </th><th><p>
+                          Descrição</p>
+                        </th></tr></thead><tr><td><p>
+                        <code>intro x</code></p>
+                      </td><td><p>
+                        introduz o ligador <code class="math inline">\Pi</code>/<code class="math inline">\to</code> mais externo como hipótese <code>x</code></p>
+                      </td></tr><tr><td><p>
+                        <code>introType x</code></p>
+                      </td><td><p>
+                        introduz um ligador <code class="math inline">\Pi x{:}*</code> como variável de tipo <code>x</code></p>
+                      </td></tr><tr><td><p>
+                        <code>apply h</code></p>
+                      </td><td><p>
+                        aplica <code>h</code> ao objetivo, abrindo um subobjetivo por argumento</p>
+                      </td></tr><tr><td><p>
+                        <code>exact t</code></p>
+                      </td><td><p>
+                        fecha o objetivo com o termo <code>t</code></p>
+                      </td></tr><tr><td><p>
+                        <code>assumption</code></p>
+                      </td><td><p>
+                        fecha o objetivo com uma hipótese definicionalmente igual</p>
+                      </td></tr><tr><td><p>
+                        <code>split</code></p>
+                      </td><td><p>
+                        prova <code class="math inline">A \wedge B</code> a partir de provas de <code class="math inline">A</code> e <code class="math inline">B</code></p>
+                      </td></tr><tr><td><p>
+                        <code>left</code>, <code>right</code></p>
+                      </td><td><p>
+                        prova <code class="math inline">A \vee B</code> por um dos ramos</p>
+                      </td></tr><tr><td><p>
+                        <code>exists t</code></p>
+                      </td><td><p>
+                        prova <code class="math inline">\exists x{:}A.\,B</code> com testemunha <code>t</code></p>
+                      </td></tr><tr><td><p>
+                        <code>unfold nome</code></p>
+                      </td><td><p>
+                        desdobra a definição de <code>nome</code> no objetivo (delta)</p>
+                      </td></tr><tr><td><p>
+                        <code>trivial</code></p>
+                      </td><td><p>
+                        fecha um objetivo <code class="math inline">\top</code></p>
+                      </td></tr><tr><td><p>
+                        <code>absurd h</code></p>
+                      </td><td><p>
+                        fecha qualquer objetivo usando <code class="math inline">h : \bot</code></p>
+                      </td></tr></table><p>
+                  Uma sessão de prova de <code class="math inline">\forall a\, b{:}*.\; a \wedge b \to a</code>, com a
+conjunção escrita explicitamente pela sua codificação, ilustra o uso de
+<code>introType</code>, <code>intro</code> e <code>apply</code>:</p>
+                <pre>coc&gt; proof ∀(a:*)∀(b:*). (∀(c:*).(a-&gt;b-&gt;c)-&gt;c) -&gt; a
+coc[1]&gt; introType a
+coc[1]&gt; introType b
+coc[1]&gt; intro h
+coc[1]&gt; apply h
+coc[2]&gt; intro ha
+coc[1]&gt; intro hb
+coc[1]&gt; assumption
+coc[0]&gt; :qed
+Proof complete!
+</pre><p>
+                  Após as introduções, o objetivo é <code class="math inline">a</code> e a hipótese é
+<code class="math inline">h : \Pi c{:}*.\,(a \to b \to c) \to c</code>. A ideia de <code>apply h</code> é usar a
+hipótese com a conclusão <code class="math inline">c</code> instanciada pelo próprio objetivo <code class="math inline">a</code>,
+restando provar <code class="math inline">a \to b \to a</code>, o que se faz introduzindo <code class="math inline">ha</code> e <code class="math inline">hb</code> e
+usando <code>assumption</code>. O termo construído é essencialmente
+<code class="math inline">\lambda a\,b\,h.\,h\;a\;(\lambda ha\,hb.\,ha)</code>, isto é, o <code>and_fst</code> das
+codificações. (Para isso, <code>apply</code> decompõe o tipo de <code class="math inline">h</code> com a função
+<code>unfoldPi</code>, que percorre a sequência de <code class="math inline">\Pi</code> em WHNF coletando os tipos dos
+argumentos e a conclusão, e compara a conclusão com o objetivo usando
+<code>betaEq</code>.)</p>
+                <p>
+                  A mesma prova, em Lean, sobre a conjunção codificada <code>CAnd</code>:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-31609">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3" data-verso-hover="18">a</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5" data-verso-hover="18">b</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___CAnd" title="Definition of example"><span class="const token" data-binding="const-Cap07.CAnd" data-verso-hover="205">CAnd</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3" data-verso-hover="18">a</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.5" data-verso-hover="18">b</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.3" data-verso-hover="18">a</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-9212821646779672508-31653-31655-72"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.byTactic-31653" data-verso-hover="42">by</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-9212821646779672508-31653-31655-72"><span class="tactic-state"><span class="goal"><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.40" data-verso-hover="18">a</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.42" data-verso-hover="18">b</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">),</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap07/#Cap07___CAnd" title="Definition of example"><span class="const token" data-binding="const-Cap07.CAnd" data-verso-hover="205">CAnd</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.40" data-verso-hover="18">a</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.42" data-verso-hover="18">b</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.40" data-verso-hover="18">a</span></span></span></span></span></span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.intro-31658" data-verso-hover="150">intro</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.14" data-verso-hover="18">a</span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-9423436645732076976-31666-31667-74"><span class="var token" data-binding="var-_uniq.17" data-verso-hover="18">b</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-9423436645732076976-31666-31667-74"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.14" data-verso-hover="18">a</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.17" data-verso-hover="18">b</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"></span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><a href="/notas/logica/parte-i/cap07/#Cap07___CAnd" title="Definition of example"><span class="const token" data-binding="const-Cap07.CAnd" data-verso-hover="205">CAnd</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.14" data-verso-hover="18">a</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.17" data-verso-hover="18">b</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.14" data-verso-hover="18">a</span></span></span></span></span></span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-7541810360743529268-31668-31669-76"><span class="var token" data-binding="var-_uniq.20" data-verso-hover="229">h</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-7541810360743529268-31668-31669-76"><span class="tactic-state"><span class="goal"><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.14" data-verso-hover="18">a</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.17" data-verso-hover="18">b</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.20" data-verso-hover="229">h</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><a href="/notas/logica/parte-i/cap07/#Cap07___CAnd" title="Definition of example"><span class="const token" data-binding="const-Cap07.CAnd" data-verso-hover="205">CAnd</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.14" data-verso-hover="18">a</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.17" data-verso-hover="18">b</span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.14" data-verso-hover="18">a</span><span class="inter-text"></span></span></span></span></span></span><span class="inter-text">
+  </span><span class="tactic"><label for="tactic-state-11425323556567621396-31672-31679-78"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.apply-31672" data-verso-hover="153">apply</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.20" data-verso-hover="229">h</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-11425323556567621396-31672-31679-78"><span class="tactic-state"><span class="goal"><span class="labeled-case" checked="checked"><label class="case-label"><input type="checkbox" id="--verso-unique-79" checked="checked"><span for="--verso-unique-79" class="goal-name">a</span></label><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.14" data-verso-hover="18">a</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.17" data-verso-hover="18">b</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.20" data-verso-hover="229">h</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><a href="/notas/logica/parte-i/cap07/#Cap07___CAnd" title="Definition of example"><span class="const token" data-binding="const-Cap07.CAnd" data-verso-hover="205">CAnd</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.14" data-verso-hover="18">a</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.17" data-verso-hover="18">b</span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.14" data-verso-hover="18">a</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.17" data-verso-hover="18">b</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.14" data-verso-hover="18">a</span></span></span></span></span></span></span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.intro-31682" data-verso-hover="150">intro</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.27" data-verso-hover="230">ha</span><span class="inter-text"> </span><span class="tactic"><label for="tactic-state-10322620929875936751-31691-31692-80"><span class="unknown token" data-binding="">_</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-10322620929875936751-31691-31692-80"><span class="tactic-state"><span class="goal"><span class="labeled-case" checked="checked"><label class="case-label"><input type="checkbox" id="--verso-unique-81" checked="checked"><span for="--verso-unique-81" class="goal-name">a</span></label><span class="hypotheses"><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.14" data-verso-hover="18">a</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.17" data-verso-hover="18">b</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.20" data-verso-hover="229">h</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><a href="/notas/logica/parte-i/cap07/#Cap07___CAnd" title="Definition of example"><span class="const token" data-binding="const-Cap07.CAnd" data-verso-hover="205">CAnd</span></a><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.14" data-verso-hover="18">a</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.17" data-verso-hover="18">b</span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.27" data-verso-hover="230">ha</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.14" data-verso-hover="18">a</span><span class="inter-text"></span></span></span><span class="hypothesis"><span class="name"><span class="var token" data-binding="var-_uniq.30" data-verso-hover="231">a✝</span></span><span class="colon">:</span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.17" data-verso-hover="18">b</span><span class="inter-text"></span></span></span></span><span class="conclusion"><span class="prefix">⊢ </span><span class="type"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.14" data-verso-hover="18">a</span><span class="inter-text"></span></span></span></span></span></span></span><span class="inter-text">
+  </span><span class="tactic"><label for="tactic-state-7-31695-31703-82"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Tactic.exact-31695" data-verso-hover="160">exact</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.27" data-verso-hover="230">ha</span></label><input type="checkbox" class="tactic-toggle" id="tactic-state-7-31695-31703-82"><span class="tactic-state">All goals completed! 🐙</span></span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.end-31705" data-verso-hover="15">end</span><span class="inter-text"> </span><span class="unknown token" data-binding="">Cap07</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code></section>
+              </section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--O-C___lculo-de-Constru______es--Exerc___cios">
+                1.8.9. Exercícios</h2>
+              <ol start="1">
+                <li>
+                  <p>
+                    Para cada sistema do cubo de Barendregt, dê o conjunto <code class="math inline">\mathcal{R}</code> de
+   regras e um exemplo de termo tipável nele mas não no sistema imediatamente
+   abaixo.</p>
+                  </li>
+                <li>
+                  <p>
+                    Construa a derivação completa de
+   <code class="math inline">\vdash \lambda\alpha{:}*.\,\lambda\beta{:}*.\,\lambda x{:}\alpha.\,\lambda y{:}\beta.\,x : \Pi\alpha{:}*.\,\Pi\beta{:}*.\,\alpha \to \beta \to \alpha</code>,
+   indicando qual regra de <code class="math inline">\mathcal{R}</code> é usada em cada aplicação de (Pi).</p>
+                  </li>
+                <li>
+                  <p>
+                    Mostre que <code class="math inline">\lambda\alpha{:}*.\,\Pi\beta{:}*.\,\alpha \to \beta : * \to *</code>
+   e explique por que esse termo não é tipável em <code class="math inline">\lambda 2</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Reduza à WHNF e à forma normal o termo
+   <code class="math inline">(\lambda f{:}* \to *.\,\lambda\alpha{:}*.\,f\;(f\;\alpha))\;(\lambda\beta{:}*.\,\beta \to \beta)</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Escreva, na codificação de Church do CoC, termos para as provas de:
+   (a) <code class="math inline">A \wedge B \to B \wedge A</code>;
+   (b) <code class="math inline">A \vee B \to B \vee A</code>;
+   (c) <code class="math inline">(\exists x{:}A.\,P\;x) \to \neg\,\Pi x{:}A.\,\neg P\;x</code>.
+   Verifique suas respostas no REPL Haskell e em Lean, com as definições
+   <code>CAnd</code>, <code>COr</code> e <code>CEx</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Prove em Lean que <code>COr A B ↔ A ∨ B</code> e que <code>CFalse ↔ False</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Defina em Lean a codificação impredicativa da igualdade de Leibniz,
+   <code>LEq a b := ∀ P : α → Prop, P a → P b</code>, e prove que ela é reflexiva,
+   simétrica e transitiva.</p>
+                  </li>
+                <li>
+                  <p>
+                    Modifique a função <code>validRule</code> da implementação Haskell para obter o Sistema
+   F (<code class="math inline">\lambda 2</code>). Quais das definições em <code>builtins</code> continuam tipáveis?</p>
+                  </li>
+                <li>
+                  <p>
+                    Implemente no REPL Haskell uma tática <code>destruct h h1 h2</code> que, dada uma
+   hipótese <code class="math inline">h : A \wedge B</code> (codificada), produza as hipóteses <code class="math inline">h_1 : A</code> e
+   <code class="math inline">h_2 : B</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Explique por que a consistência do CoC depende da normalização forte.
+    O que aconteceria se acrescentássemos o axioma <code class="math inline">\square : \square</code>
+    (ou, equivalentemente, <code class="math inline">* : *</code>)? Pesquise sobre o paradoxo de Girard.
+</p>
+                  </li>
+                </ol>
+              </section>
+            </section>
+          <nav class="prev-next-buttons">
+            <a class="local-button active" href="/notas/logica/parte-i/cap06/#cap-06" rel="prev" title="1.7. Lógica de Predicados"><span class="arrow">←</span><span class="where">1.7. Lógica de Predicados</span></a><a class="local-button active" href="/notas/logica/parte-ii/#parte-ii" rel="next" title="2. Parte II — Programação e Provas em Lean"><span class="where">2. Parte II — Programação e Provas em Lean</span><span class="arrow">→</span></a></nav>
+          </div>
+</div>

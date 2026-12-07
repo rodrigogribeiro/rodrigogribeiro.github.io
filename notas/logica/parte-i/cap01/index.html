@@ -1,0 +1,531 @@
+---
+layout: page
+title: "1.2. Revisão de Programação Funcional"
+permalink: /notas/logica/parte-i/cap01/
+lang: pt-BR
+alt_url: /notes/logic/part-i/ch01/
+render_with_liquid: false
+toc:
+  sidebar: left
+---
+<link rel="stylesheet" href="/notas/logica/verso-vars.css">
+<link rel="stylesheet" href="/notas/logica/verso-site.css">
+<link rel="stylesheet" href="/notas/logica/-verso-data/tippy-border.css">
+<link rel="stylesheet" href="/notas/logica/-verso-data/katex/katex.css">
+<script src="/notas/logica/-verso-data/katex/katex.js"></script>
+<script src="/notas/logica/-verso-data/katex/math.js"></script>
+<script src="/notas/logica/-verso-data/popper.min.js"></script>
+<script src="/notas/logica/-verso-data/tippy-bundle.umd.min.js"></script>
+<script src="/notas/logica/verso-hovers.js"></script>
+<div class="verso">
+<p class="verso-contents-link"><a href="/notas/logica/">↑ Sumário</a></p>
+<div class="content-wrapper">
+          <nav class="prev-next-buttons">
+            <a class="local-button active" href="/notas/logica/parte-i/cap00/#cap-00" rel="prev" title="1.1. Introdução"><span class="arrow">←</span><span class="where">1.1. Introdução</span></a><a class="local-button active" href="/notas/logica/parte-i/cap02/#cap-02" rel="next" title="1.3. Lógica Proposicional: Intuicionismo e Dedução Natural"><span class="where">1.3. Lógica Proposicional: Intuicionismo e Dedução Natural</span><span class="arrow">→</span></a></nav>
+          <section>
+            
+            <p>
+              Antes de estudarmos lógica e assistentes de provas, vamos revisar alguns
+conceitos de programação funcional usando a linguagem Haskell. Há dois
+objetivos neste capítulo. O primeiro é relembrar a forma de programar com
+tipos de dados algébricos, casamento de padrão e funções de alta ordem, que
+serão usados intensamente em Lean. O segundo é apresentar, de forma ainda
+informal, as noções de <em>sistema de tipos</em> e sua relação com a <em>lógica</em> — a
+ideia de que tipos podem ser lidos como proposições e programas como
+demonstrações. Essa ideia será o fio condutor de todo o curso.</p>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Haskell">
+                1.2.1. Haskell</h2>
+              <p>
+                Haskell é uma linguagem funcional <em>estaticamente tipada</em> e com <em>avaliação não
+estrita</em> (preguiçosa). Neste capítulo, a característica que mais nos interessa
+é a primeira.</p>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Haskell--Tipagem-est___tica">
+                  1.2.1.1. Tipagem estática</h3>
+                <p>
+                  Dizer que Haskell é estaticamente tipada significa que toda expressão possui
+um tipo associado, determinado em tempo de compilação. Programas que não
+respeitam os tipos são rejeitados antes de serem executados. Considere a
+seguinte definição:</p>
+                <pre>wacky = not '1'
+</pre><p>
+                  O compilador rejeita esse código com a mensagem:</p>
+                <pre>• Couldn't match expected type ‘Bool’ with actual type ‘Char’
+    • In the expression: not '1'
+      In an equation for ‘wacky’: wacky = not '1'
+   |
+36 | wacky = not '1'
+   |         ^^^^^^
+</pre><p>
+                  O motivo do erro é que a função <code>not</code> possui o tipo <code>Bool -&gt; Bool</code>, enquanto o
+literal <code>'1'</code> possui o tipo <code>Char</code>. Logo, não é possível aplicar <code>not</code> a <code>'1'</code>:
+o tipo do argumento não corresponde ao tipo esperado pela função. O lema
+associado a sistemas de tipos estáticos, cunhado por Robin Milner, resume essa
+filosofia: <em>"Well-typed programs cannot go wrong!"</em> — programas bem tipados não
+cometem certos erros durante a execução.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Haskell--Tipos-b___sicos___-listas-e-tuplas">
+                  1.2.1.2. Tipos básicos, listas e tuplas</h3>
+                <p>
+                  Haskell oferece os tipos primitivos usuais: <code>Int</code> (com valores como <code>0</code>, <code>1</code>,
+<code>-3</code>), <code>Char</code> (como <code>'a'</code> e <code>'1'</code>) e tipos de ponto flutuante (<code>Float</code> e
+<code>Double</code>). A partir deles, podemos construir tipos compostos. Listas são
+sequências homogêneas de elementos:</p>
+                <pre>empty :: [a]
+empty = []
+
+oneTwo :: [Int]
+oneTwo = [1, 2]
+</pre><p>
+                  Observe que o tipo de <code>empty</code> é <code>[a]</code>: a lista vazia é uma lista de elementos
+de <em>qualquer</em> tipo <code>a</code>. Tuplas agrupam um número fixo de valores, possivelmente
+de tipos diferentes. O caso degenerado é a tupla vazia <code>()</code>, cujo único valor é
+também escrito <code>()</code>:</p>
+                <pre>p0 :: ()
+p0 = ()
+
+p2 :: (Int, Char)
+p2 = (0, 'a')
+
+p3 :: (Int, Bool, String)
+p3 = (-1, False, "")
+</pre></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Haskell--Fun______es-e-tipos-de-dados">
+                  1.2.1.3. Funções e tipos de dados</h3>
+                <p>
+                  Funções são declaradas por equações, normalmente precedidas de sua assinatura
+de tipo:</p>
+                <pre>add2 :: Int -&gt; Int
+add2 n = n + 2
+</pre><p>
+                  Novos tipos são introduzidos com a palavra reservada <code>data</code>, que lista os
+<em>construtores</em> do tipo e os argumentos de cada um. O tipo abaixo representa
+pares, e é parametrizado pelos tipos <code>a</code> e <code>b</code> de suas componentes:</p>
+                <pre>data Pair a b = MkPair a b
+
+sample :: Pair Int Bool
+sample = MkPair 1 True
+</pre></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Haskell--Fun______es-de-alta-ordem">
+                  1.2.1.4. Funções de alta ordem</h3>
+                <p>
+                  Haskell é uma linguagem funcional: funções são objetos de primeira classe,
+podendo ser passadas como argumento, retornadas como resultado e armazenadas
+em estruturas de dados. O exemplo clássico é a função <code>map</code>, que aplica uma
+função a cada elemento de uma lista:</p>
+                <pre>map :: (a -&gt; b) -&gt; [a] -&gt; [b]
+map _ [] = []
+map f (x : xs) = f x : map f xs
+</pre><p>
+                  Usando <code>map</code> e a aplicação parcial do operador de multiplicação, podemos
+definir uma função que dobra todos os elementos de uma lista:</p>
+                <pre>doubleAll :: [Int] -&gt; [Int]
+doubleAll = map (* 2)
+</pre><pre>$&gt; doubleAll [1,2,3]
+[2,4,6]
+</pre></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Haskell--Tipos-recursivos-e-casamento-de-padr___o">
+                  1.2.1.5. Tipos recursivos e casamento de padrão</h3>
+                <p>
+                  Tipos de dados podem ser recursivos, isto é, construtores podem receber
+argumentos do próprio tipo sendo definido. Árvores binárias são o exemplo
+típico:</p>
+                <pre>data Tree a
+   = Leaf
+   | Node a (Tree a) (Tree a)
+</pre><p>
+                  Uma árvore é ou uma folha vazia (<code>Leaf</code>) ou um nó contendo um valor e duas
+subárvores. A árvore cuja raiz é 3, com filho esquerdo 4 (que por sua vez tem
+os filhos 3 e 1) e filho direito 1, e em que o nó 3 do segundo nível possui os
+filhos 5 e 2, é representada por:</p>
+                <pre>tree :: Tree Int
+tree = Node 3 (Node 4 (Node 3 (Node 5 Leaf Leaf)
+                              (Node 2 Leaf Leaf))
+                      (Node 1 Leaf Leaf))
+              (Node 1 Leaf Leaf)
+</pre><p>
+                  Funções sobre tipos recursivos são naturalmente definidas por recursão e
+<em>casamento de padrão</em>: há uma equação para cada construtor. A altura de uma
+árvore é zero para a folha e, para um nó, um mais a maior das alturas das
+subárvores:</p>
+                <pre>height :: Tree a -&gt; Int
+height Leaf = 0
+height (Node _ l r) = 1 + max (height l)
+                              (height r)
+</pre></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Haskell--Polimorfismo-e-infer___ncia">
+                  1.2.1.6. Polimorfismo e inferência</h3>
+                <p>
+                  Os tipos de <code>empty</code>, <code>map</code> e <code>height</code> mencionam variáveis de tipo (<code>a</code>, <code>b</code>).
+Haskell provê suporte ao chamado <em>polimorfismo paramétrico</em>: uma mesma
+definição funciona uniformemente para qualquer instanciação dessas variáveis.
+Adicionalmente, compiladores Haskell realizam <em>inferência de tipos</em>, permitindo
+omitir a maioria das anotações de tipos: o compilador é capaz de deduzir, por
+exemplo, que <code>height</code> tem tipo <code>Tree a -&gt; Int</code> sem que o programador o
+informe.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Exemplo___-um-interpretador-tipado">
+                1.2.2. Exemplo: um interpretador tipado</h2>
+              <p>
+                Para consolidar esses conceitos, vamos implementar um interpretador para uma
+pequena linguagem de expressões. O interpretador será formado por dois
+componentes: um algoritmo para calcular o <em>tipo</em> de uma expressão (um
+verificador de tipos) e um algoritmo para <em>executá-la</em>. Além de exercitar
+Haskell, este exemplo servirá de base para entendermos o funcionamento de
+assistentes de provas como Lean: em essência, o núcleo de Lean é também um
+verificador de tipos, apenas para uma linguagem muito mais expressiva.</p>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Exemplo___-um-interpretador-tipado--Sintaxe">
+                  1.2.2.1. Sintaxe</h3>
+                <p>
+                  A linguagem considerada possui números, constantes booleanas, adição, teste
+de igualdade e expressões condicionais. Sua gramática é:
+<code class="math display">\begin{array}{lcl} e & \to & n \\ & \mid & \textit{true} \\ & \mid & \textit{false} \\ & \mid & e + e \\ & \mid & e == e \\ & \mid & \textrm{if } e \textrm{ then } e \textrm{ else } e \end{array}</code></p>
+                <p>
+                  Representamos a árvore de sintaxe abstrata (AST) por um tipo de dados com um
+construtor para cada alternativa da gramática:</p>
+                <pre>data Exp
+  = ENum Int
+  | ETrue | EFalse
+  | EAdd Exp Exp
+  | EEq Exp Exp
+  | EIf Exp Exp Exp
+</pre><p>
+                  De acordo com essa representação, o programa <code>if 1 == 3 then 2 else 5</code> é
+representado por:</p>
+                <pre>ex1 :: Exp
+ex1 = EIf (EEq (ENum 1) (ENum 3))
+          (ENum 2)
+          (ENum 5)
+</pre></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Exemplo___-um-interpretador-tipado--Sistema-de-tipos">
+                  1.2.2.2. Sistema de tipos</h3>
+                <p>
+                  Nem toda expressão sintaticamente válida possui significado. Considere a
+expressão <code>true + 2</code>: não há resultado sensato para somar um booleano a um
+número. Para descartar tais expressões <em>antes</em> de executá-las, vamos
+classificá-las utilizando tipos. Nossa linguagem possui apenas dois tipos:
+<code class="math display">\tau \to \textrm{int} \mid \textrm{bool}</code></p>
+                <p>
+                  representados em Haskell por:</p>
+                <pre>data Ty = INT | BOOL deriving Eq
+</pre><p>
+                  O sistema de tipos é definido por <em>regras de inferência</em>. Cada regra tem a
+forma de uma fração: acima da linha ficam as <em>premissas</em> e abaixo a
+<em>conclusão</em>. Lemos uma regra como "se as premissas valem, então a conclusão
+vale". Regras sem premissas são <em>axiomas</em>. Constantes possuem tipos fixos:
+<code class="math display">\frac{}{n : \textrm{int}} \qquad \frac{}{\textit{true} : \textrm{bool}} \qquad \frac{}{\textit{false} : \textrm{bool}}</code></p>
+                <p>
+                  A adição exige dois inteiros; a igualdade exige dois operandos de um mesmo
+tipo <code class="math inline">\tau</code> qualquer e produz um booleano:
+<code class="math display">\frac{e_1 : \textrm{int} \quad e_2 : \textrm{int}}{e_1 + e_2 : \textrm{int}} \qquad \frac{e_1 : \tau \quad e_2 : \tau}{e_1 == e_2 : \textrm{bool}}</code></p>
+                <p>
+                  Por fim, o condicional exige que a condição seja booleana e que os dois ramos
+tenham o mesmo tipo, que será o tipo da expressão inteira:
+<code class="math display">\frac{e_1 : \textrm{bool} \quad e_2 : \tau \quad e_3 : \tau}{\textrm{if } e_1 \textrm{ then } e_2 \textrm{ else } e_3 : \tau}</code></p>
+                <p>
+                  Para mostrar que uma expressão é bem tipada, construímos uma <em>derivação</em>: uma
+árvore de aplicações de regras cuja raiz é o julgamento desejado e cujas folhas
+são axiomas. Por exemplo, a expressão <code>if 1 == 3 then 5 else 3</code> é bem tipada,
+como atesta a derivação:
+<code class="math display">\dfrac{\dfrac{\dfrac{}{1 : \textrm{int}} \quad \dfrac{}{3 : \textrm{int}}}{1 == 3 : \textrm{bool}} \quad \dfrac{}{5 : \textrm{int}} \quad \dfrac{}{3 : \textrm{int}}}{\textrm{if } 1 == 3 \textrm{ then } 5 \textrm{ else } 3 : \textrm{int}}</code></p>
+                <p>
+                  Já para <code>true + 2</code> não existe derivação: a única regra cuja conclusão tem a
+forma <code class="math inline">e_1 + e_2 : \tau</code> exige <code class="math inline">\textit{true} : \textrm{int}</code>, que não é
+derivável.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Exemplo___-um-interpretador-tipado--Verificador-de-tipos">
+                  1.2.2.3. Verificador de tipos</h3>
+                <p>
+                  O sistema de tipos acima é <em>dirigido pela sintaxe</em>: para cada forma de
+expressão há exatamente uma regra aplicável. Isso permite transformá-lo
+diretamente em um algoritmo. A função <code>tc</code> recebe uma expressão e retorna
+<code>Just t</code> caso ela tenha tipo <code>t</code>, ou <code>Nothing</code> caso seja mal tipada. Usamos a
+notação <code>do</code> da mônada <code>Maybe</code> para propagar falhas automaticamente:</p>
+                <pre>tc :: Exp -&gt; Maybe Ty
+tc (ENum _) = return INT
+tc ETrue    = return BOOL
+tc EFalse   = return BOOL
+tc (EAdd e1 e2) = do
+  t1 &lt;- tc e1
+  t2 &lt;- tc e2
+  case (t1, t2) of
+    (INT, INT) -&gt; return INT
+    _ -&gt; fail "type error"
+tc (EEq e1 e2) = do
+  t1 &lt;- tc e1
+  t2 &lt;- tc e2
+  if t1 == t2 then return BOOL
+  else fail "type error"
+tc (EIf e1 e2 e3) = do
+  t1 &lt;- tc e1
+  t2 &lt;- tc e2
+  t3 &lt;- tc e3
+  if t1 == BOOL && t2 == t3 then return t2
+  else fail "type error"
+</pre><p>
+                  Observe a correspondência direta entre cada equação de <code>tc</code> e a regra de
+inferência correspondente: as chamadas recursivas verificam as premissas e o
+teste final verifica as restrições entre os tipos. Na mônada <code>Maybe</code>, <code>fail</code>
+produz <code>Nothing</code>.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Exemplo___-um-interpretador-tipado--Interpretador">
+                  1.2.2.4. Interpretador</h3>
+                <p>
+                  Para implementar o interpretador, precisamos de um tipo para representar os
+<em>valores</em> (resultados) das expressões:</p>
+                <pre>data Val = VInt Int | VBool Bool deriving Eq
+</pre><p>
+                  Algumas funções auxiliares simplificam a definição. A soma só faz sentido
+sobre inteiros; a comparação, sobre valores de mesma natureza; e precisamos
+testar se um valor é o booleano verdadeiro:</p>
+                <pre>addVal :: Val -&gt; Val -&gt; Maybe Val
+addVal (VInt n1) (VInt n2) = return $ VInt (n1 + n2)
+addVal _ _ = Nothing
+
+eqVal :: Val -&gt; Val -&gt; Maybe Val
+eqVal (VInt n1) (VInt n2)   = return $ VBool (n1 == n2)
+eqVal (VBool b1) (VBool b2) = return $ VBool (b1 == b2)
+eqVal _ _ = Nothing
+
+valTrue :: Val -&gt; Bool
+valTrue v = v == VBool True
+</pre><p>
+                  O interpretador propriamente dito avalia recursivamente as subexpressões e
+combina os resultados:</p>
+                <pre>interp :: Exp -&gt; Maybe Val
+interp (ENum n) = return (VInt n)
+interp ETrue    = return (VBool True)
+interp EFalse   = return (VBool False)
+interp (EAdd e1 e2) = do
+  v1 &lt;- interp e1
+  v2 &lt;- interp e2
+  addVal v1 v2
+interp (EEq e1 e2) = do
+  v1 &lt;- interp e1
+  v2 &lt;- interp e2
+  eqVal v1 v2
+interp (EIf e1 e2 e3) = do
+  v1 &lt;- interp e1
+  if valTrue v1 then interp e2
+  else interp e3
+</pre><p>
+                  Note que o interpretador ainda precisa lidar com falhas (<code>Nothing</code>) nos casos
+em que os valores não são do formato esperado. Uma propriedade fundamental que
+esperamos — e que poderemos <em>demonstrar</em> quando tivermos as ferramentas
+adequadas — é a <em>segurança de tipos</em>: se <code>tc e = Just t</code>, então <code>interp e</code>
+nunca falha e produz um valor do tipo <code>t</code>. Isso é exatamente o lema de Milner
+mencionado acima. Isso conclui o nosso exemplo inicial de um interpretador.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Tipos-e-L___gica">
+                1.2.3. Tipos e Lógica</h2>
+              <p>
+                O sistema de tipos de Haskell é suficientemente expressivo para representar
+fatos simples da lógica proposicional. De maneira intuitiva, podemos entender
+tipos polimórficos formados apenas por variáveis e pelo construtor de funções
+<code>-&gt;</code> como fórmulas da lógica proposicional construídas apenas com a
+implicação: as variáveis de tipo fazem o papel das proposições atômicas e <code>-&gt;</code>
+o papel de <code class="math inline">\to</code>.</p>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Tipos-e-L___gica--Um-exemplo">
+                  1.2.3.1. Um exemplo</h3>
+                <p>
+                  A seguinte fórmula é uma tautologia da lógica proposicional:
+<code class="math display">(B \to C) \to (A \to B) \to (A \to C)</code></p>
+                <p>
+                  Ela pode ser provada pelo seguinte argumento informal:</p>
+                <ul>
+                  <li>
+                    <p>
+                      Suponha que <code class="math inline">B \to C</code> e que <code class="math inline">A \to B</code>. Suponha também que <code class="math inline">A</code>.</p>
+                    </li>
+                  <li>
+                    <p>
+                      Como <code class="math inline">A \to B</code> e <code class="math inline">A</code>, temos que <code class="math inline">B</code>.</p>
+                    </li>
+                  <li>
+                    <p>
+                      Como <code class="math inline">B \to C</code> e <code class="math inline">B</code>, temos que <code class="math inline">C</code>.</p>
+                    </li>
+                  <li>
+                    <p>
+                      Portanto, <code class="math inline">A \to C</code>.</p>
+                    </li>
+                  </ul>
+                <p>
+                  O ponto central é que esse argumento pode ser representado como uma função
+Haskell. A fórmula é representada pelo tipo:</p>
+                <pre>comp :: forall a b c. (b -&gt; c) -&gt; (a -&gt; b) -&gt; (a -&gt; c)
+</pre><p>
+                  e uma expressão com esse tipo tem a mesma estrutura da demonstração. Vamos
+construí-la passo a passo, seguindo o argumento:</p>
+                <ol start="1">
+                  <li>
+                    <p>
+                      Suposições são representadas como variáveis. As suposições <code class="math inline">B \to C</code> e
+   <code class="math inline">A \to B</code> serão as variáveis <code>bc</code> e <code>ab</code>, e a suposição <code class="math inline">A</code> será a
+   variável <code>a</code>:</p>
+                    <pre>comp bc ab a = _
+</pre></li>
+                  <li>
+                    <p>
+                      A dedução de <code class="math inline">B</code> a partir de <code class="math inline">A \to B</code> e <code class="math inline">A</code> corresponde a uma
+   <em>aplicação de função</em>: <code>ab a</code>.</p>
+                    </li>
+                  <li>
+                    <p>
+                      Da mesma forma, deduzimos <code class="math inline">C</code> a partir de <code class="math inline">B \to C</code> e de <code class="math inline">B</code> aplicando
+   <code>bc</code>:</p>
+                    <pre>comp :: forall a b c. (b -&gt; c) -&gt; (a -&gt; b) -&gt; (a -&gt; c)
+comp bc ab a
+   = let
+       pb :: b
+       pb = ab a
+     in bc pb
+</pre></li>
+                  </ol>
+                <p>
+                  O resultado é simplesmente a composição de funções! Suposições correspondem a
+variáveis (parâmetros), o uso de uma implicação (<em>modus ponens</em>) corresponde à
+aplicação de função, e provar uma implicação corresponde a definir uma função.
+Essa correspondência, que tornaremos precisa nos próximos capítulos, é
+conhecida como <em>isomorfismo de Curry-Howard</em>.</p>
+                <p>
+                  Em Lean, a mesma demonstração pode ser escrita de forma quase idêntica, agora
+tratando <code class="math inline">A</code>, <code class="math inline">B</code> e <code class="math inline">C</code> como proposições (elementos de <code class="hl lean inline" data-lean-context="examples"><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span></code>):</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.namespace-13958" data-verso-hover="0">namespace</span><span class="inter-text"> </span><span class="unknown token" data-binding="">Cap01</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.theorem-13975">theorem</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap01.comp" data-verso-hover="17" id="Cap01___comp">comp</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">C</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">}</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">C</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">C</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-14048">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.24" data-verso-hover="19">bc</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.28" data-verso-hover="20">ab</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.32" data-verso-hover="21">a</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text">
+    </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.let-14067" data-verso-hover="22">let</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.34" data-verso-hover="23">pb</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.28" data-verso-hover="20">ab</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.32" data-verso-hover="21">a</span><span class="inter-text">
+    </span><span class="var token" data-binding="var-_uniq.24" data-verso-hover="19">bc</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.34" data-verso-hover="23">pb</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Tipos-e-L___gica--Por-que-n___o-usar-Haskell-para-provas___">
+                  1.2.3.2. Por que não usar Haskell para provas?</h3>
+                <p>
+                  Diante do exemplo anterior, é natural perguntar: podemos então usar Haskell
+para desenvolver programas e demonstrações sobre esses programas? A resposta é
+<em>não</em>. Apesar de expressiva, Haskell não impõe restrições importantes para que
+quaisquer programas possam ser interpretados como demonstrações. Em
+particular, Haskell permite o uso de <em>exceções</em> e de <em>não terminação</em>.</p>
+                <p>
+                  Com exceções, podemos definir um valor de qualquer tipo, e consequentemente
+"provar" qualquer fórmula:</p>
+                <pre>cheat :: forall a. a
+cheat = error "Cheating..."
+
+absurd :: forall a b. a -&gt; b
+absurd = cheat
+</pre><p>
+                  O tipo de <code>absurd</code> corresponde à fórmula <code class="math inline">A \to B</code>, que certamente não é uma
+tautologia. O mesmo efeito pode ser obtido com uma definição que não termina:</p>
+                <pre>loop :: forall a . a
+loop = loop
+</pre><p>
+                  Para desenvolvermos demonstrações sem o risco de trapaças como essas, devemos
+usar linguagens que as evitem. Atualmente existem diversos <em>assistentes de
+provas</em> que possuem sistemas de tipos expressivos e que evitam os problemas de
+Haskell: não há exceções arbitrárias, e todas as funções devem terminar. Em
+Lean, a tentativa de definir <code>loop</code> é rejeitada:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-15353">def</span><span class="inter-text"> </span><span class="has-info error"><span class="hover-container"><span class="hover-info messages"><code class="verso-message error"><span class="text"></span><span class="text">fail to show termination for</span><span class="text">
+  </span><span class="text">Cap01.loop</span><span class="text"></span><span class="text">
+</span><span class="text">with errors</span><span class="text">
+</span><span class="text"></span><span class="text">failed to infer structural recursion:</span><span class="text">
+</span><span class="text"></span><span class="text"></span><span class="text"></span><span class="text">Not considering parameter </span><span class="highlighted"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.12" data-verso-hover="24">α</span><span class="inter-text"></span></span><span class="text"> of </span><span class="text">Cap01.loop</span><span class="text">:</span><span class="text">
+  </span><span class="text">it is unchanged in the recursive calls</span><span class="text">
+</span><span class="text">no parameters suitable for structural recursion</span><span class="text">
+</span><span class="text">
+</span><span class="text">well-founded recursion cannot be used, `</span><span class="text">Cap01.loop</span><span class="text">` does not take any (non-fixed) arguments</span></code></span></span><span class="const token" data-binding="const-Cap01.loop" data-verso-hover="25" id="Cap01___loop">loop</span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="unknown token" data-binding="">}</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap01/#Cap01___loop" title="Definition of example"><span class="const token" data-binding="const-Cap01.loop" data-verso-hover="25">loop</span></a><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><pre class="hl lean lean-output error"><span class="verso-message"><span class="text"></span><span class="text"></span><span class="text">fail to show termination for</span><span class="text">
+  </span><span class="text">Cap01.loop</span><span class="text"></span><span class="text">
+</span><span class="text">with errors</span><span class="text">
+</span><span class="text"></span><span class="text">failed to infer structural recursion:</span><span class="text">
+</span><span class="text"></span><span class="text"></span><span class="text"></span><span class="text">Not considering parameter </span><span class="highlighted"><span class="var token" data-binding="var-_uniq.12" data-verso-hover="24">α</span></span><span class="text"> of </span><span class="text">Cap01.loop</span><span class="text">:</span><span class="text">
+  </span><span class="text">it is unchanged in the recursive calls</span><span class="text">
+</span><span class="text">no parameters suitable for structural recursion</span><span class="text">
+</span><span class="text">
+</span><span class="text">well-founded recursion cannot be used, `</span><span class="text">Cap01.loop</span><span class="text">` does not take any (non-fixed) arguments</span></span></pre><code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.end-15744" data-verso-hover="15">end</span><span class="inter-text"> </span><span class="unknown token" data-binding="">Cap01</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><p>
+                  Neste curso utilizaremos a linguagem Lean para o desenvolvimento de
+demonstrações. Antes disso, porém, precisamos entender melhor o lado lógico da
+correspondência: o que exatamente é uma demonstração, e quais demonstrações
+correspondem a programas. Esse é o assunto do próximo capítulo.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Tipos-e-L___gica--Refer___ncias">
+                  1.2.3.3. Referências</h3>
+                <ul>
+                  <li>
+                    <p>
+                      LIPOVACA, Miran. <em>Learn You a Haskell for Great Good</em>. No Starch Press, 2011.
+  Disponível on-line em <a href="http://learnyouahaskell.com/">learnyouahaskell.com</a>.</p>
+                    </li>
+                  <li>
+                    <p>
+                      PIERCE, Benjamin. <em>Types and Programming Languages</em>. MIT Press, 2002.</p>
+                    </li>
+                  </ul>
+                </section>
+              </section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Exerc___cios">
+                1.2.4. Exercícios</h2>
+              <ol start="1">
+                <li>
+                  <p>
+                    Defina em Haskell as funções <code>size :: Tree a -&gt; Int</code>, que conta o número de
+   nós de uma árvore, e <code>mirror :: Tree a -&gt; Tree a</code>, que troca as subárvores
+   esquerda e direita de cada nó.</p>
+                  </li>
+                <li>
+                  <p>
+                    Defina <code>mapTree :: (a -&gt; b) -&gt; Tree a -&gt; Tree b</code> e verifique que
+   <code>height (mapTree f t) == height t</code> para alguns exemplos. Por que esses
+   testes não constituem uma demonstração?</p>
+                  </li>
+                <li>
+                  <p>
+                    Estenda a linguagem de expressões com a multiplicação <code>e * e</code> e o operador
+   lógico <code>e && e</code>. Escreva as regras de tipagem correspondentes e atualize
+   <code>tc</code> e <code>interp</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Construa a derivação de tipos para a expressão
+   <code>if (1 + 2) == 3 then true else false</code>. Explique por que a expressão
+   <code>if 1 then 2 else 3</code> não possui derivação.</p>
+                  </li>
+                <li>
+                  <p>
+                    Para cada fórmula abaixo, escreva uma função Haskell cujo tipo a represente
+   (ou argumente por que isso não é possível sem trapaça):
+   (a) <code class="math inline">A \to A</code>; (b) <code class="math inline">A \to B \to A</code>;
+   (c) <code class="math inline">(A \to B \to C) \to (B \to A \to C)</code>; (d) <code class="math inline">A \to B</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Escreva em Lean provas das fórmulas (a)–(c) do exercício anterior, no estilo
+   de <code class="hl lean inline" data-lean-context="examples"><a href="/notas/logica/parte-i/cap01/#Cap01___comp" title="Definition of example"><span class="const token" data-binding="const-Cap01.comp" data-verso-hover="17">Cap01.comp</span></a></code>.
+</p>
+                  </li>
+                </ol>
+              </section>
+            </section>
+          <nav class="prev-next-buttons">
+            <a class="local-button active" href="/notas/logica/parte-i/cap00/#cap-00" rel="prev" title="1.1. Introdução"><span class="arrow">←</span><span class="where">1.1. Introdução</span></a><a class="local-button active" href="/notas/logica/parte-i/cap02/#cap-02" rel="next" title="1.3. Lógica Proposicional: Intuicionismo e Dedução Natural"><span class="where">1.3. Lógica Proposicional: Intuicionismo e Dedução Natural</span><span class="arrow">→</span></a></nav>
+          </div>
+</div>
