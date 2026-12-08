@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <!-- Head -->
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <!-- Metadata, OpenGraph and Schema.org -->
+
+
+
+
+<!-- Standard metadata -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>
+  
+  
+    
+      1.3. Lógica Proposicional: Intuicionismo e Dedução Natural | Rodrigo Geraldo Ribeiro
+    
+  
+</title>
+<meta name="author" content="Rodrigo Geraldo Ribeiro">
+<meta name="description" content="Personal page of Rodrigo Ribeiro, Professor at the Department of Computing, Universidade Federal de Ouro Preto (UFOP), Brazil. Programming languages, type theory and formal verification.
+">
+
+  <meta name="keywords" content="programming languages, type theory, formal verification, proof assistants, Agda, Coq, Rocq, Lean, Haskell, parsing, PEG">
+
+
+
+
+
+
+
+
+
+
+<!-- Security: Content Security Policy -->
+<!-- Permissive CSP suitable for academic websites. Allows external images, videos, and common embed services. -->
+<!-- To customize for your needs, see: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;">
+<style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style>
+
+<!-- Tailwind-first core styles -->
+<link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62">
+
+
+
+
+
+
+  <!-- Tocbot -->
+  <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.css" integrity="sha256-zTN0r+0OKaIv2xqeNNIYxNk0pWJ6+IqPGc1iDgVzWF0=" crossorigin="anonymous">
+
+
+<!-- Icons -->
+
+  
+<!-- Font Awesome -->
+<link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous">
+
+<!-- Academicons -->
+<link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous">
+
+<!-- Scholar Icons -->
+<link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous">
+
+
+
+<link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
+
+<!-- Code Syntax Highlighting -->
+<link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
+
+<!-- Styles -->
+
+
+
+
+
+  <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%CE%BB&lt;/text&gt;&lt;/svg&gt;">
+
+
+
+
+<link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1">
+
+<link rel="canonical" href="https://rodrigogribeiro.github.io/notas/logica/parte-i/cap02/">
+
+
+  <!-- Dark Mode -->
+  <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script>
+  <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark">
+  <script>
+    initTheme();
+  </script>
+
+
+
+
+
+
+
+  <!-- Image Features -->
+  
+
+
+
+
+
+  
+
+
+
+
+
+
+
+  <!-- Right-to-left support -->
+  
+
+
+
+
+
+
+
+
+  </head>
+
+  <!-- Body -->
+  <body class="fixed-top-nav ">
+    <!-- Header -->
+    <header><!-- Nav Bar -->
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation">
+    <div class="container">
+      
+        <a class="navbar-brand title font-weight-lighter" href="/pt/">
+          
+            
+              <span class="font-weight-bold">Rodrigo</span>
+            
+            Geraldo
+            Ribeiro
+          
+        </a>
+      
+      <!-- Navbar Toggle -->
+      <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav">
+        <ul class="navbar-nav navbar-menu-list flex-nowrap">
+          
+
+          <!-- About -->
+          <li class="nav-item ">
+            <a class="nav-link" href="/pt/">sobre
+              
+            </a>
+          </li>
+
+          <!-- Other pages -->
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/pt/publicacoes/">publicações
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/pt/orientandos/">orientandos
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/pt/ensino/">ensino
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/pt/blog/">blog
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+          <!-- Language switch -->
+          <li class="nav-item">
+            <a class="nav-link" href="/notes/logic/part-i/ch02/" title="English version" hreflang="en">
+              <i class="fa-solid fa-language"></i> EN
+            </a>
+          </li>
+          
+            <!-- Search -->
+            <li class="nav-item">
+              <button id="search-toggle" type="button" title="Search" aria-label="Open search">
+                <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span>
+              </button>
+            </li>
+          
+          
+            <!-- Toogle theme mode -->
+            <li class="toggle-container">
+              <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme">
+                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
+                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
+                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+              </button>
+            </li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+    <!-- Scrolling Progress Bar -->
+    <progress id="progress" value="0">
+      <div class="progress-container">
+        <span class="progress-bar"></span>
+      </div>
+    </progress>
+  
+</header>
+
+
+    <!-- Content -->
+    <div class="container mt-5" role="main">
+      
+        
+        
+        
+          <div class="row">
+            <!-- sidebar, which will move to the top on a small screen -->
+            <div class="col-sm-3">
+              <nav id="toc-sidebar" class="sticky-top toc toc-sidebar" aria-label="Table of contents" data-toc-collapse="expanded" data-toc-collapse-depth=""></nav>
+            </div>
+            <!-- main content area -->
+            <div class="col-sm-9">
+
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">1.3. Lógica Proposicional: Intuicionismo e Dedução Natural</h1>
+    <p class="post-description"></p>
+  </header>
+
+  <article>
+    <link rel="stylesheet" href="/notas/logica/verso-vars.css">
+<link rel="stylesheet" href="/notas/logica/verso-site.css">
+<link rel="stylesheet" href="/notas/logica/-verso-data/tippy-border.css">
+<link rel="stylesheet" href="/notas/logica/-verso-data/katex/katex.css">
+<script src="/notas/logica/-verso-data/katex/katex.js"></script>
+<script src="/notas/logica/-verso-data/katex/math.js"></script>
+<script src="/notas/logica/-verso-data/popper.min.js"></script>
+<script src="/notas/logica/-verso-data/tippy-bundle.umd.min.js"></script>
+<script src="/notas/logica/verso-hovers.js"></script>
+<div class="verso">
+<p class="verso-contents-link"><a href="/notas/logica/">↑ Sumário</a></p>
+<div class="content-wrapper">
+          <nav class="prev-next-buttons">
+            <a class="local-button active" href="/notas/logica/parte-i/cap01/#cap-01" rel="prev" title="1.2. Revisão de Programação Funcional"><span class="arrow">←</span><span class="where">1.2. Revisão de Programação Funcional</span></a><a class="local-button active" href="/notas/logica/parte-i/cap03/#cap-03" rel="next" title="1.4. Cálculo de Sequentes e Busca Automática de Provas"><span class="where">1.4. Cálculo de Sequentes e Busca Automática de Provas</span><span class="arrow">→</span></a></nav>
+          <section>
+            
+            <p>
+              No capítulo anterior vimos, de maneira informal, que certos tipos de Haskell
+podem ser lidos como fórmulas lógicas e certos programas como demonstrações.
+Para tornar essa correspondência precisa, precisamos antes entender com
+cuidado o que é uma <em>demonstração</em>. Neste capítulo, apresentamos a visão
+intuicionista da lógica proposicional, o sistema de <em>dedução natural</em> que a
+formaliza, uma primeira introdução ao <em>cálculo de sequentes</em> e o conceito de
+<em>corte</em>, que, como veremos, tem uma natureza essencialmente computacional.</p>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Tipos-e-proposi______es">
+                1.3.1. Tipos e proposições</h2>
+              <p>
+                Um conceito central neste curso é o de <em>tipo</em>. Mas o que é um tipo em uma
+linguagem de programação? Diferentes autores apresentam as mais variadas
+definições. De acordo com Benjamin Pierce:</p>
+              <blockquote>
+<p>
+                  A type system is a tractable syntactic method for proving the absence of</p>
+                </blockquote>
+<blockquote>
+<p>
+                  certain program behaviors by classifying phrases according to the kinds of</p>
+                </blockquote>
+<blockquote>
+<p>
+                  values they compute.</p>
+                </blockquote>
+<p>
+                Implícito nessa definição de sistema de tipos está um conceito de tipo: um
+tipo é uma <em>classificação</em> de trechos de programa de acordo com os valores que
+eles calculam. Dessa forma, podemos entender um tipo como uma representação
+sintática do conjunto de valores por ele representado. O tipo <code>Bool</code>, por
+exemplo, corresponde ao conjunto <code class="math inline">\mathbb{B} = \{F, T\}</code>, e um tipo funcional
+<code class="math inline">A \to B</code> pode ser interpretado como o conjunto das funções entre os conjuntos
+denotados por <code class="math inline">A</code> e por <code class="math inline">B</code>.</p>
+              <p>
+                Essa visão remonta à tradição de definir o significado de programas usando
+<em>semântica denotacional</em>, que consiste em definir o significado de uma
+linguagem por meio de uma função que associa cada elemento da sintaxe a um
+objeto matemático conhecido.</p>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Tipos-e-proposi______es--Sem___ntica-denotacional-da-l___gica-proposicional">
+                  1.3.1.1. Semântica denotacional da lógica proposicional</h3>
+                <p>
+                  Em um primeiro curso de lógica, é usual que a abordagem denotacional seja
+utilizada para definir o significado das fórmulas da lógica proposicional: as
+<em>tabelas verdade</em>. Cada fórmula denota um valor lógico, calculado a partir dos
+valores de suas variáveis. Para a implicação, temos:
+<code class="math display">\begin{array}{cc|c} A &amp; B &amp; A \supset B \\ \hline F &amp; F &amp; T \\ F &amp; T &amp; T \\ T &amp; F &amp; F \\ T &amp; T &amp; T \end{array}</code></p>
+                <p>
+                  Usando tabelas verdade sabemos, por exemplo, que <code class="math inline">A \supset A</code> é uma
+<em>tautologia</em>: é verdadeira para qualquer valor de <code class="math inline">A</code>.<span class="marginalia"><span class="note">Neste capítulo
+usamos <code class="math inline">\supset</code> para a implicação lógica, reservando <code class="math inline">\to</code> para o
+construtor de tipos funcionais.</span></span></p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Tipos-e-proposi______es--Proposi______es-como-tipos">
+                  1.3.1.2. Proposições como tipos</h3>
+                <p>
+                  A principal ideia a ser desenvolvida ao longo deste curso é que <em>proposições
+da lógica correspondem a tipos em uma linguagem de programação</em>. Os conectivos
+lógicos serão entendidos como diferentes construtores de tipos; por exemplo, a
+implicação <code class="math inline">A \supset B</code> será interpretada como o tipo funcional <code class="math inline">A \to B</code>.</p>
+                <p>
+                  Há, porém, uma dificuldade. Proposições, na visão clássica, são entendidas
+como <em>valores lógicos</em>, enquanto tipos são entendidos como <em>conjuntos de
+valores</em> (não necessariamente lógicos). Como compatibilizar essas visões?</p>
+                <p>
+                  Uma primeira tentativa é a interpretação booleana: um tipo é "verdadeiro" se
+é não vazio e "falso" se é vazio. Sob essa visão, o tipo <code>Int</code> seria entendido
+como uma proposição (verdadeira, já que existem inteiros) e o tipo
+<code>Int -&gt; Int</code> como a implicação <code class="math inline">\textrm{Int} \supset \textrm{Int}</code>. Usando uma
+tabela verdade, podemos determinar quando o conjunto
+<code class="math inline">\textrm{Int} \to \textrm{Int}</code> é ou não vazio, representando "falso" por
+<code class="math inline">\emptyset</code> e "verdadeiro" por um conjunto unitário <code class="math inline">\{\bullet\}</code>:
+<code class="math display">\begin{array}{c|c} \textrm{Int} &amp; \textrm{Int} \supset \textrm{Int} \\ \hline \emptyset &amp; \{\bullet\} \\ \{\bullet\} &amp; \{\bullet\} \end{array}</code></p>
+                <p>
+                  A primeira linha diz que, se a proposição <code class="math inline">\textrm{Int}</code> é falsa (o tipo é
+vazio), ainda assim existe uma função <code class="math inline">\emptyset \to \emptyset</code>: a função
+vazia, cujo gráfico é o próprio conjunto <code class="math inline">\emptyset</code>. A segunda linha diz
+que, se <code class="math inline">\textrm{Int}</code> é verdadeiro, o conjunto de funções
+<code class="math inline">\textrm{Int} \to \textrm{Int}</code> é não vazio (contém, por exemplo, a
+identidade).</p>
+                <p>
+                  Essa interpretação, porém, é muito limitada: sob ela, os tipos são
+essencialmente apenas <em>vazios</em> ou <em>não vazios</em>, e não podemos diferenciar
+funções distintas de um mesmo tipo. O tipo Haskell <code>[Int] -&gt; [Int]</code>, por
+exemplo, contém inúmeras funções com características muito diferentes — basta
+pensar nos diversos algoritmos de ordenação, que diferem em eficiência,
+estabilidade e estratégia. Se desejamos estabelecer uma correspondência séria
+entre lógica e linguagens de programação, devemos levar em conta as
+características <em>computacionais</em> das demonstrações, e não apenas a sua
+existência.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Tipos-e-proposi______es--Os-tr___s-n___veis-de-Girard">
+                  1.3.1.3. Os três níveis de Girard</h3>
+                <p>
+                  Jean-Yves Girard, importante lógico francês, argumenta que existem três
+níveis de interpretação da lógica:</p>
+                <ul>
+                  <li>
+                    <p>
+                      no nível <em>booleano</em>, interpretamos proposições como valores lógicos e
+  estamos interessados apenas na existência ou não de provas;</p>
+                    </li>
+                  <li>
+                    <p>
+                      no nível <em>extensional</em>, interpretamos proposições como conjuntos e estamos
+  interessados em quais funções podem ou não ser definidas;</p>
+                    </li>
+                  <li>
+                    <p>
+                      no nível <em>intensional</em>, estamos interessados nas provas em si e em como elas
+  se comportam computacionalmente.</p>
+                    </li>
+                  </ul>
+                <p>
+                  Neste curso, estamos interessados no nível intensional: nas provas em si, e
+não somente em saber se uma proposição é ou não demonstrável. Por isso,
+estudaremos formalismos que definem a lógica em termos do que pode ser
+<em>demonstrado</em>: a dedução natural e o cálculo de sequentes.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Intuicionismo">
+                1.3.2. Intuicionismo</h2>
+              <p>
+                Na lógica clássica, toda proposição é verdadeira ou falsa — este é o
+<em>princípio do terceiro excluído</em>, <code class="math inline">A \lor \neg A</code>. O significado de uma
+proposição é dado pelos valores lógicos que ela pode assumir, e não pelo fato
+de ser ou não demonstrável.</p>
+              <p>
+                Na lógica <em>intuicionista</em>, consideramos que uma proposição é verdadeira
+<em>somente se é demonstrável</em>. O significado de cada conectivo passa então a ser
+dado pela descrição do que conta como uma demonstração de uma fórmula com
+aquele conectivo. Essa leitura é conhecida como <em>interpretação
+Brouwer-Heyting-Kolmogorov</em> (BHK):</p>
+              <ul>
+                <li>
+                  <p>
+                    uma demonstração de <code class="math inline">A \land B</code> consiste de um <em>par</em> de demonstrações: uma
+  de <code class="math inline">A</code> e outra de <code class="math inline">B</code>;</p>
+                  </li>
+                <li>
+                  <p>
+                    uma demonstração de <code class="math inline">A \lor B</code> consiste de uma demonstração de <code class="math inline">A</code> ou de
+  <code class="math inline">B</code>, acompanhada de um <em>marcador</em> indicando qual das duas proposições foi
+  demonstrada;</p>
+                  </li>
+                <li>
+                  <p>
+                    uma demonstração de <code class="math inline">A \supset B</code> consiste de um <em>processo</em> (uma função)
+  que transforma qualquer demonstração de <code class="math inline">A</code> em uma demonstração de <code class="math inline">B</code>;</p>
+                  </li>
+                <li>
+                  <p>
+                    uma demonstração de <code class="math inline">\neg A</code> consiste de um processo que produz um
+  <em>absurdo</em> a partir de uma demonstração de <code class="math inline">A</code>;</p>
+                  </li>
+                <li>
+                  <p>
+                    não há demonstração de <code class="math inline">\bot</code> (o absurdo), e <code class="math inline">\top</code> possui uma
+  demonstração trivial.</p>
+                  </li>
+                </ul>
+              <p>
+                Note como essa leitura já é computacional: pares, uniões etiquetadas e funções
+são exatamente os tipos produto, soma e função das linguagens funcionais. Sob
+essa interpretação, o terceiro excluído deixa de ser evidente: demonstrar
+<code class="math inline">A \lor \neg A</code> exigiria <em>decidir</em>, para uma proposição <code class="math inline">A</code> arbitrária, qual
+dos dois lados vale, e fornecer a demonstração correspondente.</p>
+              <p>
+                Essa interpretação informal é exatamente a descrita pelo formalismo conhecido
+como <em>dedução natural</em>, introduzido por Gerhard Gentzen.</p>
+              </section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Dedu______o-natural">
+                1.3.3. Dedução natural</h2>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Dedu______o-natural--Sintaxe">
+                  1.3.3.1. Sintaxe</h3>
+                <p>
+                  As fórmulas da lógica proposicional são geradas pela seguinte gramática, em
+que <code class="math inline">A</code> representa uma variável proposicional:
+<code class="math display">\begin{array}{lcll} \varphi &amp; \to &amp; \bot &amp; \textrm{falso} \\ &amp; \mid &amp; \top &amp; \textrm{verdadeiro} \\ &amp; \mid &amp; A &amp; \textrm{variáveis} \\ &amp; \mid &amp; \varphi \supset \varphi &amp; \textrm{implicação} \\ &amp; \mid &amp; \varphi \land \varphi &amp; \textrm{conjunção} \\ &amp; \mid &amp; \varphi \lor \varphi &amp; \textrm{disjunção} \end{array}</code></p>
+                <p>
+                  Para evitar parênteses, adotamos a precedência <code class="math inline">\neg, \land, \lor, \supset</code>
+(da mais forte para a mais fraca) e consideramos que <code class="math inline">\supset</code> associa à
+direita: <code class="math inline">A \supset B \supset C</code> significa <code class="math inline">A \supset (B \supset C)</code>.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Dedu______o-natural--Contextos___-sequentes-e-regras">
+                  1.3.3.2. Contextos, sequentes e regras</h3>
+                <p>
+                  Denominamos <em>contexto</em> uma lista de fórmulas
+<code class="math inline">\Gamma = [\varphi_1, \ldots, \varphi_n]</code>, que representam as hipóteses
+disponíveis. Um <em>sequente</em> é um par formado por um contexto e uma fórmula,
+escrito <code class="math inline">\Gamma \vdash \varphi</code> e lido como "usando as hipóteses em <code class="math inline">\Gamma</code>
+é possível deduzir <code class="math inline">\varphi</code>".</p>
+                <p>
+                  O sistema de dedução natural é apresentado como um conjunto de <em>regras de
+inferência</em> da forma
+<code class="math display">\frac{\Gamma \vdash \varphi_1 \quad \cdots \quad \Gamma \vdash \varphi_n}{\Gamma \vdash \varphi}</code></p>
+                <p>
+                  em que os sequentes <code class="math inline">\Gamma \vdash \varphi_i</code> são as <em>premissas</em> e
+<code class="math inline">\Gamma \vdash \varphi</code> é a <em>conclusão</em>. As regras são formadas por um axioma
+e por dois tipos de regras para cada conectivo:</p>
+                <ul>
+                  <li>
+                    <p>
+                      <em>regras de introdução</em>, que permitem <em>deduzir</em> uma fórmula com um certo
+  conectivo;</p>
+                    </li>
+                  <li>
+                    <p>
+                      <em>regras de eliminação</em>, que permitem <em>usar</em> uma fórmula com um certo
+  conectivo. Nelas, a <em>premissa principal</em> (a que contém o conectivo
+  eliminado) é a mais à esquerda.</p>
+                    </li>
+                  </ul>
+                <p>
+                  O <em>axioma</em> (ou regra de hipótese) diz que podemos concluir qualquer fórmula
+presente no contexto:
+<code class="math display">\frac{}{\Gamma, \varphi, \Gamma' \vdash \varphi}\,(\textrm{Ax})</code></p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Dedu______o-natural--Conjun______o">
+                  1.3.3.3. Conjunção</h3>
+                <p>
+                  Para deduzir <code class="math inline">\varphi_1 \land \varphi_2</code>, basta deduzir cada uma das partes —
+exatamente o par de demonstrações da interpretação BHK:
+<code class="math display">\frac{\Gamma \vdash \varphi_1 \quad \Gamma \vdash \varphi_2}{\Gamma \vdash \varphi_1 \land \varphi_2}\,(\land I)</code></p>
+                <p>
+                  Reciprocamente, de uma conjunção podemos extrair qualquer uma de suas
+componentes (as projeções do par):
+<code class="math display">\frac{\Gamma \vdash \varphi_1 \land \varphi_2}{\Gamma \vdash \varphi_1}\,(\land E_1) \qquad \frac{\Gamma \vdash \varphi_1 \land \varphi_2}{\Gamma \vdash \varphi_2}\,(\land E_2)</code></p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Dedu______o-natural--Implica______o">
+                  1.3.3.4. Implicação</h3>
+                <p>
+                  Para deduzir <code class="math inline">\varphi_1 \supset \varphi_2</code>, supomos <code class="math inline">\varphi_1</code>
+(acrescentando-a ao contexto) e deduzimos <code class="math inline">\varphi_2</code>:
+<code class="math display">\frac{\Gamma, \varphi_1 \vdash \varphi_2}{\Gamma \vdash \varphi_1 \supset \varphi_2}\,(\supset I)</code></p>
+                <p>
+                  A eliminação da implicação é o <em>modus ponens</em>: de <code class="math inline">\varphi_1 \supset \varphi_2</code>
+e de <code class="math inline">\varphi_1</code>, concluímos <code class="math inline">\varphi_2</code>:
+<code class="math display">\frac{\Gamma \vdash \varphi_1 \supset \varphi_2 \quad \Gamma \vdash \varphi_1}{\Gamma \vdash \varphi_2}\,(\supset E)</code></p>
+                <p>
+                  Do ponto de vista computacional, <code class="math inline">(\supset I)</code> corresponde à definição de uma
+função (uma abstração <code class="math inline">\lambda</code>) e <code class="math inline">(\supset E)</code> à aplicação de função.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Dedu______o-natural--Um-primeiro-exemplo">
+                  1.3.3.5. Um primeiro exemplo</h3>
+                <p>
+                  Vamos deduzir <code class="math inline">\{A \land B \supset C\} \vdash A \supset B \supset C</code>. A
+construção de uma derivação é feita de baixo para cima: começamos pelo
+objetivo e escolhemos, a cada passo, uma regra cuja conclusão tenha a forma
+desejada. O objetivo é uma implicação, então usamos <code class="math inline">(\supset I)</code> duas vezes,
+adicionando <code class="math inline">A</code> e <code class="math inline">B</code> ao contexto; resta deduzir <code class="math inline">C</code>. A única forma de
+obter <code class="math inline">C</code> é usando a hipótese <code class="math inline">A \land B \supset C</code> por <code class="math inline">(\supset E)</code>, o
+que exige deduzir <code class="math inline">A \land B</code>, o que fazemos com <code class="math inline">(\land I)</code> a partir das
+hipóteses <code class="math inline">A</code> e <code class="math inline">B</code>. Omitindo os contextos, a derivação completa é:
+<code class="math display">\dfrac{\dfrac{\dfrac{\dfrac{}{A \land B \supset C} \quad \dfrac{\dfrac{}{A} \quad \dfrac{}{B}}{A \land B}}{C}}{B \supset C}}{A \supset B \supset C}</code></p>
+                <p>
+                  Em Lean, conectivos lógicos são tipos e demonstrações são termos. A derivação
+acima corresponde ao seguinte programa, em que cada regra se torna uma
+construção da linguagem: <code class="math inline">(\supset I)</code> é <code>fun</code>, <code class="math inline">(\supset E)</code> é aplicação e
+<code class="math inline">(\land I)</code> é a construção do par <code>⟨a, b⟩</code>:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.namespace-11814" data-verso-hover="0">namespace</span><span class="inter-text"> </span><span class="unknown token" data-binding="">Cap02</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.variable-11831" data-verso-hover="27">variable</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">C</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-11856">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∧</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">C</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">C</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-11905">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.25" data-verso-hover="28">h</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.29" data-verso-hover="21">a</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.32" data-verso-hover="23">b</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.25" data-verso-hover="28">h</span><span class="inter-text"> </span><span class="unknown token" data-binding="const-And.intro" data-verso-hover="29">⟨</span><span class="var token" data-binding="var-_uniq.29" data-verso-hover="21">a</span><span class="unknown token" data-binding="const-And.intro" data-verso-hover="29">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.32" data-verso-hover="23">b</span><span class="unknown token" data-binding="const-And.intro" data-verso-hover="29">⟩</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><p>
+                  Essa é uma prévia do isomorfismo de Curry-Howard, que estudaremos em detalhes
+mais adiante.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Dedu______o-natural--Disjun______o">
+                  1.3.3.6. Disjunção</h3>
+                <p>
+                  Há duas regras de introdução da disjunção, uma para cada lado; a escolha da
+regra é o "marcador" da interpretação BHK:
+<code class="math display">\frac{\Gamma \vdash \varphi_1}{\Gamma \vdash \varphi_1 \lor \varphi_2}\,(\lor I_1) \qquad \frac{\Gamma \vdash \varphi_2}{\Gamma \vdash \varphi_1 \lor \varphi_2}\,(\lor I_2)</code></p>
+                <p>
+                  A eliminação da disjunção é um <em>raciocínio por casos</em>: se sabemos
+<code class="math inline">\varphi_1 \lor \varphi_2</code> e conseguimos deduzir <code class="math inline">\varphi</code> tanto supondo
+<code class="math inline">\varphi_1</code> quanto supondo <code class="math inline">\varphi_2</code>, então deduzimos <code class="math inline">\varphi</code>:
+<code class="math display">\frac{\Gamma \vdash \varphi_1 \lor \varphi_2 \quad \Gamma, \varphi_1 \vdash \varphi \quad \Gamma, \varphi_2 \vdash \varphi}{\Gamma \vdash \varphi}\,(\lor E)</code></p>
+                <p>
+                  Computacionalmente, <code class="math inline">(\lor E)</code> corresponde a uma expressão <code>case</code> (ou <code>match</code>)
+sobre um tipo soma. Por exemplo, a comutatividade da disjunção:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-12888">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∨</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∨</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-12923">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.13" data-verso-hover="30">h</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text">
+    </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-12936" data-verso-hover="3">match</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.13" data-verso-hover="30">h</span><span class="inter-text"> </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.match-12936" data-verso-hover="3">with</span><span class="inter-text">
+    </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Or.inl" data-verso-hover="31">Or.inl</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.27" data-verso-hover="21">a</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="const token" data-binding="const-Or.inr" data-verso-hover="32">Or.inr</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.27" data-verso-hover="21">a</span><span class="inter-text">
+    </span><span class="unknown token" data-binding="">|</span><span class="inter-text"> </span><span class="const token" data-binding="const-Or.inr" data-verso-hover="32">Or.inr</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.43" data-verso-hover="23">b</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="const token" data-binding="const-Or.inl" data-verso-hover="31">Or.inl</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.43" data-verso-hover="23">b</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Dedu______o-natural--Verdadeiro-e-falso">
+                  1.3.3.7. Verdadeiro e falso</h3>
+                <p>
+                  A constante <code class="math inline">\top</code> possui apenas uma regra de introdução, sem premissas. Já
+para <code class="math inline">\bot</code> há apenas uma regra de eliminação, conhecida como <em>ex falso
+quodlibet</em>: do absurdo, qualquer coisa segue.
+<code class="math display">\frac{}{\Gamma \vdash \top}\,(\top I) \qquad \frac{\Gamma \vdash \bot}{\Gamma \vdash \varphi}\,(\bot E)</code></p>
+                <p>
+                  Não estão faltando regras? Não há introdução de <code class="math inline">\bot</code> nem eliminação de
+<code class="math inline">\top</code>. Isso é intencional: não deve ser possível introduzir o absurdo (não
+há demonstração de <code class="math inline">\bot</code>), e não há nada de útil a extrair de <code class="math inline">\top</code> (sua
+demonstração não carrega informação).</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Dedu______o-natural--Nega______o">
+                  1.3.3.8. Negação</h3>
+                <p>
+                  A negação não precisa de regras próprias: ela é tratada como uma abreviação
+de uma implicação,
+<code class="math display">\neg \varphi \equiv \varphi \supset \bot.</code></p>
+                <p>
+                  Assim, provar <code class="math inline">\neg \varphi</code> é mostrar que <code class="math inline">\varphi</code> leva a um absurdo, e
+usar <code class="math inline">\neg \varphi</code> junto com <code class="math inline">\varphi</code> produz <code class="math inline">\bot</code> por <code class="math inline">(\supset E)</code>.</p>
+                <p>
+                  Como exemplo, vamos deduzir <code class="math inline">\{A \supset B\} \vdash \neg B \supset \neg A</code>.
+Por <code class="math inline">(\supset I)</code>, supomos <code class="math inline">\neg B</code> e precisamos de <code class="math inline">\neg A</code>, isto é, de
+<code class="math inline">A \supset \bot</code>. Novamente por <code class="math inline">(\supset I)</code>, supomos <code class="math inline">A</code> e precisamos
+deduzir <code class="math inline">\bot</code>. Para isso, aplicamos <code class="math inline">\neg B = B \supset \bot</code> a uma
+dedução de <code class="math inline">B</code>, que obtemos de <code class="math inline">A \supset B</code> e <code class="math inline">A</code>:
+<code class="math display">\dfrac{\dfrac{\dfrac{\dfrac{}{\neg B} \quad \dfrac{\dfrac{}{A \supset B} \quad \dfrac{}{A}}{B}}{\bot}}{\neg A}}{\neg B \supset \neg A}</code></p>
+                <p>
+                  Em Lean, <code class="hl lean inline" data-lean-context="examples"><span class="unknown token" data-binding="">¬</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.68" data-verso-hover="18">A</span></code> é definido exatamente como <code class="hl lean inline" data-lean-context="examples"><span class="var token" data-binding="var-_uniq.74" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="const token" data-binding="const-False" data-verso-hover="33">False</span></code>, e a
+derivação acima torna-se:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-14561">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="unknown token" data-binding="">¬</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="unknown token" data-binding="">¬</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-14604">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.19" data-verso-hover="20">ab</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.23" data-verso-hover="34">nb</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.26" data-verso-hover="21">a</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.23" data-verso-hover="34">nb</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.19" data-verso-hover="20">ab</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.26" data-verso-hover="21">a</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Dedu______o-natural--Regras-estruturais">
+                  1.3.3.9. Regras estruturais</h3>
+                <p>
+                  Além das regras apresentadas, a dedução natural conta com regras
+<em>estruturais</em>, que não mencionam conectivos e lidam apenas com o contexto de
+hipóteses. O <em>enfraquecimento</em> (<em>weakening</em>) permite acrescentar hipóteses não
+utilizadas:
+<code class="math display">\frac{\Gamma, \Gamma' \vdash \varphi}{\Gamma, \varphi', \Gamma' \vdash \varphi}\,(\textrm{W})</code></p>
+                <p>
+                  A <em>troca</em> (<em>exchange</em>) permite reordenar hipóteses:
+<code class="math display">\frac{\Gamma, \varphi_1, \varphi_2, \Gamma' \vdash \varphi}{\Gamma, \varphi_2, \varphi_1, \Gamma' \vdash \varphi}\,(\textrm{X})</code></p>
+                <p>
+                  A <em>contração</em> (<em>contraction</em>) permite eliminar hipóteses duplicadas:
+<code class="math display">\frac{\Gamma, \varphi', \varphi', \Gamma' \vdash \varphi}{\Gamma, \varphi', \Gamma' \vdash \varphi}\,(\textrm{C})</code></p>
+                <p>
+                  O uso de regras estruturais é necessário por considerarmos contextos como
+<em>listas</em> de fórmulas. Ao considerar contextos como <em>conjuntos</em> de fórmulas, não
+é necessário tratar essas regras explicitamente: a ordem e a repetição deixam
+de importar. Lógicas que restringem essas regras — por exemplo, proibindo a
+contração e o enfraquecimento, de modo que cada hipótese deve ser usada
+exatamente uma vez — são chamadas <em>subestruturais</em> (como a lógica linear) e
+têm aplicações importantes em Computação, como veremos ao estudar a lógica de
+separação.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--C___lculo-de-sequentes___-uma-primeira-vis___o">
+                1.3.4. Cálculo de sequentes: uma primeira visão</h2>
+              <p>
+                Na dedução natural, as regras de eliminação atuam sobre a fórmula à direita
+do <code class="math inline">\vdash</code>, e o contexto <code class="math inline">\Gamma</code> tem um papel secundário: só é modificado
+pelas regras que introduzem hipóteses, como <code class="math inline">(\supset I)</code> e <code class="math inline">(\lor E)</code>. O
+<em>cálculo de sequentes</em>, também proposto por Gentzen, reorganiza as regras de
+modo que toda a manipulação seja feita sobre o sequente inteiro: as regras de
+introdução tornam-se regras que atuam à <em>direita</em> do sequente, e as de
+eliminação tornam-se regras que atuam à <em>esquerda</em>, decompondo diretamente as
+hipóteses do contexto. Por exemplo, em vez de projetar uma conjunção já
+deduzida, o cálculo de sequentes decompõe uma conjunção presente no contexto:
+<code class="math display">\frac{\Gamma, \varphi_1, \varphi_2 \Longrightarrow \varphi}{\Gamma, \varphi_1 \land \varphi_2 \Longrightarrow \varphi}</code></p>
+              <p>
+                Uma vantagem dessa apresentação é que as derivações crescem sempre na mesma
+direção, o que a torna adequada para a busca automática de demonstrações. O
+cálculo de sequentes será estudado em detalhes no próximo capítulo. Antes
+disso, vamos discutir um conceito que aparece de forma especialmente clara
+nesse contexto: o <em>corte</em>.</p>
+              </section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Corte">
+                1.3.5. Corte</h2>
+              <p>
+                Um conceito muito importante na lógica é o de <em>corte</em>. Intuitivamente, o corte
+permite o uso de resultados auxiliares (lemas) em provas. Formalmente, o corte
+é a seguinte propriedade da lógica: se deduzimos <code class="math inline">\varphi'</code> e, supondo
+<code class="math inline">\varphi'</code>, deduzimos <code class="math inline">\varphi</code>, então podemos deduzir <code class="math inline">\varphi</code>
+diretamente:
+<code class="math display">\frac{\Gamma \vdash \varphi' \quad \Gamma', \varphi' \vdash \varphi}{\Gamma, \Gamma' \vdash \varphi}\,(\textrm{Cut})</code></p>
+              <p>
+                A fórmula <code class="math inline">\varphi'</code> funciona como um lema: é provada uma vez e usada como
+hipótese na demonstração principal. A <em>remoção</em> de um corte consiste em
+substituir as referências à hipótese <code class="math inline">\varphi'</code> em <code class="math inline">\Gamma', \varphi' \vdash \varphi</code>
+pela própria demonstração de <code class="math inline">\Gamma \vdash \varphi'</code>.</p>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Corte--Redund___ncias">
+                  1.3.5.1. Redundâncias</h3>
+                <p>
+                  Para ilustrar a estrutura computacional do corte, vamos considerar um exemplo
+de <em>redundância</em> em uma demonstração. Suponha que temos demonstrações <code class="math inline">\pi</code>
+de <code class="math inline">\Gamma \vdash A</code> e <code class="math inline">\pi'</code> de <code class="math inline">\Gamma \vdash B</code>. A derivação à esquerda
+introduz uma conjunção apenas para eliminá-la logo em seguida; ela pode ser
+simplificada para a derivação à direita:
+<code class="math display">\dfrac{\dfrac{\dfrac{\pi}{\Gamma \vdash A} \quad \dfrac{\pi'}{\Gamma \vdash B}}{\Gamma \vdash A \land B}}{\Gamma \vdash A} \quad \leadsto \quad \dfrac{\pi}{\Gamma \vdash A}</code></p>
+                <p>
+                  Mas por que alguém utilizaria essa estrutura em provas? Simples:
+<em>modularização</em>. Ao provar um lema geral (aqui, <code class="math inline">A \land B</code>) e depois
+especializá-lo, estamos estruturando a demonstração em partes reutilizáveis.
+Formalmente, uma <em>redundância</em> (ou corte, na dedução natural) é o uso de uma
+regra de introdução seguido imediatamente de uma regra de eliminação para um
+mesmo conectivo, e a <em>eliminação de cortes</em> consiste em remover essas
+redundâncias.</p>
+                <p>
+                  Do ponto de vista computacional, o exemplo acima é apenas a avaliação de uma
+projeção aplicada a um par: <code>fst (a, b)</code> reduz para <code>a</code>. Da mesma forma,
+introduzir uma implicação e eliminá-la imediatamente corresponde a aplicar uma
+função anônima a um argumento, e a eliminação desse corte é a
+<code class="math inline">\beta</code>-redução do <code class="math inline">\lambda</code>-cálculo. <em>Eliminar cortes é executar
+programas.</em></p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Corte--Exemplo-de-elimina______o-de-corte">
+                  1.3.5.2. Exemplo de eliminação de corte</h3>
+                <p>
+                  Considere a seguinte demonstração de <code class="math inline">\{A \land B, A \supset B \supset C\} \vdash C</code>,
+na qual a hipótese <code class="math inline">A \land B</code> é usada duas vezes:
+<code class="math display">\dfrac{\dfrac{\dfrac{}{A \supset B \supset C} \quad \dfrac{\dfrac{}{A \land B}}{A}}{B \supset C} \quad \dfrac{\dfrac{}{A \land B}}{B}}{C}</code></p>
+                <p>
+                  Considere também a demonstração trivial de <code class="math inline">\{A, B\} \vdash A \land B</code>:
+<code class="math display">\dfrac{\dfrac{}{A} \quad \dfrac{}{B}}{A \land B}</code></p>
+                <p>
+                  Pelo corte, podemos combiná-las e obter uma demonstração de
+<code class="math inline">\{A, B, A \supset B \supset C\} \vdash C</code>, substituindo cada uso da hipótese
+<code class="math inline">A \land B</code> por sua demonstração:
+<code class="math display">\dfrac{\dfrac{\dfrac{}{A \supset B \supset C} \quad \dfrac{\dfrac{\dfrac{}{A} \quad \dfrac{}{B}}{A \land B}}{A}}{B \supset C} \quad \dfrac{\dfrac{\dfrac{}{A} \quad \dfrac{}{B}}{A \land B}}{B}}{C}</code></p>
+                <p>
+                  Observe que a demonstração resultante contém duas redundâncias (introdução de
+<code class="math inline">\land</code> seguida de eliminação), que podem ser removidas como descrito acima,
+resultando em uma demonstração sem cortes. Em Lean, o corte corresponde a uma
+definição local (<code>have</code>), e a substituição corresponde a "expandir" essa
+definição:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="inter-text">-- Com corte: o lema `ab` é provado uma vez
+-- e usado duas vezes.
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-20589">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">C</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">C</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-20638">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.21" data-verso-hover="21">a</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.24" data-verso-hover="23">b</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.27" data-verso-hover="35">h</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text">
+    </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.have-20655" data-verso-hover="36">have</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.37" data-verso-hover="37">ab</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∧</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="unknown token" data-binding="const-And.intro" data-verso-hover="29">⟨</span><span class="var token" data-binding="var-_uniq.21" data-verso-hover="21">a</span><span class="unknown token" data-binding="const-And.intro" data-verso-hover="29">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.24" data-verso-hover="23">b</span><span class="unknown token" data-binding="const-And.intro" data-verso-hover="29">⟩</span><span class="inter-text">
+    </span><span class="var token" data-binding="var-_uniq.27" data-verso-hover="35">h</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.37" data-verso-hover="37">ab</span><span class="unknown token" data-binding="">.</span><span class="unknown token" data-binding="">1</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.37" data-verso-hover="37">ab</span><span class="unknown token" data-binding="">.</span><span class="unknown token" data-binding="">2</span><span class="inter-text">
+
+-- Sem corte: `⟨a, b⟩.1` simplifica para `a`,
+-- e `⟨a, b⟩.2` para `b`.
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-20784">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">C</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">C</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-20833">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.75" data-verso-hover="21">a</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.78" data-verso-hover="23">b</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.81" data-verso-hover="35">h</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.81" data-verso-hover="35">h</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.75" data-verso-hover="21">a</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.78" data-verso-hover="23">b</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Corte--Consist___ncia">
+                  1.3.5.3. Consistência</h3>
+                <p>
+                  A eliminação de cortes é uma propriedade crucial da lógica, pois ela implica a
+sua <em>consistência</em>. Dizemos que a lógica é consistente se não é possível
+deduzir <code class="math inline">\bot</code> a partir de um contexto vazio de hipóteses, isto é, se o
+sequente <code class="math inline">\vdash \bot</code> não é demonstrável.</p>
+                <p>
+                  Qual a importância desse fato? A consistência implica que a lógica é <em>útil</em>.
+Isso ocorre devido à regra de eliminação do falso:
+<code class="math display">\frac{\Gamma \vdash \bot}{\Gamma \vdash \varphi}</code></p>
+                <p>
+                  Se fosse possível demonstrar <code class="math inline">\vdash \bot</code>, então <em>toda</em> fórmula <code class="math inline">\varphi</code>
+seria demonstrável, usando essa regra, e a lógica não distinguiria fórmulas
+verdadeiras de falsas.</p>
+                <p>
+                  Dois fatos são centrais para estabelecer a consistência:</p>
+                <ol start="1">
+                  <li>
+                    <p>
+                      (<em>Eliminação de cortes</em>) Se <code class="math inline">\varphi</code> é demonstrável, então existe uma
+   demonstração de <code class="math inline">\varphi</code> sem cortes; ela é obtida eliminando as
+   redundâncias uma a uma.</p>
+                    </li>
+                  <li>
+                    <p>
+                      Se <code class="math inline">\vdash \varphi</code> possui uma dedução sem cortes com contexto vazio,
+   então essa dedução termina com uma regra de introdução. (Intuitivamente,
+   sem hipóteses disponíveis, uma eliminação na raiz precisaria de uma premissa
+   principal que, por sua vez, teria de terminar em uma introdução do mesmo
+   conectivo — o que formaria um corte.)</p>
+                    </li>
+                  </ol>
+                <p>
+                  <strong>Teorema.</strong> O sistema de dedução natural é consistente.</p>
+                <p>
+                  <strong>Demonstração.</strong> Suponha, por contradição, que a dedução natural não seja
+consistente. Logo, existe uma dedução <code class="math inline">\pi</code> de <code class="math inline">\vdash \bot</code>. Pela
+eliminação de cortes, existe também uma dedução <code class="math inline">\pi'</code> de <code class="math inline">\vdash \bot</code> sem
+cortes. Pelo segundo fato acima, <code class="math inline">\pi'</code> deve terminar com uma regra de
+introdução. Porém, não há regra de introdução para <code class="math inline">\bot</code>. Contradição! <code class="math inline">\square</code></p>
+                <p>
+                  Esse argumento é a primeira manifestação de uma ideia que reaparecerá ao
+longo do curso: a consistência de uma lógica está ligada ao fato de que todo
+programa (demonstração) pode ser executado até um valor (forma normal). É por
+isso que assistentes de provas como Lean exigem que todas as funções terminem:
+um programa que não termina poderia "demonstrar" <code class="math inline">\bot</code>, como vimos com a
+função <code>loop</code> em Haskell no capítulo anterior.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Corte--Intuicionismo-em-Lean">
+                  1.3.5.4. Intuicionismo em Lean</h3>
+                <p>
+                  A lógica de Lean é, por padrão, intuicionista: todas as demonstrações acima
+foram construídas sem nenhum princípio clássico. O terceiro excluído está
+disponível como um <em>axioma</em> adicional, <code class="hl lean inline" data-lean-context="examples"><span class="const token" data-binding="const-Classical.em" data-verso-hover="38">Classical.em</span></code>, cujo uso fica
+registrado e pode ser inspecionado:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="has-info information"><span class="hover-container"><span class="hover-info messages"><code class="verso-message information"><span class="text"></span><span class="highlighted"><span class="inter-text"></span><span class="const token" data-binding="const-Classical.em" data-verso-hover="38">Classical.em</span><span class="inter-text"></span></span><span class="text"> : </span><span class="highlighted"><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_pp_uniq.1" data-verso-hover="18">p</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">),</span><span class="inter-text"> </span><span class="var token" data-binding="var-_pp_uniq.1" data-verso-hover="18">p</span><span class="inter-text"> </span><span class="const token" data-binding="const-Or" data-verso-hover="39">∨</span><span class="inter-text"> </span><span class="const token" data-binding="const-Not" data-verso-hover="40">¬</span><span class="var token" data-binding="var-_pp_uniq.1" data-verso-hover="18">p</span></span></code></span></span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.check-23368">#check</span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-Classical.em" data-verso-hover="38">Classical.em</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.9" data-verso-hover="18">p</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">,</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.9" data-verso-hover="18">p</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∨</span><span class="inter-text"> </span><span class="unknown token" data-binding="">¬</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.9" data-verso-hover="18">p</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><pre class="hl lean lean-output information"><span class="verso-message"><span class="text"></span><span class="text"></span><span class="highlighted"><span class="const token" data-binding="const-Classical.em" data-verso-hover="38">Classical.em</span></span><span class="text"> : </span><span class="highlighted"><span class="unknown token" data-binding="">∀</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_pp_uniq.1" data-verso-hover="18">p</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">),</span><span class="inter-text"> </span><span class="var token" data-binding="var-_pp_uniq.1" data-verso-hover="18">p</span><span class="inter-text"> </span><span class="const token" data-binding="const-Or" data-verso-hover="39">∨</span><span class="inter-text"> </span><span class="const token" data-binding="const-Not" data-verso-hover="40">¬</span><span class="var token" data-binding="var-_pp_uniq.1" data-verso-hover="18">p</span></span></span></pre>
+<p>
+                  Algumas consequências do terceiro excluído, porém, já são válidas
+intuicionisticamente. Por exemplo, sua dupla negação é demonstrável sem
+axiomas adicionais:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.example-23668">example</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">¬</span><span class="unknown token" data-binding="">¬</span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">∨</span><span class="inter-text"> </span><span class="unknown token" data-binding="">¬</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-23699">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.11" data-verso-hover="41">h</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.11" data-verso-hover="41">h</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-Or.inr" data-verso-hover="32">Or.inr</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-23719">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.16" data-verso-hover="21">a</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.11" data-verso-hover="41">h</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="const token" data-binding="const-Or.inl" data-verso-hover="31">Or.inl</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.16" data-verso-hover="21">a</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="unknown token" data-binding="">)</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.end-23744" data-verso-hover="15">end</span><span class="inter-text"> </span><span class="unknown token" data-binding="">Cap02</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Corte--Refer___ncias">
+                  1.3.5.5. Referências</h3>
+                <ul>
+                  <li>
+                    <p>
+                      MIMRAM, Samuel. <em>Program = Proof</em>. 2020.</p>
+                    </li>
+                  <li>
+                    <p>
+                      GIRARD, Jean-Yves; LAFONT, Yves; TAYLOR, Paul. <em>Proofs and Types</em>. Cambridge
+  University Press, 1989.</p>
+                    </li>
+                  </ul>
+                </section>
+              </section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--L___gica-Proposicional___-Intuicionismo-e-Dedu______o-Natural--Exerc___cios">
+                1.3.6. Exercícios</h2>
+              <ol start="1">
+                <li>
+                  <p>
+                    Construa derivações em dedução natural para os sequentes abaixo:
+   (a) <code class="math inline">\vdash A \supset B \supset A</code>;
+   (b) <code class="math inline">\vdash (A \supset B \supset C) \supset (A \supset B) \supset A \supset C</code>;
+   (c) <code class="math inline">\{A \land B\} \vdash B \land A</code>;
+   (d) <code class="math inline">\{A \lor B, \neg A\} \vdash B</code>;
+   (e) <code class="math inline">\vdash A \supset \neg\neg A</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Escreva em Lean termos (sem usar táticas) correspondentes às derivações do
+   exercício anterior.</p>
+                  </li>
+                <li>
+                  <p>
+                    Mostre que, se o contexto for tratado como um conjunto, as regras de troca
+   e contração são desnecessárias. O mesmo vale para o enfraquecimento?</p>
+                  </li>
+                <li>
+                  <p>
+                    Descreva a redundância correspondente à introdução seguida de eliminação da
+   implicação. Qual a operação do <code class="math inline">\lambda</code>-cálculo que a remove?</p>
+                  </li>
+                <li>
+                  <p>
+                    Faça o mesmo para a disjunção: escreva uma derivação em que <code class="math inline">(\lor I_1)</code> é
+   seguida imediatamente de <code class="math inline">(\lor E)</code> e mostre como simplificá-la.</p>
+                  </li>
+                <li>
+                  <p>
+                    Usando a interpretação BHK, explique por que não é razoável esperar uma
+   demonstração intuicionista de <code class="math inline">\neg\neg A \supset A</code>. Em seguida,
+   demonstre em Lean a fórmula <code class="math inline">A \supset \neg\neg A</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Elimine as redundâncias da demonstração de
+   <code class="math inline">\{A, B, A \supset B \supset C\} \vdash C</code> obtida por corte na seção sobre
+   corte, e verifique que o resultado é uma demonstração sem cortes.
+</p>
+                  </li>
+                </ol>
+              </section>
+            </section>
+          <nav class="prev-next-buttons">
+            <a class="local-button active" href="/notas/logica/parte-i/cap01/#cap-01" rel="prev" title="1.2. Revisão de Programação Funcional"><span class="arrow">←</span><span class="where">1.2. Revisão de Programação Funcional</span></a><a class="local-button active" href="/notas/logica/parte-i/cap03/#cap-03" rel="next" title="1.4. Cálculo de Sequentes e Busca Automática de Provas"><span class="where">1.4. Cálculo de Sequentes e Busca Automática de Provas</span><span class="arrow">→</span></a></nav>
+          </div>
+</div>
+
+  </article>
+
+  
+
+  
+    
+
+
+  
+</div>
+</div>
+          </div>
+        
+      
+    </div>
+
+    <!-- Footer -->
+    
+
+
+  <footer class="fixed-bottom" role="contentinfo">
+    <div class="container mt-0">
+      
+  © Copyright 2026
+  Rodrigo
+  Geraldo
+  Ribeiro. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>.
+
+  
+  
+    Last updated: December 08, 2026.
+  
+
+    </div>
+  </footer>
+
+
+
+    <!-- JavaScripts -->
+    <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script>
+
+<!-- Core navigation/runtime scripts -->
+<script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script>
+
+
+
+  <!-- Masonry & imagesLoaded -->
+  <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script>
+
+
+
+  <!-- Charts and Diagrams -->
+  
+
+
+
+
+
+
+
+  <!-- Math and Tikzjax -->
+  
+<script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
+<script src="/assets/al_math/js/mathjax-setup.js"></script>
+
+
+
+
+
+<!-- Tooltips & popovers runtime -->
+<script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script>
+
+
+
+
+
+  <!-- Tocbot -->
+  <script defer src="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.min.js" integrity="sha256-lo/r+jQ81wWrxdIiiiEEd538z4+dTJTt+leOuAS7GCw=" crossorigin="anonymous"></script>
+
+
+<!-- Load Common JS -->
+<script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script>
+<script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script>
+<script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script>
+
+<!-- Jupyter Open External Links New Tab -->
+<script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script>
+
+<!-- Badges -->
+
+  <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+
+
+  <script async src="https://badge.dimensions.ai/badge.js"></script>
+
+
+
+
+  <!-- Analytics -->
+  
+
+
+
+
+
+  <!-- Image Features -->
+  
+<!-- Medium Zoom JS -->
+<script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+<script defer src="/assets/al_img_tools/js/zoom.js"></script>
+
+
+
+
+
+  <!-- Scrolling Progress Bar -->
+  <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script>
+
+
+
+
+
+  <!-- Back to Top -->
+  
+  
+  
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script>
+  
+  <script>
+    addBackToTop();
+  </script>
+
+
+
+  <!-- Search -->
+  
+    
+<script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script>
+<ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys>
+<script src="/assets/al_search/js/search-setup.js"></script>
+<script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-publicações",
+          title: "publicações",
+          description: "Publicações em ordem cronológica reversa. A maioria dos artigos é acompanhada das provas mecanizadas e do código-fonte.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/pt/publicacoes/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "Publications in reverse chronological order. Most papers come with their mechanized proofs and source code.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-orientandos",
+          title: "orientandos",
+          description: "Alunos que oriento ou orientei na UFOP — doutorado, mestrado, trabalhos de conclusão de curso e iniciação científica.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/pt/orientandos/";
+          },
+        },{id: "nav-students",
+          title: "students",
+          description: "Students I advise or have advised at UFOP — PhD, MSc, undergraduate theses and undergraduate research.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/students/";
+          },
+        },{id: "nav-ensino",
+          title: "ensino",
+          description: "Disciplinas que leciono no Departamento de Computação (DECOM) da Universidade Federal de Ouro Preto.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/pt/ensino/";
+          },
+        },{id: "nav-teaching",
+          title: "teaching",
+          description: "Courses I teach at the Department of Computing (DECOM), Universidade Federal de Ouro Preto.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
+          },
+        },{id: "nav-blog",
+          title: "blog",
+          description: "Notas sobre teoria de tipos, assistentes de provas e verificação de programas.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-blog",
+          title: "blog",
+          description: "Notes on type theory, proof assistants and program verification.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "post-teoremas-de-ponto-fixo-e-suas-aplicações-knaster-tarski-e-banach-em-agda",
+        
+          title: "Teoremas de ponto fixo e suas aplicações: Knaster–Tarski e Banach em Agda",
+        
+        description: "Dois teoremas clássicos de ponto fixo — Knaster–Tarski, para funções monótonas em reticulados completos, e Banach, para contrações em espaços métricos completos — com demonstrações, formalizações em Agda e uma aplicação de cada um.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/pt/blog/2026/teoremas-de-ponto-fixo/";
+          
+        },
+      },{id: "post-fixed-point-theorems-and-their-applications-knaster-tarski-and-banach-in-agda",
+        
+          title: "Fixed-point theorems and their applications: Knaster–Tarski and Banach in Agda",
+        
+        description: "Two classic fixed-point theorems — Knaster–Tarski for monotone maps on complete lattices and Banach for contractions on complete metric spaces — with proofs, Agda formalizations and an application of each.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/fixed-point-theorems/";
+          
+        },
+      },{id: "post-verifying-assembly-programs-in-lean-separation-logic-and-a-verified-vcg",
+        
+          title: "Verifying assembly programs in Lean: separation logic and a verified VCG",
+        
+        description: "A guided tour of a small Lean 4 formalization: an assembly language, its operational semantics, a separation logic, a weakest-precondition calculus and a verification condition generator proved sound.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/separation-logic-assembly-lean/";
+          
+        },
+      },{id: "post-verificando-programas-assembly-em-lean-lógica-de-separação-e-um-vcg-verificado",
+        
+          title: "Verificando programas assembly em Lean: lógica de separação e um VCG verificado",
+        
+        description: "Um passeio guiado por uma pequena formalização em Lean 4: uma linguagem assembly, sua semântica operacional, uma lógica de separação, um cálculo de pré-condições mais fracas e um gerador de condições de verificação provado correto.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/pt/blog/2026/logica-de-separacao-assembly-lean/";
+          
+        },
+      },{id: "news-quatro-artigos-aceitos-no-sblp-2026-normalização-forte-para-pegs-bem-tipadas-uma-formalização-mecanizada-de-microkanren-em-agda-uma-semântica-mecanizada-de-ebpf-em-lean-e-uma-abordagem-baseada-em-pegs-para-casamento-de-padrões-em-árvores-sintáticas",
+          title: 'Quatro artigos aceitos no SBLP 2026: normalização forte para PEGs bem tipadas, uma...',
+          description: "",
+          section: "News",},{id: "news-four-papers-accepted-at-sblp-2026-strong-normalization-for-well-typed-pegs-a-mechanized-formalization-of-microkanren-in-agda-a-mechanized-semantics-for-ebpf-in-lean-and-a-peg-based-approach-for-syntax-tree-pattern-matching",
+          title: 'Four papers accepted at SBLP 2026: strong normalization for well-typed PEGs, a mechanized...',
+          description: "",
+          section: "News",},{id: "news-trophy-nosso-artigo-strong-normalization-for-well-typed-parsing-expression-grammars-em-coautoria-com-guilherme-drummond-elton-cardoso-e-samuel-feitosa-recebeu-o-prêmio-de-melhor-artigo-do-sblp-2026-as-provas-em-agda-estão-disponíveis-no-github",
+          title: '<img class="emoji" title=":trophy:" alt=":trophy:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f3c6.png" height="20" width="20"> Nosso artigo Strong Normalization for Well-Typed Parsing Expression Grammars, em coautoria com...',
+          description: "",
+          section: "News",},{id: "news-trophy-our-paper-strong-normalization-for-well-typed-parsing-expression-grammars-joint-work-with-guilherme-drummond-elton-cardoso-and-samuel-feitosa-received-the-best-paper-award-at-sblp-2026-the-agda-proofs-are-available-on-github",
+          title: '<img class="emoji" title=":trophy:" alt=":trophy:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f3c6.png" height="20" width="20"> Our paper Strong Normalization for Well-Typed Parsing Expression Grammars, joint work with...',
+          description: "",
+          section: "News",},{id: "news-nossos-artigos-do-sblp-2026-foram-apresentados-no-cbsoft-2026-as-provas-estão-disponíveis-no-github-do-grupo-lives",
+          title: 'Nossos artigos do SBLP 2026 foram apresentados no CBSoft 2026. As provas estão...',
+          description: "",
+          section: "News",},{id: "news-our-sblp-2026-papers-were-presented-at-cbsoft-2026-the-proofs-are-available-in-the-lives-group-github",
+          title: 'Our SBLP 2026 papers were presented at CBSoft 2026. The proofs are available...',
+          description: "",
+          section: "News",},{id: "news-três-artigos-aceitos-no-sbmf-2026-uma-conversão-verificada-para-a-forma-normal-de-greibach-o-lema-do-bombeamento-via-autômatos-com-pilha-e-uma-mecanização-de-lógicas-de-hoare-com-custo-de-recursos",
+          title: 'Três artigos aceitos no SBMF 2026: uma conversão verificada para a forma normal...',
+          description: "",
+          section: "News",},{id: "news-three-papers-accepted-at-sbmf-2026-a-machine-checked-greibach-normal-form-conversion-the-pumping-lemma-for-pushdown-automata-and-a-mechanization-of-resource-aware-hoare-logics",
+          title: 'Three papers accepted at SBMF 2026: a machine-checked Greibach normal form conversion, the...',
+          description: "",
+          section: "News",},{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/rodrigogribeiro", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=BuPTdyIAAAAJ", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script>
+<script src="/assets/al_search/js/shortcut-key.js"></script>
+
+
+  
+
+
+
+
+
+
+
+
+  </body>
+</html>

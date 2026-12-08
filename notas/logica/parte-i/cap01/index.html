@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <!-- Head -->
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <!-- Metadata, OpenGraph and Schema.org -->
+
+
+
+
+<!-- Standard metadata -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>
+  
+  
+    
+      1.2. Revisão de Programação Funcional | Rodrigo Geraldo Ribeiro
+    
+  
+</title>
+<meta name="author" content="Rodrigo Geraldo Ribeiro">
+<meta name="description" content="Personal page of Rodrigo Ribeiro, Professor at the Department of Computing, Universidade Federal de Ouro Preto (UFOP), Brazil. Programming languages, type theory and formal verification.
+">
+
+  <meta name="keywords" content="programming languages, type theory, formal verification, proof assistants, Agda, Coq, Rocq, Lean, Haskell, parsing, PEG">
+
+
+
+
+
+
+
+
+
+
+<!-- Security: Content Security Policy -->
+<!-- Permissive CSP suitable for academic websites. Allows external images, videos, and common embed services. -->
+<!-- To customize for your needs, see: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;">
+<style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style>
+
+<!-- Tailwind-first core styles -->
+<link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62">
+
+
+
+
+
+
+  <!-- Tocbot -->
+  <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.css" integrity="sha256-zTN0r+0OKaIv2xqeNNIYxNk0pWJ6+IqPGc1iDgVzWF0=" crossorigin="anonymous">
+
+
+<!-- Icons -->
+
+  
+<!-- Font Awesome -->
+<link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous">
+
+<!-- Academicons -->
+<link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous">
+
+<!-- Scholar Icons -->
+<link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous">
+
+
+
+<link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
+
+<!-- Code Syntax Highlighting -->
+<link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
+
+<!-- Styles -->
+
+
+
+
+
+  <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%CE%BB&lt;/text&gt;&lt;/svg&gt;">
+
+
+
+
+<link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1">
+
+<link rel="canonical" href="https://rodrigogribeiro.github.io/notas/logica/parte-i/cap01/">
+
+
+  <!-- Dark Mode -->
+  <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script>
+  <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark">
+  <script>
+    initTheme();
+  </script>
+
+
+
+
+
+
+
+  <!-- Image Features -->
+  
+
+
+
+
+
+  
+
+
+
+
+
+
+
+  <!-- Right-to-left support -->
+  
+
+
+
+
+
+
+
+
+  </head>
+
+  <!-- Body -->
+  <body class="fixed-top-nav ">
+    <!-- Header -->
+    <header><!-- Nav Bar -->
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation">
+    <div class="container">
+      
+        <a class="navbar-brand title font-weight-lighter" href="/pt/">
+          
+            
+              <span class="font-weight-bold">Rodrigo</span>
+            
+            Geraldo
+            Ribeiro
+          
+        </a>
+      
+      <!-- Navbar Toggle -->
+      <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav">
+        <ul class="navbar-nav navbar-menu-list flex-nowrap">
+          
+
+          <!-- About -->
+          <li class="nav-item ">
+            <a class="nav-link" href="/pt/">sobre
+              
+            </a>
+          </li>
+
+          <!-- Other pages -->
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/pt/publicacoes/">publicações
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/pt/orientandos/">orientandos
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/pt/ensino/">ensino
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+              
+                
+                <li class="nav-item ">
+                  <a class="nav-link" href="/pt/blog/">blog
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+          <!-- Language switch -->
+          <li class="nav-item">
+            <a class="nav-link" href="/notes/logic/part-i/ch01/" title="English version" hreflang="en">
+              <i class="fa-solid fa-language"></i> EN
+            </a>
+          </li>
+          
+            <!-- Search -->
+            <li class="nav-item">
+              <button id="search-toggle" type="button" title="Search" aria-label="Open search">
+                <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span>
+              </button>
+            </li>
+          
+          
+            <!-- Toogle theme mode -->
+            <li class="toggle-container">
+              <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme">
+                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
+                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
+                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+              </button>
+            </li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+    <!-- Scrolling Progress Bar -->
+    <progress id="progress" value="0">
+      <div class="progress-container">
+        <span class="progress-bar"></span>
+      </div>
+    </progress>
+  
+</header>
+
+
+    <!-- Content -->
+    <div class="container mt-5" role="main">
+      
+        
+        
+        
+          <div class="row">
+            <!-- sidebar, which will move to the top on a small screen -->
+            <div class="col-sm-3">
+              <nav id="toc-sidebar" class="sticky-top toc toc-sidebar" aria-label="Table of contents" data-toc-collapse="expanded" data-toc-collapse-depth=""></nav>
+            </div>
+            <!-- main content area -->
+            <div class="col-sm-9">
+
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">1.2. Revisão de Programação Funcional</h1>
+    <p class="post-description"></p>
+  </header>
+
+  <article>
+    <link rel="stylesheet" href="/notas/logica/verso-vars.css">
+<link rel="stylesheet" href="/notas/logica/verso-site.css">
+<link rel="stylesheet" href="/notas/logica/-verso-data/tippy-border.css">
+<link rel="stylesheet" href="/notas/logica/-verso-data/katex/katex.css">
+<script src="/notas/logica/-verso-data/katex/katex.js"></script>
+<script src="/notas/logica/-verso-data/katex/math.js"></script>
+<script src="/notas/logica/-verso-data/popper.min.js"></script>
+<script src="/notas/logica/-verso-data/tippy-bundle.umd.min.js"></script>
+<script src="/notas/logica/verso-hovers.js"></script>
+<div class="verso">
+<p class="verso-contents-link"><a href="/notas/logica/">↑ Sumário</a></p>
+<div class="content-wrapper">
+          <nav class="prev-next-buttons">
+            <a class="local-button active" href="/notas/logica/parte-i/cap00/#cap-00" rel="prev" title="1.1. Introdução"><span class="arrow">←</span><span class="where">1.1. Introdução</span></a><a class="local-button active" href="/notas/logica/parte-i/cap02/#cap-02" rel="next" title="1.3. Lógica Proposicional: Intuicionismo e Dedução Natural"><span class="where">1.3. Lógica Proposicional: Intuicionismo e Dedução Natural</span><span class="arrow">→</span></a></nav>
+          <section>
+            
+            <p>
+              Antes de estudarmos lógica e assistentes de provas, vamos revisar alguns
+conceitos de programação funcional usando a linguagem Haskell. Há dois
+objetivos neste capítulo. O primeiro é relembrar a forma de programar com
+tipos de dados algébricos, casamento de padrão e funções de alta ordem, que
+serão usados intensamente em Lean. O segundo é apresentar, de forma ainda
+informal, as noções de <em>sistema de tipos</em> e sua relação com a <em>lógica</em> — a
+ideia de que tipos podem ser lidos como proposições e programas como
+demonstrações. Essa ideia será o fio condutor de todo o curso.</p>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Haskell">
+                1.2.1. Haskell</h2>
+              <p>
+                Haskell é uma linguagem funcional <em>estaticamente tipada</em> e com <em>avaliação não
+estrita</em> (preguiçosa). Neste capítulo, a característica que mais nos interessa
+é a primeira.</p>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Haskell--Tipagem-est___tica">
+                  1.2.1.1. Tipagem estática</h3>
+                <p>
+                  Dizer que Haskell é estaticamente tipada significa que toda expressão possui
+um tipo associado, determinado em tempo de compilação. Programas que não
+respeitam os tipos são rejeitados antes de serem executados. Considere a
+seguinte definição:</p>
+                <pre>wacky = not '1'
+</pre>
+<p>
+                  O compilador rejeita esse código com a mensagem:</p>
+                <pre>• Couldn't match expected type ‘Bool’ with actual type ‘Char’
+    • In the expression: not '1'
+      In an equation for ‘wacky’: wacky = not '1'
+   |
+36 | wacky = not '1'
+   |         ^^^^^^
+</pre>
+<p>
+                  O motivo do erro é que a função <code>not</code> possui o tipo <code>Bool -&gt; Bool</code>, enquanto o
+literal <code>'1'</code> possui o tipo <code>Char</code>. Logo, não é possível aplicar <code>not</code> a <code>'1'</code>:
+o tipo do argumento não corresponde ao tipo esperado pela função. O lema
+associado a sistemas de tipos estáticos, cunhado por Robin Milner, resume essa
+filosofia: <em>"Well-typed programs cannot go wrong!"</em> — programas bem tipados não
+cometem certos erros durante a execução.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Haskell--Tipos-b___sicos___-listas-e-tuplas">
+                  1.2.1.2. Tipos básicos, listas e tuplas</h3>
+                <p>
+                  Haskell oferece os tipos primitivos usuais: <code>Int</code> (com valores como <code>0</code>, <code>1</code>,
+<code>-3</code>), <code>Char</code> (como <code>'a'</code> e <code>'1'</code>) e tipos de ponto flutuante (<code>Float</code> e
+<code>Double</code>). A partir deles, podemos construir tipos compostos. Listas são
+sequências homogêneas de elementos:</p>
+                <pre>empty :: [a]
+empty = []
+
+oneTwo :: [Int]
+oneTwo = [1, 2]
+</pre>
+<p>
+                  Observe que o tipo de <code>empty</code> é <code>[a]</code>: a lista vazia é uma lista de elementos
+de <em>qualquer</em> tipo <code>a</code>. Tuplas agrupam um número fixo de valores, possivelmente
+de tipos diferentes. O caso degenerado é a tupla vazia <code>()</code>, cujo único valor é
+também escrito <code>()</code>:</p>
+                <pre>p0 :: ()
+p0 = ()
+
+p2 :: (Int, Char)
+p2 = (0, 'a')
+
+p3 :: (Int, Bool, String)
+p3 = (-1, False, "")
+</pre></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Haskell--Fun______es-e-tipos-de-dados">
+                  1.2.1.3. Funções e tipos de dados</h3>
+                <p>
+                  Funções são declaradas por equações, normalmente precedidas de sua assinatura
+de tipo:</p>
+                <pre>add2 :: Int -&gt; Int
+add2 n = n + 2
+</pre>
+<p>
+                  Novos tipos são introduzidos com a palavra reservada <code>data</code>, que lista os
+<em>construtores</em> do tipo e os argumentos de cada um. O tipo abaixo representa
+pares, e é parametrizado pelos tipos <code>a</code> e <code>b</code> de suas componentes:</p>
+                <pre>data Pair a b = MkPair a b
+
+sample :: Pair Int Bool
+sample = MkPair 1 True
+</pre></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Haskell--Fun______es-de-alta-ordem">
+                  1.2.1.4. Funções de alta ordem</h3>
+                <p>
+                  Haskell é uma linguagem funcional: funções são objetos de primeira classe,
+podendo ser passadas como argumento, retornadas como resultado e armazenadas
+em estruturas de dados. O exemplo clássico é a função <code>map</code>, que aplica uma
+função a cada elemento de uma lista:</p>
+                <pre>map :: (a -&gt; b) -&gt; [a] -&gt; [b]
+map _ [] = []
+map f (x : xs) = f x : map f xs
+</pre>
+<p>
+                  Usando <code>map</code> e a aplicação parcial do operador de multiplicação, podemos
+definir uma função que dobra todos os elementos de uma lista:</p>
+                <pre>doubleAll :: [Int] -&gt; [Int]
+doubleAll = map (* 2)
+</pre>
+<pre>$&gt; doubleAll [1,2,3]
+[2,4,6]
+</pre></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Haskell--Tipos-recursivos-e-casamento-de-padr___o">
+                  1.2.1.5. Tipos recursivos e casamento de padrão</h3>
+                <p>
+                  Tipos de dados podem ser recursivos, isto é, construtores podem receber
+argumentos do próprio tipo sendo definido. Árvores binárias são o exemplo
+típico:</p>
+                <pre>data Tree a
+   = Leaf
+   | Node a (Tree a) (Tree a)
+</pre>
+<p>
+                  Uma árvore é ou uma folha vazia (<code>Leaf</code>) ou um nó contendo um valor e duas
+subárvores. A árvore cuja raiz é 3, com filho esquerdo 4 (que por sua vez tem
+os filhos 3 e 1) e filho direito 1, e em que o nó 3 do segundo nível possui os
+filhos 5 e 2, é representada por:</p>
+                <pre>tree :: Tree Int
+tree = Node 3 (Node 4 (Node 3 (Node 5 Leaf Leaf)
+                              (Node 2 Leaf Leaf))
+                      (Node 1 Leaf Leaf))
+              (Node 1 Leaf Leaf)
+</pre>
+<p>
+                  Funções sobre tipos recursivos são naturalmente definidas por recursão e
+<em>casamento de padrão</em>: há uma equação para cada construtor. A altura de uma
+árvore é zero para a folha e, para um nó, um mais a maior das alturas das
+subárvores:</p>
+                <pre>height :: Tree a -&gt; Int
+height Leaf = 0
+height (Node _ l r) = 1 + max (height l)
+                              (height r)
+</pre></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Haskell--Polimorfismo-e-infer___ncia">
+                  1.2.1.6. Polimorfismo e inferência</h3>
+                <p>
+                  Os tipos de <code>empty</code>, <code>map</code> e <code>height</code> mencionam variáveis de tipo (<code>a</code>, <code>b</code>).
+Haskell provê suporte ao chamado <em>polimorfismo paramétrico</em>: uma mesma
+definição funciona uniformemente para qualquer instanciação dessas variáveis.
+Adicionalmente, compiladores Haskell realizam <em>inferência de tipos</em>, permitindo
+omitir a maioria das anotações de tipos: o compilador é capaz de deduzir, por
+exemplo, que <code>height</code> tem tipo <code>Tree a -&gt; Int</code> sem que o programador o
+informe.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Exemplo___-um-interpretador-tipado">
+                1.2.2. Exemplo: um interpretador tipado</h2>
+              <p>
+                Para consolidar esses conceitos, vamos implementar um interpretador para uma
+pequena linguagem de expressões. O interpretador será formado por dois
+componentes: um algoritmo para calcular o <em>tipo</em> de uma expressão (um
+verificador de tipos) e um algoritmo para <em>executá-la</em>. Além de exercitar
+Haskell, este exemplo servirá de base para entendermos o funcionamento de
+assistentes de provas como Lean: em essência, o núcleo de Lean é também um
+verificador de tipos, apenas para uma linguagem muito mais expressiva.</p>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Exemplo___-um-interpretador-tipado--Sintaxe">
+                  1.2.2.1. Sintaxe</h3>
+                <p>
+                  A linguagem considerada possui números, constantes booleanas, adição, teste
+de igualdade e expressões condicionais. Sua gramática é:
+<code class="math display">\begin{array}{lcl} e &amp; \to &amp; n \\ &amp; \mid &amp; \textit{true} \\ &amp; \mid &amp; \textit{false} \\ &amp; \mid &amp; e + e \\ &amp; \mid &amp; e == e \\ &amp; \mid &amp; \textrm{if } e \textrm{ then } e \textrm{ else } e \end{array}</code></p>
+                <p>
+                  Representamos a árvore de sintaxe abstrata (AST) por um tipo de dados com um
+construtor para cada alternativa da gramática:</p>
+                <pre>data Exp
+  = ENum Int
+  | ETrue | EFalse
+  | EAdd Exp Exp
+  | EEq Exp Exp
+  | EIf Exp Exp Exp
+</pre>
+<p>
+                  De acordo com essa representação, o programa <code>if 1 == 3 then 2 else 5</code> é
+representado por:</p>
+                <pre>ex1 :: Exp
+ex1 = EIf (EEq (ENum 1) (ENum 3))
+          (ENum 2)
+          (ENum 5)
+</pre></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Exemplo___-um-interpretador-tipado--Sistema-de-tipos">
+                  1.2.2.2. Sistema de tipos</h3>
+                <p>
+                  Nem toda expressão sintaticamente válida possui significado. Considere a
+expressão <code>true + 2</code>: não há resultado sensato para somar um booleano a um
+número. Para descartar tais expressões <em>antes</em> de executá-las, vamos
+classificá-las utilizando tipos. Nossa linguagem possui apenas dois tipos:
+<code class="math display">\tau \to \textrm{int} \mid \textrm{bool}</code></p>
+                <p>
+                  representados em Haskell por:</p>
+                <pre>data Ty = INT | BOOL deriving Eq
+</pre>
+<p>
+                  O sistema de tipos é definido por <em>regras de inferência</em>. Cada regra tem a
+forma de uma fração: acima da linha ficam as <em>premissas</em> e abaixo a
+<em>conclusão</em>. Lemos uma regra como "se as premissas valem, então a conclusão
+vale". Regras sem premissas são <em>axiomas</em>. Constantes possuem tipos fixos:
+<code class="math display">\frac{}{n : \textrm{int}} \qquad \frac{}{\textit{true} : \textrm{bool}} \qquad \frac{}{\textit{false} : \textrm{bool}}</code></p>
+                <p>
+                  A adição exige dois inteiros; a igualdade exige dois operandos de um mesmo
+tipo <code class="math inline">\tau</code> qualquer e produz um booleano:
+<code class="math display">\frac{e_1 : \textrm{int} \quad e_2 : \textrm{int}}{e_1 + e_2 : \textrm{int}} \qquad \frac{e_1 : \tau \quad e_2 : \tau}{e_1 == e_2 : \textrm{bool}}</code></p>
+                <p>
+                  Por fim, o condicional exige que a condição seja booleana e que os dois ramos
+tenham o mesmo tipo, que será o tipo da expressão inteira:
+<code class="math display">\frac{e_1 : \textrm{bool} \quad e_2 : \tau \quad e_3 : \tau}{\textrm{if } e_1 \textrm{ then } e_2 \textrm{ else } e_3 : \tau}</code></p>
+                <p>
+                  Para mostrar que uma expressão é bem tipada, construímos uma <em>derivação</em>: uma
+árvore de aplicações de regras cuja raiz é o julgamento desejado e cujas folhas
+são axiomas. Por exemplo, a expressão <code>if 1 == 3 then 5 else 3</code> é bem tipada,
+como atesta a derivação:
+<code class="math display">\dfrac{\dfrac{\dfrac{}{1 : \textrm{int}} \quad \dfrac{}{3 : \textrm{int}}}{1 == 3 : \textrm{bool}} \quad \dfrac{}{5 : \textrm{int}} \quad \dfrac{}{3 : \textrm{int}}}{\textrm{if } 1 == 3 \textrm{ then } 5 \textrm{ else } 3 : \textrm{int}}</code></p>
+                <p>
+                  Já para <code>true + 2</code> não existe derivação: a única regra cuja conclusão tem a
+forma <code class="math inline">e_1 + e_2 : \tau</code> exige <code class="math inline">\textit{true} : \textrm{int}</code>, que não é
+derivável.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Exemplo___-um-interpretador-tipado--Verificador-de-tipos">
+                  1.2.2.3. Verificador de tipos</h3>
+                <p>
+                  O sistema de tipos acima é <em>dirigido pela sintaxe</em>: para cada forma de
+expressão há exatamente uma regra aplicável. Isso permite transformá-lo
+diretamente em um algoritmo. A função <code>tc</code> recebe uma expressão e retorna
+<code>Just t</code> caso ela tenha tipo <code>t</code>, ou <code>Nothing</code> caso seja mal tipada. Usamos a
+notação <code>do</code> da mônada <code>Maybe</code> para propagar falhas automaticamente:</p>
+                <pre>tc :: Exp -&gt; Maybe Ty
+tc (ENum _) = return INT
+tc ETrue    = return BOOL
+tc EFalse   = return BOOL
+tc (EAdd e1 e2) = do
+  t1 &lt;- tc e1
+  t2 &lt;- tc e2
+  case (t1, t2) of
+    (INT, INT) -&gt; return INT
+    _ -&gt; fail "type error"
+tc (EEq e1 e2) = do
+  t1 &lt;- tc e1
+  t2 &lt;- tc e2
+  if t1 == t2 then return BOOL
+  else fail "type error"
+tc (EIf e1 e2 e3) = do
+  t1 &lt;- tc e1
+  t2 &lt;- tc e2
+  t3 &lt;- tc e3
+  if t1 == BOOL &amp;&amp; t2 == t3 then return t2
+  else fail "type error"
+</pre>
+<p>
+                  Observe a correspondência direta entre cada equação de <code>tc</code> e a regra de
+inferência correspondente: as chamadas recursivas verificam as premissas e o
+teste final verifica as restrições entre os tipos. Na mônada <code>Maybe</code>, <code>fail</code>
+produz <code>Nothing</code>.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Exemplo___-um-interpretador-tipado--Interpretador">
+                  1.2.2.4. Interpretador</h3>
+                <p>
+                  Para implementar o interpretador, precisamos de um tipo para representar os
+<em>valores</em> (resultados) das expressões:</p>
+                <pre>data Val = VInt Int | VBool Bool deriving Eq
+</pre>
+<p>
+                  Algumas funções auxiliares simplificam a definição. A soma só faz sentido
+sobre inteiros; a comparação, sobre valores de mesma natureza; e precisamos
+testar se um valor é o booleano verdadeiro:</p>
+                <pre>addVal :: Val -&gt; Val -&gt; Maybe Val
+addVal (VInt n1) (VInt n2) = return $ VInt (n1 + n2)
+addVal _ _ = Nothing
+
+eqVal :: Val -&gt; Val -&gt; Maybe Val
+eqVal (VInt n1) (VInt n2)   = return $ VBool (n1 == n2)
+eqVal (VBool b1) (VBool b2) = return $ VBool (b1 == b2)
+eqVal _ _ = Nothing
+
+valTrue :: Val -&gt; Bool
+valTrue v = v == VBool True
+</pre>
+<p>
+                  O interpretador propriamente dito avalia recursivamente as subexpressões e
+combina os resultados:</p>
+                <pre>interp :: Exp -&gt; Maybe Val
+interp (ENum n) = return (VInt n)
+interp ETrue    = return (VBool True)
+interp EFalse   = return (VBool False)
+interp (EAdd e1 e2) = do
+  v1 &lt;- interp e1
+  v2 &lt;- interp e2
+  addVal v1 v2
+interp (EEq e1 e2) = do
+  v1 &lt;- interp e1
+  v2 &lt;- interp e2
+  eqVal v1 v2
+interp (EIf e1 e2 e3) = do
+  v1 &lt;- interp e1
+  if valTrue v1 then interp e2
+  else interp e3
+</pre>
+<p>
+                  Note que o interpretador ainda precisa lidar com falhas (<code>Nothing</code>) nos casos
+em que os valores não são do formato esperado. Uma propriedade fundamental que
+esperamos — e que poderemos <em>demonstrar</em> quando tivermos as ferramentas
+adequadas — é a <em>segurança de tipos</em>: se <code>tc e = Just t</code>, então <code>interp e</code>
+nunca falha e produz um valor do tipo <code>t</code>. Isso é exatamente o lema de Milner
+mencionado acima. Isso conclui o nosso exemplo inicial de um interpretador.</p>
+                </section>
+              </section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Tipos-e-L___gica">
+                1.2.3. Tipos e Lógica</h2>
+              <p>
+                O sistema de tipos de Haskell é suficientemente expressivo para representar
+fatos simples da lógica proposicional. De maneira intuitiva, podemos entender
+tipos polimórficos formados apenas por variáveis e pelo construtor de funções
+<code>-&gt;</code> como fórmulas da lógica proposicional construídas apenas com a
+implicação: as variáveis de tipo fazem o papel das proposições atômicas e <code>-&gt;</code>
+o papel de <code class="math inline">\to</code>.</p>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Tipos-e-L___gica--Um-exemplo">
+                  1.2.3.1. Um exemplo</h3>
+                <p>
+                  A seguinte fórmula é uma tautologia da lógica proposicional:
+<code class="math display">(B \to C) \to (A \to B) \to (A \to C)</code></p>
+                <p>
+                  Ela pode ser provada pelo seguinte argumento informal:</p>
+                <ul>
+                  <li>
+                    <p>
+                      Suponha que <code class="math inline">B \to C</code> e que <code class="math inline">A \to B</code>. Suponha também que <code class="math inline">A</code>.</p>
+                    </li>
+                  <li>
+                    <p>
+                      Como <code class="math inline">A \to B</code> e <code class="math inline">A</code>, temos que <code class="math inline">B</code>.</p>
+                    </li>
+                  <li>
+                    <p>
+                      Como <code class="math inline">B \to C</code> e <code class="math inline">B</code>, temos que <code class="math inline">C</code>.</p>
+                    </li>
+                  <li>
+                    <p>
+                      Portanto, <code class="math inline">A \to C</code>.</p>
+                    </li>
+                  </ul>
+                <p>
+                  O ponto central é que esse argumento pode ser representado como uma função
+Haskell. A fórmula é representada pelo tipo:</p>
+                <pre>comp :: forall a b c. (b -&gt; c) -&gt; (a -&gt; b) -&gt; (a -&gt; c)
+</pre>
+<p>
+                  e uma expressão com esse tipo tem a mesma estrutura da demonstração. Vamos
+construí-la passo a passo, seguindo o argumento:</p>
+                <ol start="1">
+                  <li>
+                    <p>
+                      Suposições são representadas como variáveis. As suposições <code class="math inline">B \to C</code> e
+   <code class="math inline">A \to B</code> serão as variáveis <code>bc</code> e <code>ab</code>, e a suposição <code class="math inline">A</code> será a
+   variável <code>a</code>:</p>
+                    <pre>comp bc ab a = _
+</pre>
+</li>
+                  <li>
+                    <p>
+                      A dedução de <code class="math inline">B</code> a partir de <code class="math inline">A \to B</code> e <code class="math inline">A</code> corresponde a uma
+   <em>aplicação de função</em>: <code>ab a</code>.</p>
+                    </li>
+                  <li>
+                    <p>
+                      Da mesma forma, deduzimos <code class="math inline">C</code> a partir de <code class="math inline">B \to C</code> e de <code class="math inline">B</code> aplicando
+   <code>bc</code>:</p>
+                    <pre>comp :: forall a b c. (b -&gt; c) -&gt; (a -&gt; b) -&gt; (a -&gt; c)
+comp bc ab a
+   = let
+       pb :: b
+       pb = ab a
+     in bc pb
+</pre>
+</li>
+                  </ol>
+                <p>
+                  O resultado é simplesmente a composição de funções! Suposições correspondem a
+variáveis (parâmetros), o uso de uma implicação (<em>modus ponens</em>) corresponde à
+aplicação de função, e provar uma implicação corresponde a definir uma função.
+Essa correspondência, que tornaremos precisa nos próximos capítulos, é
+conhecida como <em>isomorfismo de Curry-Howard</em>.</p>
+                <p>
+                  Em Lean, a mesma demonstração pode ser escrita de forma quase idêntica, agora
+tratando <code class="math inline">A</code>, <code class="math inline">B</code> e <code class="math inline">C</code> como proposições (elementos de <code class="hl lean inline" data-lean-context="examples"><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span></code>):</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.namespace-13958" data-verso-hover="0">namespace</span><span class="inter-text"> </span><span class="unknown token" data-binding="">Cap01</span><span class="inter-text">
+
+</span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.theorem-13975">theorem</span><span class="inter-text"> </span><span class="const token" data-binding="const-Cap01.comp" data-verso-hover="17" id="Cap01___comp">comp</span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">C</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-14430969920833713138" data-verso-hover="16">Prop</span><span class="unknown token" data-binding="">}</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">C</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="unknown token" data-binding="">(</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="18">A</span><span class="inter-text"> </span><span class="unknown token" data-binding="">→</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.6" data-verso-hover="18">C</span><span class="unknown token" data-binding="">)</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text">
+  </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.fun-14048">fun</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.24" data-verso-hover="19">bc</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.28" data-verso-hover="20">ab</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.32" data-verso-hover="21">a</span><span class="inter-text"> </span><span class="unknown token" data-binding="">=&gt;</span><span class="inter-text">
+    </span><span class="keyword token" data-binding="kw-occ-Lean.Parser.Term.let-14067" data-verso-hover="22">let</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.34" data-verso-hover="23">pb</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.4" data-verso-hover="18">B</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.28" data-verso-hover="20">ab</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.32" data-verso-hover="21">a</span><span class="inter-text">
+    </span><span class="var token" data-binding="var-_uniq.24" data-verso-hover="19">bc</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.34" data-verso-hover="23">pb</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code></section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Tipos-e-L___gica--Por-que-n___o-usar-Haskell-para-provas___">
+                  1.2.3.2. Por que não usar Haskell para provas?</h3>
+                <p>
+                  Diante do exemplo anterior, é natural perguntar: podemos então usar Haskell
+para desenvolver programas e demonstrações sobre esses programas? A resposta é
+<em>não</em>. Apesar de expressiva, Haskell não impõe restrições importantes para que
+quaisquer programas possam ser interpretados como demonstrações. Em
+particular, Haskell permite o uso de <em>exceções</em> e de <em>não terminação</em>.</p>
+                <p>
+                  Com exceções, podemos definir um valor de qualquer tipo, e consequentemente
+"provar" qualquer fórmula:</p>
+                <pre>cheat :: forall a. a
+cheat = error "Cheating..."
+
+absurd :: forall a b. a -&gt; b
+absurd = cheat
+</pre>
+<p>
+                  O tipo de <code>absurd</code> corresponde à fórmula <code class="math inline">A \to B</code>, que certamente não é uma
+tautologia. O mesmo efeito pode ser obtido com uma definição que não termina:</p>
+                <pre>loop :: forall a . a
+loop = loop
+</pre>
+<p>
+                  Para desenvolvermos demonstrações sem o risco de trapaças como essas, devemos
+usar linguagens que as evitem. Atualmente existem diversos <em>assistentes de
+provas</em> que possuem sistemas de tipos expressivos e que evitam os problemas de
+Haskell: não há exceções arbitrárias, e todas as funções devem terminar. Em
+Lean, a tentativa de definir <code>loop</code> é rejeitada:</p>
+                <code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.definition-15353">def</span><span class="inter-text"> </span><span class="has-info error"><span class="hover-container"><span class="hover-info messages"><code class="verso-message error"><span class="text"></span><span class="text">fail to show termination for</span><span class="text">
+  </span><span class="text">Cap01.loop</span><span class="text"></span><span class="text">
+</span><span class="text">with errors</span><span class="text">
+</span><span class="text"></span><span class="text">failed to infer structural recursion:</span><span class="text">
+</span><span class="text"></span><span class="text"></span><span class="text"></span><span class="text">Not considering parameter </span><span class="highlighted"><span class="inter-text"></span><span class="var token" data-binding="var-_uniq.12" data-verso-hover="24">α</span><span class="inter-text"></span></span><span class="text"> of </span><span class="text">Cap01.loop</span><span class="text">:</span><span class="text">
+  </span><span class="text">it is unchanged in the recursive calls</span><span class="text">
+</span><span class="text">no parameters suitable for structural recursion</span><span class="text">
+</span><span class="text">
+</span><span class="text">well-founded recursion cannot be used, `</span><span class="text">Cap01.loop</span><span class="text">` does not take any (non-fixed) arguments</span></code></span></span><span class="const token" data-binding="const-Cap01.loop" data-verso-hover="25" id="Cap01___loop">loop</span></span><span class="inter-text"> </span><span class="unknown token" data-binding="">{</span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="sort token" data-binding="sort-7243200735919010059" data-verso-hover="26">Type</span><span class="unknown token" data-binding="">}</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.2" data-verso-hover="24">α</span><span class="inter-text"> </span><span class="unknown token" data-binding="">:=</span><span class="inter-text"> </span><a href="/notas/logica/parte-i/cap01/#Cap01___loop" title="Definition of example"><span class="const token" data-binding="const-Cap01.loop" data-verso-hover="25">loop</span></a><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><pre class="hl lean lean-output error"><span class="verso-message"><span class="text"></span><span class="text"></span><span class="text">fail to show termination for</span><span class="text">
+  </span><span class="text">Cap01.loop</span><span class="text"></span><span class="text">
+</span><span class="text">with errors</span><span class="text">
+</span><span class="text"></span><span class="text">failed to infer structural recursion:</span><span class="text">
+</span><span class="text"></span><span class="text"></span><span class="text"></span><span class="text">Not considering parameter </span><span class="highlighted"><span class="var token" data-binding="var-_uniq.12" data-verso-hover="24">α</span></span><span class="text"> of </span><span class="text">Cap01.loop</span><span class="text">:</span><span class="text">
+  </span><span class="text">it is unchanged in the recursive calls</span><span class="text">
+</span><span class="text">no parameters suitable for structural recursion</span><span class="text">
+</span><span class="text">
+</span><span class="text">well-founded recursion cannot be used, `</span><span class="text">Cap01.loop</span><span class="text">` does not take any (non-fixed) arguments</span></span></pre>
+<code class="hl lean block" data-lean-context="examples"><span class="keyword token" data-binding="kw-occ-Lean.Parser.Command.end-15744" data-verso-hover="15">end</span><span class="inter-text"> </span><span class="unknown token" data-binding="">Cap01</span><span class="inter-text">
+</span><span class="unknown token" data-binding=""></span></code><p>
+                  Neste curso utilizaremos a linguagem Lean para o desenvolvimento de
+demonstrações. Antes disso, porém, precisamos entender melhor o lado lógico da
+correspondência: o que exatamente é uma demonstração, e quais demonstrações
+correspondem a programas. Esse é o assunto do próximo capítulo.</p>
+                </section>
+              <section>
+                <h3 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Tipos-e-L___gica--Refer___ncias">
+                  1.2.3.3. Referências</h3>
+                <ul>
+                  <li>
+                    <p>
+                      LIPOVACA, Miran. <em>Learn You a Haskell for Great Good</em>. No Starch Press, 2011.
+  Disponível on-line em <a href="http://learnyouahaskell.com/" rel="external nofollow noopener" target="_blank">learnyouahaskell.com</a>.</p>
+                    </li>
+                  <li>
+                    <p>
+                      PIERCE, Benjamin. <em>Types and Programming Languages</em>. MIT Press, 2002.</p>
+                    </li>
+                  </ul>
+                </section>
+              </section>
+            <section>
+              <h2 id="L___gica-Aplicada-___-Computa______o-___-Notas-de-Aula--Parte-I-___-Fundamentos--Revis___o-de-Programa______o-Funcional--Exerc___cios">
+                1.2.4. Exercícios</h2>
+              <ol start="1">
+                <li>
+                  <p>
+                    Defina em Haskell as funções <code>size :: Tree a -&gt; Int</code>, que conta o número de
+   nós de uma árvore, e <code>mirror :: Tree a -&gt; Tree a</code>, que troca as subárvores
+   esquerda e direita de cada nó.</p>
+                  </li>
+                <li>
+                  <p>
+                    Defina <code>mapTree :: (a -&gt; b) -&gt; Tree a -&gt; Tree b</code> e verifique que
+   <code>height (mapTree f t) == height t</code> para alguns exemplos. Por que esses
+   testes não constituem uma demonstração?</p>
+                  </li>
+                <li>
+                  <p>
+                    Estenda a linguagem de expressões com a multiplicação <code>e * e</code> e o operador
+   lógico <code>e &amp;&amp; e</code>. Escreva as regras de tipagem correspondentes e atualize
+   <code>tc</code> e <code>interp</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Construa a derivação de tipos para a expressão
+   <code>if (1 + 2) == 3 then true else false</code>. Explique por que a expressão
+   <code>if 1 then 2 else 3</code> não possui derivação.</p>
+                  </li>
+                <li>
+                  <p>
+                    Para cada fórmula abaixo, escreva uma função Haskell cujo tipo a represente
+   (ou argumente por que isso não é possível sem trapaça):
+   (a) <code class="math inline">A \to A</code>; (b) <code class="math inline">A \to B \to A</code>;
+   (c) <code class="math inline">(A \to B \to C) \to (B \to A \to C)</code>; (d) <code class="math inline">A \to B</code>.</p>
+                  </li>
+                <li>
+                  <p>
+                    Escreva em Lean provas das fórmulas (a)–(c) do exercício anterior, no estilo
+   de <code class="hl lean inline" data-lean-context="examples"><a href="/notas/logica/parte-i/cap01/#Cap01___comp" title="Definition of example"><span class="const token" data-binding="const-Cap01.comp" data-verso-hover="17">Cap01.comp</span></a></code>.
+</p>
+                  </li>
+                </ol>
+              </section>
+            </section>
+          <nav class="prev-next-buttons">
+            <a class="local-button active" href="/notas/logica/parte-i/cap00/#cap-00" rel="prev" title="1.1. Introdução"><span class="arrow">←</span><span class="where">1.1. Introdução</span></a><a class="local-button active" href="/notas/logica/parte-i/cap02/#cap-02" rel="next" title="1.3. Lógica Proposicional: Intuicionismo e Dedução Natural"><span class="where">1.3. Lógica Proposicional: Intuicionismo e Dedução Natural</span><span class="arrow">→</span></a></nav>
+          </div>
+</div>
+
+  </article>
+
+  
+
+  
+    
+
+
+  
+</div>
+</div>
+          </div>
+        
+      
+    </div>
+
+    <!-- Footer -->
+    
+
+
+  <footer class="fixed-bottom" role="contentinfo">
+    <div class="container mt-0">
+      
+  © Copyright 2026
+  Rodrigo
+  Geraldo
+  Ribeiro. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>.
+
+  
+  
+    Last updated: December 08, 2026.
+  
+
+    </div>
+  </footer>
+
+
+
+    <!-- JavaScripts -->
+    <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script>
+
+<!-- Core navigation/runtime scripts -->
+<script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script>
+
+
+
+  <!-- Masonry & imagesLoaded -->
+  <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script>
+
+
+
+  <!-- Charts and Diagrams -->
+  
+
+
+
+
+
+
+
+  <!-- Math and Tikzjax -->
+  
+<script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
+<script src="/assets/al_math/js/mathjax-setup.js"></script>
+
+
+
+
+
+<!-- Tooltips & popovers runtime -->
+<script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script>
+
+
+
+
+
+  <!-- Tocbot -->
+  <script defer src="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.min.js" integrity="sha256-lo/r+jQ81wWrxdIiiiEEd538z4+dTJTt+leOuAS7GCw=" crossorigin="anonymous"></script>
+
+
+<!-- Load Common JS -->
+<script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script>
+<script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script>
+<script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script>
+
+<!-- Jupyter Open External Links New Tab -->
+<script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script>
+
+<!-- Badges -->
+
+  <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+
+
+  <script async src="https://badge.dimensions.ai/badge.js"></script>
+
+
+
+
+  <!-- Analytics -->
+  
+
+
+
+
+
+  <!-- Image Features -->
+  
+<!-- Medium Zoom JS -->
+<script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+<script defer src="/assets/al_img_tools/js/zoom.js"></script>
+
+
+
+
+
+  <!-- Scrolling Progress Bar -->
+  <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script>
+
+
+
+
+
+  <!-- Back to Top -->
+  
+  
+  
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script>
+  
+  <script>
+    addBackToTop();
+  </script>
+
+
+
+  <!-- Search -->
+  
+    
+<script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script>
+<ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys>
+<script src="/assets/al_search/js/search-setup.js"></script>
+<script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-publicações",
+          title: "publicações",
+          description: "Publicações em ordem cronológica reversa. A maioria dos artigos é acompanhada das provas mecanizadas e do código-fonte.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/pt/publicacoes/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "Publications in reverse chronological order. Most papers come with their mechanized proofs and source code.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-orientandos",
+          title: "orientandos",
+          description: "Alunos que oriento ou orientei na UFOP — doutorado, mestrado, trabalhos de conclusão de curso e iniciação científica.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/pt/orientandos/";
+          },
+        },{id: "nav-students",
+          title: "students",
+          description: "Students I advise or have advised at UFOP — PhD, MSc, undergraduate theses and undergraduate research.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/students/";
+          },
+        },{id: "nav-ensino",
+          title: "ensino",
+          description: "Disciplinas que leciono no Departamento de Computação (DECOM) da Universidade Federal de Ouro Preto.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/pt/ensino/";
+          },
+        },{id: "nav-teaching",
+          title: "teaching",
+          description: "Courses I teach at the Department of Computing (DECOM), Universidade Federal de Ouro Preto.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
+          },
+        },{id: "nav-blog",
+          title: "blog",
+          description: "Notas sobre teoria de tipos, assistentes de provas e verificação de programas.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-blog",
+          title: "blog",
+          description: "Notes on type theory, proof assistants and program verification.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "post-teoremas-de-ponto-fixo-e-suas-aplicações-knaster-tarski-e-banach-em-agda",
+        
+          title: "Teoremas de ponto fixo e suas aplicações: Knaster–Tarski e Banach em Agda",
+        
+        description: "Dois teoremas clássicos de ponto fixo — Knaster–Tarski, para funções monótonas em reticulados completos, e Banach, para contrações em espaços métricos completos — com demonstrações, formalizações em Agda e uma aplicação de cada um.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/pt/blog/2026/teoremas-de-ponto-fixo/";
+          
+        },
+      },{id: "post-fixed-point-theorems-and-their-applications-knaster-tarski-and-banach-in-agda",
+        
+          title: "Fixed-point theorems and their applications: Knaster–Tarski and Banach in Agda",
+        
+        description: "Two classic fixed-point theorems — Knaster–Tarski for monotone maps on complete lattices and Banach for contractions on complete metric spaces — with proofs, Agda formalizations and an application of each.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/fixed-point-theorems/";
+          
+        },
+      },{id: "post-verifying-assembly-programs-in-lean-separation-logic-and-a-verified-vcg",
+        
+          title: "Verifying assembly programs in Lean: separation logic and a verified VCG",
+        
+        description: "A guided tour of a small Lean 4 formalization: an assembly language, its operational semantics, a separation logic, a weakest-precondition calculus and a verification condition generator proved sound.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/separation-logic-assembly-lean/";
+          
+        },
+      },{id: "post-verificando-programas-assembly-em-lean-lógica-de-separação-e-um-vcg-verificado",
+        
+          title: "Verificando programas assembly em Lean: lógica de separação e um VCG verificado",
+        
+        description: "Um passeio guiado por uma pequena formalização em Lean 4: uma linguagem assembly, sua semântica operacional, uma lógica de separação, um cálculo de pré-condições mais fracas e um gerador de condições de verificação provado correto.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/pt/blog/2026/logica-de-separacao-assembly-lean/";
+          
+        },
+      },{id: "news-quatro-artigos-aceitos-no-sblp-2026-normalização-forte-para-pegs-bem-tipadas-uma-formalização-mecanizada-de-microkanren-em-agda-uma-semântica-mecanizada-de-ebpf-em-lean-e-uma-abordagem-baseada-em-pegs-para-casamento-de-padrões-em-árvores-sintáticas",
+          title: 'Quatro artigos aceitos no SBLP 2026: normalização forte para PEGs bem tipadas, uma...',
+          description: "",
+          section: "News",},{id: "news-four-papers-accepted-at-sblp-2026-strong-normalization-for-well-typed-pegs-a-mechanized-formalization-of-microkanren-in-agda-a-mechanized-semantics-for-ebpf-in-lean-and-a-peg-based-approach-for-syntax-tree-pattern-matching",
+          title: 'Four papers accepted at SBLP 2026: strong normalization for well-typed PEGs, a mechanized...',
+          description: "",
+          section: "News",},{id: "news-trophy-nosso-artigo-strong-normalization-for-well-typed-parsing-expression-grammars-em-coautoria-com-guilherme-drummond-elton-cardoso-e-samuel-feitosa-recebeu-o-prêmio-de-melhor-artigo-do-sblp-2026-as-provas-em-agda-estão-disponíveis-no-github",
+          title: '<img class="emoji" title=":trophy:" alt=":trophy:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f3c6.png" height="20" width="20"> Nosso artigo Strong Normalization for Well-Typed Parsing Expression Grammars, em coautoria com...',
+          description: "",
+          section: "News",},{id: "news-trophy-our-paper-strong-normalization-for-well-typed-parsing-expression-grammars-joint-work-with-guilherme-drummond-elton-cardoso-and-samuel-feitosa-received-the-best-paper-award-at-sblp-2026-the-agda-proofs-are-available-on-github",
+          title: '<img class="emoji" title=":trophy:" alt=":trophy:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f3c6.png" height="20" width="20"> Our paper Strong Normalization for Well-Typed Parsing Expression Grammars, joint work with...',
+          description: "",
+          section: "News",},{id: "news-nossos-artigos-do-sblp-2026-foram-apresentados-no-cbsoft-2026-as-provas-estão-disponíveis-no-github-do-grupo-lives",
+          title: 'Nossos artigos do SBLP 2026 foram apresentados no CBSoft 2026. As provas estão...',
+          description: "",
+          section: "News",},{id: "news-our-sblp-2026-papers-were-presented-at-cbsoft-2026-the-proofs-are-available-in-the-lives-group-github",
+          title: 'Our SBLP 2026 papers were presented at CBSoft 2026. The proofs are available...',
+          description: "",
+          section: "News",},{id: "news-três-artigos-aceitos-no-sbmf-2026-uma-conversão-verificada-para-a-forma-normal-de-greibach-o-lema-do-bombeamento-via-autômatos-com-pilha-e-uma-mecanização-de-lógicas-de-hoare-com-custo-de-recursos",
+          title: 'Três artigos aceitos no SBMF 2026: uma conversão verificada para a forma normal...',
+          description: "",
+          section: "News",},{id: "news-three-papers-accepted-at-sbmf-2026-a-machine-checked-greibach-normal-form-conversion-the-pumping-lemma-for-pushdown-automata-and-a-mechanization-of-resource-aware-hoare-logics",
+          title: 'Three papers accepted at SBMF 2026: a machine-checked Greibach normal form conversion, the...',
+          description: "",
+          section: "News",},{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/rodrigogribeiro", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=BuPTdyIAAAAJ", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script>
+<script src="/assets/al_search/js/shortcut-key.js"></script>
+
+
+  
+
+
+
+
+
+
+
+
+  </body>
+</html>
