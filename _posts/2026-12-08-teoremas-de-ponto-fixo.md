@@ -4,7 +4,7 @@ lang: pt-BR
 alt_url: /blog/2026/fixed-point-theorems/
 permalink: /pt/blog/2026/teoremas-de-ponto-fixo/
 title: "Teoremas de ponto fixo e suas aplicações: Knaster–Tarski e Banach em Agda"
-description: "Dois teoremas clássicos de ponto fixo — Knaster–Tarski, para funções monótonas em reticulados completos, e Banach, para contrações em espaços métricos completos — com demonstrações, formalizações em Agda e uma aplicação de cada um."
+description: "Dois teoremas clássicos de ponto fixo (Knaster–Tarski, para funções monótonas em reticulados completos, e Banach, para contrações em espaços métricos completos), com demonstrações, formalizações em Agda e uma aplicação de cada um."
 date: 2026-12-08
 tags: [Agda, pontos fixos, teoria da ordem, espaços métricos, formalização]
 render_with_liquid: false
@@ -36,12 +36,11 @@ Agda e, por fim, uma aplicação. As duas formalizações também nos dão dois 
 que aparecem o tempo todo na teoria de linguagens de programação: a **indução de Park**, para
 menores pontos fixos, e o **princípio do ponto fixo único**, para contrações.
 
-Todo o código Agda deste post foi verificado com o Agda 2.7.0.1 e a biblioteca padrão 2.3, usando
-a opção `--safe` (sem postulados e sem recursos inseguros). Os arquivos completos —
-`KnasterTarski.agda`, `Reachability.agda` e `Banach.agda` — estão na pasta
+Todo o código Agda deste post foi verificado com o Agda 2.7.0.1 e a biblioteca padrão 2.2, usando
+a opção `--safe` (sem postulados e sem recursos inseguros). Os arquivos completos (`KnasterTarski.agda`, `Reachability.agda` e `Banach.agda`) estão na pasta
 [`assets/code/fixed-points`](https://github.com/rodrigogribeiro/rodrigogribeiro.github.io/tree/master/assets/code/fixed-points) do repositório deste site.
 
-## Parte I — O teorema de Knaster–Tarski
+## Parte I: O teorema de Knaster–Tarski
 
 ### Reticulados completos e funções monótonas
 
@@ -54,7 +53,7 @@ do conjunto de seus limitantes superiores.
 Alguns exemplos:
 
 - os subconjuntos de um conjunto $$A$$, ordenados por inclusão, em que ínfimos são interseções e
-  supremos são uniões — o exemplo mais importante na ciência da computação;
+  supremos são uniões, o exemplo mais importante na ciência da computação;
 - o intervalo real $$[0, 1]$$ com a ordem usual;
 - os números naturais ordenados pela divisibilidade, em que ínfimos são máximos divisores comuns,
   supremos são mínimos múltiplos comuns e $$0$$ é o maior elemento.
@@ -261,8 +260,7 @@ Os estados alcançáveis são uma família indutiva, com um construtor para cada
 ```
 
 Agora provamos que `Reach` tem as propriedades do menor ponto fixo. Seus _construtores_ dizem que
-ela é um ponto pré-fixo, e seu _eliminador_ — a função recursiva `Reach-least`, definida por
-casamento de padrões — é exatamente a indução de Park:
+ela é um ponto pré-fixo, e seu _eliminador_ (a função recursiva `Reach-least`, definida por casamento de padrões) é exatamente a indução de Park:
 
 ```haskell
   -- Reach is a pre-fixed point of F: the constructors.
@@ -328,12 +326,11 @@ module Counter where
   only-even = invariant Init Step {I = Even} init-even step-even
 ```
 
-O mesmo padrão — definir um operador monótono, tomar seu menor ponto fixo, raciocinar por indução
-de Park — está por trás das semânticas operacionais dadas por regras de inferência, da semântica de
+O mesmo padrão (definir um operador monótono, tomar seu menor ponto fixo, raciocinar por indução de Park) está por trás das semânticas operacionais dadas por regras de inferência, da semântica de
 laços, das análises de fluxo de dados e da interpretação abstrata (Cousot e Cousot), e dos sistemas
 de tipos definidos por regras de tipagem.
 
-## Parte II — O teorema do ponto fixo de Banach
+## Parte II: O teorema do ponto fixo de Banach
 
 ### Espaços métricos e contrações
 
@@ -401,7 +398,7 @@ na ciência da computação, em que tudo pode ser enunciado com números naturai
 Considere **streams** (sequências infinitas) sobre um conjunto $$A$$, representadas como funções de
 posições em elementos. A distância entre duas streams é $$d(xs, ys) = 2^{-n}$$, em que $$n$$ é a
 primeira posição em que elas diferem (e $$0$$ quando são iguais): streams estão próximas quando
-concordam num prefixo longo. Esse é um espaço métrico completo — na verdade, um espaço
+concordam num prefixo longo. Esse é um espaço métrico completo, na verdade, um espaço
 _ultramétrico_, em que $$d(x, z) \le \max(d(x, y), d(y, z))$$. Em vez de calcular distâncias,
 trabalhamos com a relação "concordam nas primeiras $$n$$ posições", que diz exatamente que
 $$d(xs, ys) \le 2^{-n}$$:
@@ -432,8 +429,7 @@ concordância_: se as entradas concordam até $$n$$, as saídas concordam até $
   Contractive f = ∀ {n xs ys} → xs ≈[ n ] ys → f xs ≈[ suc n ] f ys
 ```
 
-A prova segue o argumento de Banach passo a passo. A iteração começa de uma stream constante — é
-aqui que a hipótese de o espaço ser não vazio é necessária, na forma de um elemento `a₀ : A`. A
+A prova segue o argumento de Banach passo a passo. A iteração começa de uma stream constante; é aqui que a hipótese de o espaço ser não vazio é necessária, na forma de um elemento `a₀ : A`. A
 estimativa $$d(x_n, x_{n+k}) \le q^n d(x_0, x_1)/(1-q)$$ vira o enunciado de que `iter n` e
 `iter (n + k)` concordam até $$n$$, provado por uma indução simples:
 
@@ -498,7 +494,7 @@ xs = 1 :: \mathit{map}\,(2 \times)\, xs
 $$
 
 define a stream $$1, 2, 4, 8, \ldots$$ O lado direito é uma função de $$xs$$, e a equação pede um
-ponto fixo dela. Por que essa equação tem solução — e apenas uma? A função produz o primeiro
+ponto fixo dela. Por que essa equação tem solução, e apenas uma? A função produz o primeiro
 elemento (`1`) _antes_ de olhar para o seu argumento: ela é **guardada**. Em consequência, se duas
 entradas concordam em $$n$$ posições, as saídas concordam em $$n + 1$$: funções guardadas são
 contrações da métrica das streams. O teorema de Banach diz, então, que toda equação guardada define
@@ -543,8 +539,7 @@ raciocínio "um passo a mais de concordância" disponível diretamente no sistem
 
 ## Conclusão
 
-Os dois teoremas são duas respostas para a mesma pergunta — _quando $$x = f(x)$$ tem solução?_ —,
-e cada um traz seu próprio princípio de prova:
+Os dois teoremas são duas respostas para a mesma pergunta (_quando $$x = f(x)$$ tem solução?_), e cada um traz seu próprio princípio de prova:
 
 |                    | Knaster–Tarski              | Banach                             |
 | ------------------ | --------------------------- | ---------------------------------- |

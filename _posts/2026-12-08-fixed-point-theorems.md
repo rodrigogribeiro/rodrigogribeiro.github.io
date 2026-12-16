@@ -4,7 +4,7 @@ lang: en
 alt_url: /pt/blog/2026/teoremas-de-ponto-fixo/
 permalink: /blog/2026/fixed-point-theorems/
 title: "Fixed-point theorems and their applications: Knaster–Tarski and Banach in Agda"
-description: "Two classic fixed-point theorems — Knaster–Tarski for monotone maps on complete lattices and Banach for contractions on complete metric spaces — with proofs, Agda formalizations and an application of each."
+description: "Two classic fixed-point theorems (Knaster–Tarski for monotone maps on complete lattices and Banach for contractions on complete metric spaces), with proofs, Agda formalizations and an application of each."
 date: 2026-12-08
 tags: [Agda, fixed points, order theory, metric spaces, formalization]
 render_with_liquid: false
@@ -35,12 +35,11 @@ and finally an application. The two formalizations also give us two reasoning pr
 show up all the time in programming-language theory: **Park induction** for least fixed points and
 the **unique fixed-point principle** for contractions.
 
-All the Agda code in this post was checked with Agda 2.7.0.1 and the standard library 2.3, using
-the `--safe` option (no postulates, no unsafe features). The complete files — `KnasterTarski.agda`,
-`Reachability.agda` and `Banach.agda` — are in the
+All the Agda code in this post was checked with Agda 2.7.0.1 and the standard library 2.2, using
+the `--safe` option (no postulates, no unsafe features). The complete files (`KnasterTarski.agda`, `Reachability.agda` and `Banach.agda`) are in the
 [`assets/code/fixed-points`](https://github.com/rodrigogribeiro/rodrigogribeiro.github.io/tree/master/assets/code/fixed-points) folder of this site's repository.
 
-## Part I — The Knaster–Tarski theorem
+## Part I: The Knaster–Tarski theorem
 
 ### Complete lattices and monotone functions
 
@@ -51,8 +50,7 @@ to require all meets: the join of $$S$$ is the meet of the set of its upper boun
 
 Some examples:
 
-- the subsets of a set $$A$$, ordered by inclusion, where meets are intersections and joins are
-  unions — the example that matters most in computer science;
+- the subsets of a set $$A$$, ordered by inclusion, where meets are intersections and joins are unions, the example that matters most in computer science;
 - the real interval $$[0, 1]$$ with its usual order;
 - the natural numbers ordered by divisibility, where meets are greatest common divisors, joins
   are least common multiples and $$0$$ is the top element.
@@ -258,8 +256,7 @@ The reachable states are an inductive family, with one constructor for each part
 ```
 
 Now we prove that `Reach` has the properties of the least fixed point. Its _constructors_ say that
-it is a pre-fixed point, and its _eliminator_ — the recursive function `Reach-least`, defined by
-pattern matching — is exactly Park induction:
+it is a pre-fixed point, and its _eliminator_ (the recursive function `Reach-least`, defined by pattern matching) is exactly Park induction:
 
 ```haskell
   -- Reach is a pre-fixed point of F: the constructors.
@@ -324,12 +321,11 @@ module Counter where
   only-even = invariant Init Step {I = Even} init-even step-even
 ```
 
-The same pattern — define a monotone operator, take its least fixed point, reason by Park
-induction — underlies operational semantics given by inference rules, the semantics of loops,
+The same pattern (define a monotone operator, take its least fixed point, reason by Park induction) underlies operational semantics given by inference rules, the semantics of loops,
 dataflow analyses and abstract interpretation (Cousot and Cousot), and type systems defined by
 typing rules.
 
-## Part II — The Banach fixed-point theorem
+## Part II: The Banach fixed-point theorem
 
 ### Metric spaces and contractions
 
@@ -396,8 +392,7 @@ instance in computer science, where everything can be stated with natural number
 Consider **streams** (infinite sequences) over a set $$A$$, represented as functions from positions
 to elements. The distance between two streams is
 $$d(xs, ys) = 2^{-n}$$, where $$n$$ is the first position at which they differ (and $$0$$ when they
-are equal): streams are close when they agree on a long prefix. This is a complete metric space —
-in fact an _ultrametric_ space, where $$d(x, z) \le \max(d(x, y), d(y, z))$$. Instead of computing
+are equal): streams are close when they agree on a long prefix. This is a complete metric space, in fact an _ultrametric_ space, where $$d(x, z) \le \max(d(x, y), d(y, z))$$. Instead of computing
 distances, we work with the relation "agree on the first $$n$$ positions", which says exactly
 that $$d(xs, ys) \le 2^{-n}$$:
 
@@ -427,8 +422,7 @@ agreement_: if the inputs agree up to $$n$$, the outputs agree up to $$n + 1$$.
   Contractive f = ∀ {n xs ys} → xs ≈[ n ] ys → f xs ≈[ suc n ] f ys
 ```
 
-The proof follows Banach's argument step by step. The iteration starts from a constant stream —
-here is where the hypothesis that the space is non-empty is needed, in the form of an element
+The proof follows Banach's argument step by step. The iteration starts from a constant stream; here is where the hypothesis that the space is non-empty is needed, in the form of an element
 `a₀ : A`. The estimate $$d(x_n, x_{n+k}) \le q^n d(x_0, x_1)/(1-q)$$ becomes the statement that
 `iter n` and `iter (n + k)` agree up to $$n$$, proved by a simple induction:
 
@@ -493,7 +487,7 @@ xs = 1 :: \mathit{map}\,(2 \times)\, xs
 $$
 
 defines the stream $$1, 2, 4, 8, \ldots$$ The right-hand side is a function of $$xs$$, and the
-equation asks for a fixed point of it. Why does this equation have a solution — and only one? The
+equation asks for a fixed point of it. Why does this equation have a solution, and only one? The
 function produces the first element (`1`) _before_ looking at its argument: it is **guarded**. As a
 consequence, if two inputs agree on $$n$$ positions, the outputs agree on $$n + 1$$: guarded
 functions are contractions of the stream metric. Banach's theorem then says that every guarded

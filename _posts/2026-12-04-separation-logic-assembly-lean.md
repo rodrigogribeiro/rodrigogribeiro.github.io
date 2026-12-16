@@ -26,11 +26,11 @@ development has fewer than 600 lines of Lean (using Mathlib) and contains no `so
 The goal is not to build a realistic verifier, but to show, in a setting small enough to fit in
 one's head, how the classic pieces of program verification fit together inside a proof assistant:
 
-1. **Syntax** — registers, instructions and programs;
-2. **Operational semantics** — what one step of the machine does;
-3. **Separation logic** — assertions about registers and _ownership_ of memory cells, and Hoare
+1. **Syntax**: registers, instructions and programs;
+2. **Operational semantics**: what one step of the machine does;
+3. **Separation logic**: assertions about registers and _ownership_ of memory cells, and Hoare
    triples defined as an inductive proof system;
-4. **Weakest preconditions and a VCG** — functions that _compute_ the precondition of a piece of
+4. **Weakest preconditions and a VCG**: functions that _compute_ the precondition of a piece of
    code, together with theorems stating that what they compute is derivable in the logic.
 
 The code is organized as follows:
@@ -198,7 +198,7 @@ development proves and what it leaves for future work.
 
 ### 4.1 Assertions
 
-An **assertion** is simply a predicate over machine states — a _shallow embedding_: we reuse
+An **assertion** is simply a predicate over machine states, a _shallow embedding_: we reuse
 Lean's own logic (`∧`, `∃`, `→`, …) instead of defining a syntax of formulas.
 
 ```lean
@@ -237,8 +237,7 @@ def wand (P Q : Assert) : Assert :=
   one, the result satisfies `Q`.
 
 The separating conjunction is what makes local reasoning possible. For example, the assertion
-`(a ↦ 1) ∗ (b ↦ 2)` implies `a ≠ b`, because the two cells must live in disjoint heaps — an
-aliasing fact that, in plain Hoare logic, would have to be stated and maintained by hand.
+`(a ↦ 1) ∗ (b ↦ 2)` implies `a ≠ b`, because the two cells must live in disjoint heaps, an aliasing fact that, in plain Hoare logic, would have to be stated and maintained by hand.
 
 The development also defines entailment, a conjunction and, most importantly for what follows, a
 **register substitution** `P[r ↦ᵣ v]`, which evaluates `P` in the state where `r` has been
@@ -262,7 +261,7 @@ notation:50 P "[" r "↦ᵣ" v "]" => Assert.updateReg P r v
 
 The central definition is the Hoare triple `⦃ P ⦄ code @ pc ⦃ Q ⦄`. It is defined as an
 **inductive proposition**, with one constructor per inference rule. A proof of a triple is
-therefore a finite derivation tree that Lean's kernel checks — the same style used for Hoare
+therefore a finite derivation tree that Lean's kernel checks, the same style used for Hoare
 logic in _Concrete Semantics_ (Nipkow & Klein) and in the VST project (Appel et al.).
 
 The rules come in two groups. The **structural rules** do not depend on the instruction being
@@ -363,7 +362,7 @@ def wp (i : Instr) (Q : Assert) : Assert :=
 ```
 
 For a straight-line block of instructions, the WP is obtained by folding `wp` from the last
-instruction to the first — the postcondition flows backward through the code:
+instruction to the first; the postcondition flows backward through the code:
 
 ```lean
 def blockWP (instrs : List Instr) (Q : Assert) : Assert :=
@@ -483,7 +482,7 @@ what the Lean proof does:
 ```
 
 The `simp` call computes the table above symbolically. The facts `2 ≠ 1`, `3 ≠ 2` and `3 ≠ 1`
-are what allow it to simplify register lookups after updates — updating `r3` does not change
+are what allow it to simplify register lookups after updates: updating `r3` does not change
 `r1`, and so on. This is the main source of tedium in assembly verification, and it is exactly the
 kind of bookkeeping that should be delegated to automation.
 
@@ -543,13 +542,13 @@ def vcg (code : Code) (Q : Assert) (inv : InvMap) : ℕ → ℕ → VCGResult
 
 Reading the cases:
 
-- **end of the code** — the program has halted, so the precondition is the postcondition itself;
-- **ordinary instruction** — compute the precondition of the rest of the code and apply `wp`, as
+- **end of the code**: the program has halted, so the precondition is the postcondition itself;
+- **ordinary instruction**: compute the precondition of the rest of the code and apply `wp`, as
   in `blockWP`;
-- **unannotated jump** — compute the preconditions of both successors and combine them with a
+- **unannotated jump**: compute the preconditions of both successors and combine them with a
   case analysis on the condition register. This is the right treatment for _forward_ jumps
   (an `if`);
-- **jump to an annotated target** — the precondition is the invariant `I`, and the VC `vcFall`
+- **jump to an annotated target**: the precondition is the invariant `I`, and the VC `vcFall`
   says that, when the loop exits (`cond = 0`), the invariant implies the precondition of the code
   that follows the loop.
 
@@ -593,7 +592,7 @@ well organized:
   consequence (_ex falso_) from some existing triple at `pc` (Halt or `wp_sound`);
 - **no instruction at `pc`**: the Halt rule;
 - **ordinary instruction**: `wp_sound` for the instruction, the induction hypothesis for
-  `pc + 1`, and the sequence rule — exactly as in `blockWP_sound`;
+  `pc + 1`, and the sequence rule, exactly as in `blockWP_sound`;
 - **unannotated jump**: by consequence, the precondition
   `(cond ≠ 0 → taken.pre) ∧ (cond = 0 → ft.pre)` implies
   `(cond ≠ 0 ∧ taken.pre) ∨ (cond = 0 ∧ ft.pre)`; each disjunct is handled by a jump rule
@@ -626,7 +625,7 @@ establish this by itself?
 
 Because `Triple` is an **inductive** definition: every proof is a _finite_ derivation tree. A loop
 may execute an unbounded number of times, and there is no constructor in `Triple` that packages an
-arbitrary number of iterations into a single step — there is no analogue of Hoare's while rule,
+arbitrary number of iterations into a single step: there is no analogue of Hoare's while rule,
 
 $$\frac{\{I \land b\}\ \text{body}\ \{I\}}{\{I\}\ \texttt{while}\ b\ \text{do body}\ \{I \land \lnot b\}}$$
 
@@ -640,11 +639,11 @@ provides invariants, the tool generates the VCs of the acyclic paths between the
 correctness of the annotated points is a separate obligation. There are other possible designs,
 each with its own trade-offs:
 
-- **add a loop rule to `Triple`** — loops become part of the logic, at the cost of a more complex
+- **add a loop rule to `Triple`**: loops become part of the logic, at the cost of a more complex
   set of rules and soundness argument;
-- **fuel-bounded unrolling** — prove correctness for executions of at most `k` steps, which is
+- **fuel-bounded unrolling**: prove correctness for executions of at most `k` steps, which is
   weaker than partial correctness;
-- **circular (assume-guarantee) reasoning** — assume the invariant at the back-edge and justify it
+- **circular (assume-guarantee) reasoning**: assume the invariant at the back-edge and justify it
   afterwards, which requires coinduction or a step-indexed/modal fixpoint.
 
 Keeping `hInvs` as an explicit hypothesis is the most transparent choice for a tutorial: it does
@@ -656,7 +655,7 @@ It is worth being precise about the guarantees. The theorems `wp_sound`, `blockW
 `vcg_core_sound` and `vcg_sound` state that what the WP calculus and the VCG compute is
 **derivable in the proof system** `Triple`. In other words, the VCG is sound _with respect to the
 Hoare logic_. The development does **not** contain a theorem relating `Triple` to the operational
-semantics `Eval` — a statement of the form "if `⦃ P ⦄ code @ pc ⦃ Q ⦄` is derivable and the
+semantics `Eval`, a statement of the form "if `⦃ P ⦄ code @ pc ⦃ Q ⦄` is derivable and the
 machine runs from a state satisfying `P`, then every final state satisfies `Q`".
 
 That semantic soundness theorem is the natural next step, and working it out is an excellent
@@ -666,11 +665,9 @@ exercise. It also forces several design decisions to be revisited:
    in the semantics;
 2. the index of `Eval` records the program counter _after_ a step but not the one _before_ it, so
    the relation, as stated, cannot express "a step from `pc`";
-3. the meaning of a triple must be given in terms of _executions_ — for instance, reachability of
-   the end of the program — and then the rules `Seq` (which accepts an arbitrary `pc'`) and `Halt`
+3. the meaning of a triple must be given in terms of _executions_ (for instance, reachability of the end of the program), and then the rules `Seq` (which accepts an arbitrary `pc'`) and `Halt`
    must be justified against that meaning;
-4. the frame rule is only sound for instructions that are _local_ — that touch only the memory
-   owned by the precondition — so the memory rules need to be stated in terms of the footprint of
+4. the frame rule is only sound for instructions that are _local_ (that touch only the memory owned by the precondition), so the memory rules need to be stated in terms of the footprint of
    the instruction (`a ↦ v`) rather than of the whole heap.
 
 These points are the classic difficulties of program logics for low-level code, and they are
@@ -688,4 +685,4 @@ this development makes it a good playground to experiment with them.
 - M. Barnett and K. R. M. Leino. _Weakest-Precondition of Unstructured Programs_. PASTE, 2005.
 - T. Nipkow and G. Klein. _Concrete Semantics with Isabelle/HOL_. Springer, 2014.
 - A. W. Appel et al. _Program Logics for Certified Compilers_. Cambridge University Press, 2014.
-- J.-C. Filliâtre and A. Paskevich. _Why3 — Where Programs Meet Provers_. ESOP, 2013.
+- J.-C. Filliâtre and A. Paskevich. _Why3: Where Programs Meet Provers_. ESOP, 2013.

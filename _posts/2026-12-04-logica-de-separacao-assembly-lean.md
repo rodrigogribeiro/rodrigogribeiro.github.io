@@ -28,11 +28,11 @@ O objetivo não é construir um verificador realista, mas mostrar, num cenário 
 para caber na cabeça, como as peças clássicas da verificação de programas se encaixam dentro de
 um assistente de provas:
 
-1. **Sintaxe** — registradores, instruções e programas;
-2. **Semântica operacional** — o que um passo da máquina faz;
-3. **Lógica de separação** — asserções sobre registradores e sobre a _posse_ de células de
+1. **Sintaxe**: registradores, instruções e programas;
+2. **Semântica operacional**: o que um passo da máquina faz;
+3. **Lógica de separação**: asserções sobre registradores e sobre a _posse_ de células de
    memória, e triplas de Hoare definidas como um sistema de provas indutivo;
-4. **Pré-condições mais fracas e um VCG** — funções que _calculam_ a pré-condição de um trecho de
+4. **Pré-condições mais fracas e um VCG**: funções que _calculam_ a pré-condição de um trecho de
    código, junto com teoremas afirmando que o que elas calculam é derivável na lógica.
 
 O código está organizado assim:
@@ -202,7 +202,7 @@ trabalho futuro.
 
 ### 4.1 Asserções
 
-Uma **asserção** é simplesmente um predicado sobre estados da máquina — uma _imersão rasa_
+Uma **asserção** é simplesmente um predicado sobre estados da máquina, uma _imersão rasa_
 (_shallow embedding_): reaproveitamos a própria lógica de Lean (`∧`, `∃`, `→`, …) em vez de
 definir uma sintaxe de fórmulas.
 
@@ -242,8 +242,7 @@ def wand (P Q : Assert) : Assert :=
   satisfazendo `P` que acrescentemos ao atual, o resultado satisfaz `Q`.
 
 A conjunção separada é o que torna possível o raciocínio local. Por exemplo, a asserção
-`(a ↦ 1) ∗ (b ↦ 2)` implica `a ≠ b`, porque as duas células precisam estar em heaps disjuntos —
-um fato sobre _aliasing_ que, na lógica de Hoare tradicional, teria de ser enunciado e mantido à
+`(a ↦ 1) ∗ (b ↦ 2)` implica `a ≠ b`, porque as duas células precisam estar em heaps disjuntos, um fato sobre _aliasing_ que, na lógica de Hoare tradicional, teria de ser enunciado e mantido à
 mão.
 
 O desenvolvimento também define a consequência lógica (_entailment_), uma conjunção e, o mais
@@ -268,7 +267,7 @@ notation:50 P "[" r "↦ᵣ" v "]" => Assert.updateReg P r v
 
 A definição central é a tripla de Hoare `⦃ P ⦄ code @ pc ⦃ Q ⦄`. Ela é definida como uma
 **proposição indutiva**, com um construtor por regra de inferência. Uma prova de uma tripla é,
-portanto, uma árvore de derivação finita que o núcleo de Lean verifica — o mesmo estilo usado para
+portanto, uma árvore de derivação finita que o núcleo de Lean verifica, o mesmo estilo usado para
 a lógica de Hoare em _Concrete Semantics_ (Nipkow & Klein) e no projeto VST (Appel et al.).
 
 As regras se dividem em dois grupos. As **regras estruturais** não dependem da instrução
@@ -368,8 +367,7 @@ def wp (i : Instr) (Q : Assert) : Assert :=
   | .JNZ _ _        => Q   -- state-preserving; loop structure handled by VCG
 ```
 
-Para um bloco de instruções sem desvios, a WP é obtida dobrando `wp` da última instrução para a
-primeira — a pós-condição flui para trás pelo código:
+Para um bloco de instruções sem desvios, a WP é obtida dobrando `wp` da última instrução para a primeira; a pós-condição flui para trás pelo código:
 
 ```lean
 def blockWP (instrs : List Instr) (Q : Assert) : Assert :=
@@ -489,7 +487,7 @@ a prova em Lean faz:
 ```
 
 A chamada a `simp` calcula a tabela acima simbolicamente. Os fatos `2 ≠ 1`, `3 ≠ 2` e `3 ≠ 1` são
-o que lhe permite simplificar leituras de registradores depois de atualizações — atualizar `r3`
+o que lhe permite simplificar leituras de registradores depois de atualizações: atualizar `r3`
 não altera `r1`, e assim por diante. Essa é a principal fonte de trabalho braçal na verificação de
 assembly, e é exatamente o tipo de contabilidade que deve ser delegado à automação.
 
@@ -506,8 +504,7 @@ O VCG resolve os dois problemas com duas ideias clássicas.
   cujo alvo está anotado, ele não segue o desvio: usa o invariante como pré-condição naquele ponto
   e emite uma _condição de verificação_ (VC) a ser provada separadamente. É a abordagem baseada
   em anotações de Barnett & Leino para programas não estruturados.
-- **Combustível.** Para tornar a função estruturalmente recursiva — e, portanto, aceita por Lean
-  sem uma prova de terminação —, o VCG recebe um argumento `fuel` que diminui a cada passo. Se o
+- **Combustível.** Para tornar a função estruturalmente recursiva (e, portanto, aceita por Lean sem uma prova de terminação), o VCG recebe um argumento `fuel` que diminui a cada passo. Se o
   combustível acabar, o VCG devolve a pré-condição `False`, que é trivialmente correta; na
   prática, passa-se `fuel ≥ |code|`.
 
@@ -549,13 +546,13 @@ def vcg (code : Code) (Q : Assert) (inv : InvMap) : ℕ → ℕ → VCGResult
 
 Lendo os casos:
 
-- **fim do código** — o programa terminou; logo, a pré-condição é a própria pós-condição;
-- **instrução comum** — calcula a pré-condição do resto do código e aplica `wp`, como em
+- **fim do código**: o programa terminou; logo, a pré-condição é a própria pós-condição;
+- **instrução comum**: calcula a pré-condição do resto do código e aplica `wp`, como em
   `blockWP`;
-- **desvio sem anotação** — calcula as pré-condições dos dois sucessores e as combina com uma
+- **desvio sem anotação**: calcula as pré-condições dos dois sucessores e as combina com uma
   análise de casos sobre o registrador de condição. Esse é o tratamento correto para desvios
   _para a frente_ (um `if`);
-- **desvio para um alvo anotado** — a pré-condição é o invariante `I`, e a VC `vcFall` diz que,
+- **desvio para um alvo anotado**: a pré-condição é o invariante `I`, e a VC `vcFall` diz que,
   quando o laço termina (`cond = 0`), o invariante implica a pré-condição do código que vem depois
   do laço.
 
@@ -593,13 +590,12 @@ theorem vcg_core_sound (fuel : ℕ) (code : Code) (Q : Assert) (inv : InvMap) (p
     ⦃ (vcg code Q inv fuel pc).pre ⦄ code @ pc ⦃ Q ⦄
 ```
 
-A prova segue exatamente a estrutura de `vcg` — bom sinal de que a definição está bem organizada:
+A prova segue exatamente a estrutura de `vcg`, bom sinal de que a definição está bem organizada:
 
 - **fuel = 0**: a pré-condição é `False`; qualquer tripla com pré-condição `False` é obtida por
   consequência (_ex falso_) a partir de alguma tripla já existente em `pc` (Halt ou `wp_sound`);
 - **nenhuma instrução em `pc`**: a regra Halt;
-- **instrução comum**: `wp_sound` para a instrução, a hipótese de indução em `pc + 1` e a regra
-  de sequência — exatamente como em `blockWP_sound`;
+- **instrução comum**: `wp_sound` para a instrução, a hipótese de indução em `pc + 1` e a regra de sequência, exatamente como em `blockWP_sound`;
 - **desvio sem anotação**: pela consequência, a pré-condição
   `(cond ≠ 0 → taken.pre) ∧ (cond = 0 → ft.pre)` implica
   `(cond ≠ 0 ∧ taken.pre) ∨ (cond = 0 ∧ ft.pre)`; cada lado da disjunção é tratado por uma regra
@@ -631,7 +627,7 @@ estabelecer isso sozinho?
 
 Porque `Triple` é uma definição **indutiva**: toda prova é uma árvore de derivação _finita_. Um
 laço pode executar um número ilimitado de vezes, e não há construtor em `Triple` que empacote um
-número arbitrário de iterações num único passo — não há um análogo da regra do while de Hoare,
+número arbitrário de iterações num único passo: não há um análogo da regra do while de Hoare,
 
 $$\frac{\{I \land b\}\ \text{corpo}\ \{I\}}{\{I\}\ \texttt{while}\ b\ \text{do corpo}\ \{I \land \lnot b\}}$$
 
@@ -645,11 +641,11 @@ fornece invariantes, a ferramenta gera as VCs dos caminhos acíclicos entre eles
 pontos anotados é uma obrigação à parte. Há outros projetos possíveis, cada um com suas vantagens
 e desvantagens:
 
-- **acrescentar uma regra de laço a `Triple`** — laços passam a fazer parte da lógica, ao custo
+- **acrescentar uma regra de laço a `Triple`**: laços passam a fazer parte da lógica, ao custo
   de um conjunto de regras e de um argumento de correção mais complexos;
-- **desdobramento limitado por combustível** — provar a correção de execuções de no máximo `k`
+- **desdobramento limitado por combustível**: provar a correção de execuções de no máximo `k`
   passos, o que é mais fraco que a correção parcial;
-- **raciocínio circular (_assume-guarantee_)** — assumir o invariante no desvio para trás e
+- **raciocínio circular (_assume-guarantee_)**: assumir o invariante no desvio para trás e
   justificá-lo depois, o que exige coindução ou um ponto fixo modal/indexado por passos.
 
 Manter `hInvs` como hipótese explícita é a escolha mais transparente para um tutorial: não altera
@@ -661,7 +657,7 @@ Vale a pena ser preciso sobre as garantias. Os teoremas `wp_sound`, `blockWP_sou
 `vcg_core_sound` e `vcg_sound` afirmam que o que o cálculo de WP e o VCG calculam é **derivável
 no sistema de provas** `Triple`. Em outras palavras, o VCG é correto _em relação à lógica de
 Hoare_. O desenvolvimento **não** contém um teorema que relacione `Triple` à semântica
-operacional `Eval` — um enunciado da forma "se `⦃ P ⦄ code @ pc ⦃ Q ⦄` é derivável e a máquina
+operacional `Eval`, um enunciado da forma "se `⦃ P ⦄ code @ pc ⦃ Q ⦄` é derivável e a máquina
 executa a partir de um estado que satisfaz `P`, então todo estado final satisfaz `Q`".
 
 Esse teorema de correção semântica é o próximo passo natural, e elaborá-lo é um excelente
@@ -671,11 +667,9 @@ exercício. Ele também obriga a revisitar várias decisões de projeto:
    semântica;
 2. o índice de `Eval` registra o contador de programa _depois_ de um passo, mas não o de _antes_;
    assim, a relação, como está enunciada, não consegue expressar "um passo a partir de `pc`";
-3. o significado de uma tripla precisa ser dado em termos de _execuções_ — por exemplo, a
-   alcançabilidade do fim do programa —, e então as regras `Seq` (que aceita um `pc'` arbitrário)
+3. o significado de uma tripla precisa ser dado em termos de _execuções_ (por exemplo, a alcançabilidade do fim do programa), e então as regras `Seq` (que aceita um `pc'` arbitrário)
    e `Halt` precisam ser justificadas em relação a esse significado;
-4. a regra de frame só é correta para instruções _locais_ — que tocam apenas a memória possuída
-   pela pré-condição —; por isso, as regras de memória precisam ser enunciadas em termos da área
+4. a regra de frame só é correta para instruções _locais_ (que tocam apenas a memória possuída pela pré-condição); por isso, as regras de memória precisam ser enunciadas em termos da área
    de memória usada pela instrução (`a ↦ v`), e não do heap inteiro.
 
 Esses pontos são as dificuldades clássicas das lógicas de programas para código de baixo nível, e
@@ -693,4 +687,4 @@ reduzido deste desenvolvimento faz dele um bom laboratório para experimentar co
 - M. Barnett e K. R. M. Leino. _Weakest-Precondition of Unstructured Programs_. PASTE, 2005.
 - T. Nipkow e G. Klein. _Concrete Semantics with Isabelle/HOL_. Springer, 2014.
 - A. W. Appel et al. _Program Logics for Certified Compilers_. Cambridge University Press, 2014.
-- J.-C. Filliâtre e A. Paskevich. _Why3 — Where Programs Meet Provers_. ESOP, 2013.
+- J.-C. Filliâtre e A. Paskevich. _Why3: Where Programs Meet Provers_. ESOP, 2013.
