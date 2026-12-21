@@ -18,7 +18,7 @@ toc:
   .language-haskell .err { color: inherit; background: none; border: 0; }
 </style>
 
-Este é o último post da série sobre a construção dos conjuntos numéricos em Agda, seguindo o livro
+Este é o terceiro post da série sobre a construção dos conjuntos numéricos em Agda, seguindo o livro
 _A Construção dos Números_, de Jamil Ferreira. O
 [primeiro post](/pt/blog/2026/construcao-dos-inteiros/) construiu ℤ a partir de pares de naturais,
 e o [segundo](/pt/blog/2026/construcao-dos-racionais/) construiu ℚ a partir de pares de inteiros.
@@ -479,7 +479,7 @@ ContinuumHypothesis =
 Não a provamos nem a refutamos, e nem podemos: Gödel (1940) mostrou que ela é consistente com os
 axiomas da teoria dos conjuntos, e Cohen (1963), que sua negação também é.
 
-## Encerrando a série
+## Olhando para trás
 
 As três construções seguem o mesmo padrão: representar os números que faltam por objetos que já
 temos (pares, frações, conjuntos), definir a igualdade e verificar que tudo é compatível com ela.
@@ -492,8 +492,10 @@ apresentações informais escondem:
   diferenças de reais não negativos).
 
 A formalização completa (seis capítulos, dos axiomas de Peano aos quatérnios) é verificada em
-cerca de um minuto e meio, e o `flake.nix` na sua pasta reproduz a verificação com um único
-`nix flake check`.
+cerca de um minuto e meio, e o `flake.nix` na sua pasta reproduz a verificação com um único `nix flake check`.
+
+O [próximo post](/pt/blog/2027/reais-como-sequencias-de-cauchy/) vai além do livro e constrói os
+números reais mais uma vez, como sequências de Cauchy de racionais, desta vez sem lógica clássica.
 
 ## Referências
 

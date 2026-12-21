@@ -33,6 +33,7 @@ undergraduate students; the formalization has one Agda module per chapter of the
 | **1 (this one)** | ℤ as pairs of natural numbers      | 3                   |
 | 2                | ℚ as pairs of integers (fractions) | 4                   |
 | 3                | ℝ as Dedekind cuts of rationals    | 5                   |
+| 4                | ℝ as Cauchy sequences of rationals | beyond the book     |
 
 Every piece of Agda code below is taken verbatim from the formalization, which is checked by
 Agda 2.7.0.1 with the standard library 2.2. The complete development, including a `flake.nix`

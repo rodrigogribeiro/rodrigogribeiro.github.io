@@ -28,11 +28,12 @@ passo em Agda. A série segue o sumário do livro _A Construção dos Números_,
 (SBM), que apresenta essas construções para estudantes de graduação; a formalização tem um
 módulo Agda para cada capítulo do livro.
 
-| Post         | Construção                             | Capítulo do livro |
-| ------------ | -------------------------------------- | ----------------- |
-| **1 (este)** | ℤ como pares de números naturais       | 3                 |
-| 2            | ℚ como pares de inteiros (frações)     | 4                 |
-| 3            | ℝ como cortes de Dedekind de racionais | 5                 |
+| Post         | Construção                               | Capítulo do livro |
+| ------------ | ---------------------------------------- | ----------------- |
+| **1 (este)** | ℤ como pares de números naturais         | 3                 |
+| 2            | ℚ como pares de inteiros (frações)       | 4                 |
+| 3            | ℝ como cortes de Dedekind de racionais   | 5                 |
+| 4            | ℝ como sequências de Cauchy de racionais | além do livro     |
 
 Todo trecho de código Agda abaixo foi copiado literalmente da formalização, verificada pelo
 Agda 2.7.0.1 com a biblioteca padrão 2.2. O desenvolvimento completo, incluindo um `flake.nix`

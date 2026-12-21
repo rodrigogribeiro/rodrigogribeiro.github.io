@@ -18,7 +18,7 @@ toc:
   .language-haskell .err { color: inherit; background: none; border: 0; }
 </style>
 
-This is the last post of the series on the construction of the number systems in Agda, following
+This is the third post of the series on the construction of the number systems in Agda, following
 the book _A Construção dos Números_, by Jamil Ferreira. The
 [first post](/blog/2026/constructing-the-integers/) built ℤ from pairs of naturals, and the
 [second](/blog/2026/constructing-the-rationals/) built ℚ from pairs of integers. Both were
@@ -480,7 +480,7 @@ ContinuumHypothesis =
 We neither prove it nor refute it, and we cannot: Gödel (1940) showed that it is consistent with
 the axioms of set theory, and Cohen (1963) that its negation is consistent too.
 
-## Closing the series
+## Looking back
 
 The three constructions follow the same pattern: represent the missing numbers by objects we
 already have (pairs, fractions, sets), define the equality, and check that everything is
@@ -494,6 +494,9 @@ things the informal presentations hide:
 
 The complete formalization (six chapters, from Peano's axioms to the quaternions) is type-checked in about a minute and a half, and the `flake.nix` in its folder reproduces the check
 with a single `nix flake check`.
+
+The [next post](/blog/2027/reals-as-cauchy-sequences/) goes beyond the book and builds the real
+numbers once more, as Cauchy sequences of rationals, this time without classical logic.
 
 ## References
 
