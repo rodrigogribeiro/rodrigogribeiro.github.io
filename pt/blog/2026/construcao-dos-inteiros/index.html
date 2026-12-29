@@ -137,7 +137,7 @@
     <span class="n">diagonal</span><span class="o">-</span><span class="n">differs</span> <span class="p">{</span><span class="n">m</span><span class="p">}</span> <span class="n">e</span> <span class="n">with</span> <span class="n">list</span> <span class="n">m</span> <span class="n">m</span> <span class="o">|</span> <span class="n">cong</span> <span class="p">(</span><span class="err">λ</span> <span class="n">f</span> <span class="err">→</span> <span class="n">f</span> <span class="n">m</span><span class="p">)</span> <span class="n">e</span>
     <span class="o">...</span> <span class="o">|</span> <span class="n">true</span>  <span class="o">|</span> <span class="nb">()</span>
     <span class="o">...</span> <span class="o">|</span> <span class="n">false</span> <span class="o">|</span> <span class="nb">()</span>
-</code></pre></div></div> <p>Esse é o ponto de partida da <strong>Hipótese do Contínuo</strong>: existe um conjunto de tamanho estritamente entre o dos naturais e o das sequências binárias (ou dos reais)? Gödel e Cohen mostraram que a pergunta não pode ser decidida a partir dos axiomas usuais da teoria dos conjuntos. Vamos enunciá-la formalmente no post sobre os números reais.</p> <h2 id="o-que-vem-a-seguir">O que vem a seguir</h2> <p>Com ℤ em mãos (um anel comutativo sem divisores de zero, com uma ordem total compatível), o próximo post constrói os <strong>números racionais</strong> como frações de inteiros: o mesmo padrão de pares e uma relação de equivalência, agora com um corpo como resultado, e com o primeiro encontro sério com os limites da computação dentro de um assistente de provas.</p> <h2 id="referências">Referências</h2> <ul> <li>J. Ferreira. <em>A Construção dos Números</em>. Textos Universitários, SBM.</li> <li>E. Landau. <em>Foundations of Analysis</em>. Chelsea, 1951.</li> <li>The Agda Team. <em>Agda documentation: opaque definitions</em>.</li> </ul> </div> </article> </div> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Rodrigo Geraldo Ribeiro. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Last updated: December 27, 2026. </div> </footer> <script>
+</code></pre></div></div> <p>Esse é o ponto de partida da <strong>Hipótese do Contínuo</strong>: existe um conjunto de tamanho estritamente entre o dos naturais e o das sequências binárias (ou dos reais)? Gödel e Cohen mostraram que a pergunta não pode ser decidida a partir dos axiomas usuais da teoria dos conjuntos. Vamos enunciá-la formalmente no post sobre os números reais.</p> <h2 id="o-que-vem-a-seguir">O que vem a seguir</h2> <p>Com ℤ em mãos (um anel comutativo sem divisores de zero, com uma ordem total compatível), o próximo post constrói os <strong>números racionais</strong> como frações de inteiros: o mesmo padrão de pares e uma relação de equivalência, agora com um corpo como resultado, e com o primeiro encontro sério com os limites da computação dentro de um assistente de provas.</p> <h2 id="referências">Referências</h2> <ul> <li>J. Ferreira. <em>A Construção dos Números</em>. Textos Universitários, SBM.</li> <li>E. Landau. <em>Foundations of Analysis</em>. Chelsea, 1951.</li> <li>The Agda Team. <em>Agda documentation: opaque definitions</em>.</li> </ul> </div> </article> </div> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Rodrigo Geraldo Ribeiro. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Last updated: December 29, 2026. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };
@@ -211,7 +211,29 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/blog/";
           },
-        },{id: "post-constructing-the-number-systems-in-agda-part-1-the-integers",
+        },{id: "post-constructing-the-number-systems-in-agda-part-2-the-rationals",
+        
+          title: "Constructing the number systems in Agda, part 2: the rationals",
+        
+        description: "The rational numbers as fractions of integers: well-defined field operations, the inverse, the order, density, the Archimedean property and countability, and what a proof assistant teaches about representing them.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/constructing-the-rationals/";
+          
+        },
+      },{id: "post-construindo-os-conjuntos-numéricos-em-agda-parte-2-os-racionais",
+        
+          title: "Construindo os conjuntos numéricos em Agda, parte 2: os racionais",
+        
+        description: "Os números racionais como frações de inteiros: operações de corpo bem definidas, o inverso, a ordem, a densidade, a propriedade arquimediana e a enumerabilidade, e o que um assistente de provas ensina sobre como representá-los.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/pt/blog/2026/construcao-dos-racionais/";
+          
+        },
+      },{id: "post-constructing-the-number-systems-in-agda-part-1-the-integers",
         
           title: "Constructing the number systems in Agda, part 1: the integers",
         
